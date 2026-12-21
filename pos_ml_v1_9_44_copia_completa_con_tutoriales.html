@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>POS-ML · v1.9.44 (Copia Completa con Tutoriales)</title>
+<style>
+  :root {
+    --bg: oklch(98% 0 0);
+    --sidebar: oklch(97% 0 0);
+    --surface: oklch(99% 0 0);
+    --surface-alt: oklch(95% 0 0);
+    --surface-hover: oklch(93% 0 0);
+    --canvas: oklch(93.5% 0 0);
+    --border: oklch(88% 0 0);
+    --border-strong: oklch(80% 0 0);
+    --text: oklch(25% 0 0);
+    --muted: oklch(50% 0 0);
+    --subtle: oklch(62% 0 0);
+    --primary: oklch(20.5% 0 0);
+    --primary-hover: oklch(28% 0 0);
+    --primary-text: oklch(98.5% 0 0);
+    --radius: 0.625rem;
+    --green: oklch(52.7% .154 150.069);
+    --green-bg: oklch(96.2% .044 156.743);
+    --green-bd: oklch(87.1% .15 154.449);
+    --amber: oklch(55.5% .163 48.998);
+    --amber-bg: oklch(98.7% .022 95.277);
+    --amber-bd: oklch(87.9% .169 91.605);
+    --orange: oklch(62% .18 50);
+    --danger: oklch(57.7% .245 27.325);
+    --danger-bg: oklch(97.1% .013 17.38);
+    --danger-bd: oklch(88.5% .062 18.334);
+    --blue: oklch(54.6% .245 262.881);
+    --sidebar-w: 248px;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  body.dark {
+    --bg: oklch(14.5% 0 0);
+    --sidebar: oklch(20.5% 0 0);
+    --surface: oklch(16% 0 0);
+    --surface-alt: oklch(26.9% 0 0);
+    --surface-hover: oklch(26.9% 0 0);
+    --canvas: oklch(19% 0 0);
+    --border: oklch(26.9% 0 0);
+    --border-strong: oklch(36% 0 0);
+    --text: oklch(98.5% 0 0);
+    --muted: oklch(70.8% 0 0);
+    --subtle: oklch(60% 0 0);
+    --primary: oklch(98.5% 0 0);
+    --primary-hover: oklch(90% 0 0);
+    --primary-text: oklch(20.5% 0 0);
+    --green-bg: oklch(26.6% .065 152.934);
+    --green-bd: oklch(39.3% .095 152.535);
+    --amber-bg: oklch(27.9% .077 45.635);
+    --amber-bd: oklch(47.3% .137 46.201);
+    --danger-bg: oklch(25.8% .092 26.042);
+    --danger-bd: oklch(44.4% .177 26.899);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+    background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
+  }
+  .app { display: flex; height: 100vh; width: 100vw; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: var(--sidebar-w); background: var(--sidebar); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; flex-shrink: 0; transition: width .16s ease;
+  }
+  .sidebar.collapsed { width: 0; overflow: hidden; border-right: none; }
+  .brand { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    width: 34px; height: 34px; border-radius: 8px; background: var(--primary); color: var(--primary-text);
+    display: grid; place-items: center; font-weight: 500; font-size: 13px; letter-spacing: .04em; flex-shrink: 0;
+  }
+  .brand-name { font-weight: 600; font-size: 14px; line-height: 1.2; }
+  .brand-ver { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .nav { padding: 6px 10px; flex: 1; overflow-y: auto; }
+  .nav-group { margin-bottom: 8px; }
+  .nav-group-btn {
+    width: 100%; background: transparent; border: none; color: var(--muted);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px 5px; font-size: 12px; font-weight: 500; cursor: pointer;
+  }
+  .nav-group-btn svg { width: 14px; height: 14px; transition: transform .15s; }
+  .nav-group.closed .nav-group-items { display: none; }
+  .nav-group.closed .nav-group-btn svg { transform: rotate(-90deg); }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 7.5px 10px; border-radius: 7px;
+    font-size: 13.5px; cursor: pointer; margin-bottom: 1.5px; color: var(--text); user-select: none;
+  }
+  .nav-item svg { width: 16px; height: 16px; opacity: .85; flex-shrink: 0; }
+  .nav-item:hover { background: var(--surface-hover); }
+  .nav-item.active { background: var(--surface-alt); font-weight: 600; }
+  .side-foot { padding: 12px; }
+  .btn-logout {
+    width: 100%; height: 40px; border-radius: 8px; background: var(--primary); color: var(--primary-text);
+    border: none; font-size: 13.5px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  }
+
+  /* MAIN & TOPBAR */
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg); }
+  .topbar { height: 60px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 10px; }
+  .tb-left, .tb-right { display: flex; align-items: center; gap: 10px; }
+  .icon-plain { width: 30px; height: 30px; border: none; background: transparent; color: var(--text); border-radius: 6px; display: grid; place-items: center; cursor: pointer; }
+  .tb-divider { width: 1px; height: 18px; background: var(--border); }
+  .icon-box-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .status-pill { display: flex; align-items: center; gap: 10px; padding: 5px 7px 5px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow-sm); }
+  .sp-label { font-size: 11px; color: var(--muted); line-height: 1.2; }
+  .sp-label.online { color: var(--green); font-weight: 500; }
+  .sp-val { font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+  .sp-icon { width: 32px; height: 32px; border-radius: 7px; background: var(--surface-alt); display: grid; place-items: center; flex-shrink: 0; }
+
+  /* CONTENT & COMMON */
+  .content { flex: 1; overflow-y: auto; padding: 0 20px 104px; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .page-title-row { display: flex; align-items: center; gap: 8px; }
+  .back-btn { width: 28px; height: 28px; border: none; background: transparent; color: var(--text); border-radius: 6px; display: grid; place-items: center; cursor: pointer; }
+  .back-btn:hover { background: var(--surface-alt); }
+  .page-title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+  .page-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--subtle); }
+  .head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow-sm); }
+  .card-title { margin: 0 0 2px; font-size: 15px; font-weight: 600; }
+  .card-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 820px; }
+
+  .btn { height: 36px; padding: 0 14px; border-radius: 7px; font-size: 13px; font-weight: 500; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn:hover { background: var(--surface-alt); }
+  .btn-primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; }
+  .input, .select, textarea.input { height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 13px; outline: none; }
+  textarea.input { height: 68px; padding: 8px 10px; resize: vertical; font-family: inherit; }
+  .input:focus, .select:focus { border-color: var(--text); }
+  .input.req-err, .select.req-err { border-color: var(--danger); box-shadow: 0 0 0 2px rgba(220,38,38,.16); }
+  .err-msg { color: var(--danger); font-size: 11px; margin-top: 3px; display: none; }
+  .err-msg.show { display: block; }
+
+  table.dt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.dt th, table.dt td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  table.dt th { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+  table.dt tr.clickable { cursor: pointer; }
+  table.dt tr.clickable:hover td { background: var(--surface-alt); }
+  .num { text-align: right !important; font-variant-numeric: tabular-nums; }
+
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+  .pill-reg { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+  .pill-pen { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd); }
+  .pill-apr { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); }
+  .pill-err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-bd); }
+  .pill-open { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-bd); text-transform: none; font-size: 11px; }
+  .pill-closed { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); text-transform: none; font-size: 11px; }
+  .pill-ced { background: oklch(93% .04 250); color: oklch(40% .15 250); font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+  .pill-var { background: oklch(93% .04 250); color: oklch(40% .15 250); font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+
+  /* Progress bar (Caja Chica) */
+  .prog-track { height: 7px; width: 100%; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; background: var(--orange); border-radius: 999px; transition: width .35s; }
+
+  /* Dashboard */
+  .dash-kpi { display: flex; justify-content: space-between; padding: 18px 20px; }
+  .dash-kpi-v { font-size: 28px; font-weight: 600; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  .chart-area { height: 165px; display: flex; align-items: flex-end; padding-bottom: 20px; margin-top: 10px; background-image: linear-gradient(to right, var(--border) 1px, transparent 1px); background-size: 25% 100%; border-left: 1px solid var(--border); }
+  .chart-bar { height: 34px; width: 88%; background: var(--primary); color: var(--primary-text); border-radius: 4px; display: flex; align-items: center; padding: 0 12px; font-size: 12px; font-weight: 500; cursor: pointer; }
+  .empty-box { min-height: 270px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--muted); gap: 8px; padding: 30px 16px; }
+  .empty-box strong { color: var(--text); font-size: 15px; font-weight: 600; }
+
+  /* Denom rows */
+  .denom-head, .denom-row { display: grid; grid-template-columns: 98px 1fr 110px; align-items: center; padding: 8px 2px; border-bottom: 1px solid var(--border); }
+  .denom-head { font-size: 12px; font-weight: 600; }
+  .denom-head div:last-child, .denom-row div:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .denom-input { width: 78px; height: 30px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-alt); color: var(--text); font-size: 13px; }
+  .tot-line { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
+  .tot-line strong { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* Caja / Facturación */
+  .caja-shell { display: flex; flex-direction: column; gap: 10px; min-height: calc(100vh - 96px); }
+  .caja-top-grid { display: grid; grid-template-columns: 1.15fr 1.15fr 1.15fr auto; gap: 10px; }
+  .caja-meta-card { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; box-shadow: var(--shadow-sm); }
+  .caja-meta-card.err { border-color: var(--danger); box-shadow: 0 0 0 2px rgba(220,38,38,.18); }
+  .caja-meta-label { font-size: 11px; color: var(--muted); }
+  .caja-meta-val { border: none; background: transparent; width: 100%; font-size: 13px; font-weight: 500; color: var(--text); outline: none; cursor: pointer; }
+  .caja-bar-row { display: flex; gap: 10px; }
+  .caja-prod-btn { height: 44px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; box-shadow: var(--shadow-sm); }
+  .caja-barcode-card { flex: 1; height: 44px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); padding: 0 12px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-sm); }
+  .caja-barcode-card label { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .caja-barcode-card input { flex: 1; height: 32px; border: 1px solid var(--border); border-radius: 6px; padding: 0 10px; background: var(--bg); color: var(--text); font-size: 12.5px; outline: none; }
+  .caja-canvas { flex: 1; min-height: 255px; background: var(--canvas); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+  .caja-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: 15px; }
+  .caja-table-wrap { display: none; padding: 10px; overflow-y: auto; flex: 1; }
+  .caja-table-wrap table { background: var(--surface); border-radius: 8px; overflow: hidden; }
+  .caja-bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .caja-items-card { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 9px 13px; }
+  .caja-confirm-btn { height: 44px; width: 100%; border-radius: 8px; border: none; margin-top: 8px; background: oklch(60% 0 0); color: #fff; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+  .caja-confirm-btn.ready { background: var(--primary); color: var(--primary-text); }
+  .caja-totals-card { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 11px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .caja-tot-row { display: flex; justify-content: space-between; font-size: 13.5px; padding: 2px 0; font-variant-numeric: tabular-nums; }
+  .caja-tot-row.final { font-size: 15.5px; font-weight: 600; padding-top: 8px; border-top: 1px solid var(--border); }
+
+  .filter-chip { height: 30px; padding: 0 11px; border-radius: 7px; border: 1px dashed var(--border-strong); background: var(--surface); font-size: 12px; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; }
+  .note-amber { background: var(--amber-bg); border: 1px solid var(--amber-bd); color: var(--amber); border-radius: 8px; padding: 9px 13px; font-size: 12.5px; margin-bottom: 12px; }
+
+  /* BottomBarForm */
+  .bottom-bar {
+    position: fixed; left: calc(var(--sidebar-w) + 18px); right: 18px; bottom: 0; height: 56px;
+    background: var(--surface); border: 1px solid var(--border); border-bottom: none;
+    border-radius: 10px 10px 0 0; display: none; align-items: center; justify-content: space-between; padding: 0 18px; z-index: 20; box-shadow: var(--shadow-sm);
+  }
+  .sidebar.collapsed ~ .main .bottom-bar { left: 18px; }
+  .bottom-bar.show { display: flex; }
+  .bottom-meta { font-size: 12px; color: var(--muted); }
+  .bottom-meta strong { display: block; color: var(--text); font-weight: 500; font-size: 13px; }
+
+  /* Floating Tutorial Controller with Speed Control + Pause */
+  .demo-dock {
+    position: fixed; right: 16px; bottom: 12px; z-index: 90;
+    background: #141414; color: #fafafa; border: 1px solid #27272a;
+    border-radius: 999px; padding: 5px 8px 5px 10px; display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 10px 28px rgba(0,0,0,.26); font-size: 12px; flex-wrap: nowrap;
+  }
+  .demo-dock.pushed { bottom: 64px; }
+  .demo-dock select { background: #27272a; color: #fafafa; border: 1px solid #3f3f46; border-radius: 999px; padding: 5px 9px; font-size: 12px; outline: none; }
+  .demo-dock button { border: none; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 500; cursor: pointer; background: #2563eb; color: #fff; white-space: nowrap; }
+  .demo-dock button.ghost { background: #27272a; color: #fafafa; padding: 5px 9px; }
+  .demo-dock button.stop { background: #dc2626; color: #fff; padding: 5px 9px; }
+  .spd-lbl { color: #a1a1aa; font-size: 11px; padding-left: 3px; }
+
+  /* Highlight, Subtitle Pill, Cursor */
+  .hl { outline: 3px solid #2563eb !important; outline-offset: 2px; box-shadow: 0 0 0 6px rgba(37,99,235,.22) !important; position: relative; z-index: 6; }
+  .sub-bar { position: fixed; left: calc(var(--sidebar-w) + 20px); right: 20px; bottom: 116px; display: none; justify-content: center; pointer-events: none; z-index: 95; }
+  .sub-pill { background: rgba(9,9,11,.94); color: #fff; padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 500; max-width: 820px; text-align: center; line-height: 1.45; box-shadow: 0 12px 30px rgba(0,0,0,.32); }
+  .step-chip { display: inline-block; background: #2563eb; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-right: 8px; }
+  .cursor { position: fixed; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid #2563eb; background: rgba(37,99,235,.22); pointer-events: none; z-index: 150; display: none; transform: translate(-50%,-50%); transition: left .55s cubic-bezier(.22,.61,.36,1), top .55s cubic-bezier(.22,.61,.36,1), transform .14s; }
+  .cursor.down { transform: translate(-50%,-50%) scale(.72); background: rgba(37,99,235,.6); }
+
+  /* Toast & Modals */
+  .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 160; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; box-shadow: 0 12px 30px rgba(0,0,0,.15); display: none; min-width: 280px; font-size: 12.5px; }
+  .toast strong { display: block; font-size: 13px; }
+  .toast.ok strong { color: var(--green); }
+  .toast.err { border-color: var(--danger-bd); background: var(--danger-bg); }
+  .toast.err strong { color: var(--danger); }
+  .toast.warn { border-color: var(--amber-bd); background: var(--amber-bg); }
+  .toast.warn strong { color: var(--amber); }
+
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 120; }
+  .modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; width: 470px; max-width: 95vw; box-shadow: 0 24px 60px rgba(0,0,0,.28); max-height: 92vh; overflow-y: auto; }
+  .modal-lg { width: 840px; }
+  .modal h3 { margin: 0 0 2px; font-size: 16.5px; font-weight: 600; }
+  .modal p.msub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .kpi-pay { border-radius: 9px; padding: 10px 12px; border: 1px solid var(--border); }
+  .kpi-pay.err { background: var(--danger-bg); border-color: var(--danger-bd); color: var(--danger); }
+  .kpi-pay.ok { background: var(--green-bg); border-color: var(--green-bd); color: var(--green); }
+  .kpi-pay small { display: block; font-size: 11px; opacity: .85; }
+  .kpi-pay strong { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .seg-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-alt); padding: 3px; border-radius: 8px; margin-bottom: 14px; }
+  .seg-tab { border: none; background: transparent; padding: 6px; border-radius: 6px; font-size: 12.5px; font-weight: 500; cursor: pointer; color: var(--muted); }
+  .seg-tab.active { background: var(--primary); color: var(--primary-text); }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 320px; background: var(--surface); border-left: 1px solid var(--border); padding: 20px; z-index: 125; display: none; box-shadow: -12px 0 32px rgba(0,0,0,.1); }
+  .drawer.open { display: flex; flex-direction: column; }
+
+  @media (max-width: 860px) { .grid-2, .dash-grid, .grid-3, .caja-top-grid, .caja-bottom-grid { grid-template-columns: 1fr; } }
+.sub-meta{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(255,255,255,.14);color:rgba(255,255,255,.92);vertical-align:middle;white-space:nowrap}
+.sub-meta.speaking::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;animation:subPulse 1s infinite}
+.sub-meta.pause::before{content:"";width:7px;height:7px;border-radius:50%;background:#f59e0b;display:inline-block}
+@keyframes subPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ===== SIDEBAR COMPLETO (Copia exacta del video POS-ML) ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">ML</div>
+      <div>
+        <div class="brand-name">POS-ML</div>
+        <div class="brand-ver">v1.9.44+20261220.1555</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="nav-group" id="grpFact">
+        <button class="nav-group-btn" onclick="document.getElementById('grpFact').classList.toggle('closed')">
+          <span>Facturación</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-group-items">
+          <div class="nav-item active" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Dashboard</span></div>
+          <div class="nav-item" data-nav="arqueos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 8v8M12 10v6M15 7v9"/></svg><span>Arqueos</span></div>
+          <div class="nav-item" data-nav="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1M12 6v2m0 8v2"/></svg><span>Caja</span></div>
+          <div class="nav-item" data-nav="depositos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Depósitos</span></div>
+          <div class="nav-item" data-nav="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clientes</span></div>
+          <div class="nav-item" data-nav="cajachica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5Z"/></svg><span>Caja Chica</span></div>
+        </div>
+      </div>
+      <div class="nav-group" id="grpInv">
+        <button class="nav-group-btn" onclick="document.getElementById('grpInv').classList.toggle('closed')">
+          <span>Inventario</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-group-items">
+          <div class="nav-item" data-nav="productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg><span>Productos</span></div>
+        </div>
+      </div>
+    </nav>
+    <div class="side-foot">
+      <button class="btn-logout" onclick="showToast('Sesión demo','Usuario CAJAPRUEBA activo.')"><span>Cerrar Sesión</span><span>→</span></button>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="icon-plain" onclick="document.getElementById('sidebar').classList.toggle('collapsed')" title="Mostrar / ocultar menú">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+        </button>
+        <div class="tb-divider"></div>
+      </div>
+      <div class="tb-right">
+        <button class="icon-box-btn" title="Bloquear" onclick="showToast('Pantalla bloqueada','Solo demostración.')">🔒</button>
+        <button class="icon-box-btn" id="btnTheme" title="Modo oscuro / claro">☀</button>
+        <div class="status-pill"><div><div class="sp-label">Sucursal asignada</div><div class="sp-val">Sucursal De Pruebas</div></div><div class="sp-icon">🏪</div></div>
+        <div class="status-pill"><div><div class="sp-label online">Conectado</div><div class="sp-val">CAJAPRUEBA</div></div><div class="sp-icon">👤</div></div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 0) DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="page-head"><div><h1 class="page-title">Dashboard</h1><p class="page-sub">Sucursal MANAGUA, Sucursal De Pruebas</p></div></div>
+        <div class="card dash-kpi" onclick="goView('clientes')" style="cursor:pointer">
+          <div>
+            <div style="font-size:13.5px;font-weight:600">Clientes</div>
+            <div class="dash-kpi-v" id="dashCliCount">4.00</div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px">Clientes registrados</div>
+          </div>
+          <span style="font-size:22px;color:var(--muted)">👥</span>
+        </div>
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-title">Movimientos Pendientes</div>
+            <div class="card-sub">Lista de movimientos de inventario sin completar</div>
+            <div class="chart-area"><div style="display:flex;align-items:center;gap:10px;width:100%"><div class="chart-bar">CORRECCIONES</div><span style="font-size:12px;color:var(--muted)">1</span></div></div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="card-title">Vendedores</div>
+              <div class="card-sub">Rendimiento del mes actual</div>
+              <input class="input" placeholder="Buscar vendedor..." style="width:160px;margin-bottom:10px" />
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0">
+                <div style="display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:999px;background:var(--surface-alt);display:grid;place-items:center;font-size:12px">NA</div><div><div style="font-size:13px;font-weight:600">NO APLICA</div><div style="font-size:11.5px;color:var(--muted)">7 facturas</div></div></div>
+                <strong style="font-size:13.5px">C$ 3,970.00</strong>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--muted)">Vendedores registrados: 1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1) ARQUEOS -->
+      <section class="view" id="view-arqueos">
+        <div class="page-head">
+          <div><h1 class="page-title" id="arqTitle">Historial de Arqueos</h1><p class="page-sub">Aperturas y cierres de hoy y cierre de caja de la sucursal MANAGUA, Sucursal De Pruebas</p></div>
+          <div class="head-actions" id="arqActions"></div>
+        </div>
+        <div class="card" id="arqEmptyCard"><div class="empty-box"><strong>La caja "Caja 1" no ha sido aperturada.</strong><span>Para comenzar a registrar arqueos, primero debe aperturar una caja.</span></div></div>
+        <div class="card" id="arqTableCard" style="display:none;overflow-x:auto"><table class="dt"><thead><tr><th>Número</th><th>Estado</th><th>Creado por</th><th>Fecha Apertura</th><th>Fecha Cierre</th><th>Moneda</th><th class="num">Monto Apertura</th><th class="num">Total arqueo</th><th class="num">Depósitos</th><th class="num">Facturado</th></tr></thead><tbody id="arqTbody"></tbody></table></div>
+      </section>
+
+      <!-- 2) APERTURA / REAPERTURA -->
+      <section class="view" id="view-apertura">
+        <div class="page-head"><div class="page-title-row"><button class="back-btn" onclick="goView('arqueos')">←</button><div><h1 class="page-title" id="openTitle">Apertura de Caja</h1><p class="page-sub">Llena los datos solicitados para abrir la caja</p></div></div></div>
+        <div class="grid-2">
+          <div class="card"><h2 class="card-title">Denominación en Córdobas</h2><p class="card-sub">Por favor, ingresa la cantidad de cada denominación</p><div class="denom-head"><div>Cantidad</div><div>Denominación</div><div>Total</div></div><div id="apCord"></div><div class="tot-line"><span>Monto Total:</span><strong id="apTotC">C$ 0.00</strong></div></div>
+          <div class="card"><h2 class="card-title">Denominación en Dólares</h2><p class="card-sub">Por favor, ingresa la cantidad de cada denominación</p><div class="denom-head"><div>Cantidad</div><div>Denominación</div><div>Total</div></div><div id="apUsd"></div><div class="tot-line"><span>Monto Total:</span><strong id="apTotU">$ 0.00</strong></div></div>
+        </div>
+      </section>
+
+      <!-- 3) CAJA / FACTURACIÓN -->
+      <section class="view" id="view-caja">
+        <div class="caja-shell">
+          <div class="caja-top-grid">
+            <div class="caja-meta-card" id="cardCliente"><div class="caja-meta-label">Cliente</div><select class="caja-meta-val" id="fCliente"><option>Cliente Contado</option><option>Cliente de prueba</option><option>JOSE DE JESUS GARCIA</option></select></div>
+            <div class="caja-meta-card" id="cardVendedor"><div class="caja-meta-label">Vendedor</div><select class="caja-meta-val" id="fVendedor" onchange="document.getElementById('cardVendedor').classList.remove('err')"><option value="">Seleccione vendedor</option><option value="NO APLICA">NO APLICA</option><option value="Claudia Espinoza">Claudia Espinoza</option></select></div>
+            <div class="caja-meta-card" id="cardBodega"><div class="caja-meta-label">Bodega</div><select class="caja-meta-val" style="font-weight:600"><option>Bodega 1</option><option>Bodega Principal</option></select></div>
+            <div class="caja-meta-card" id="cardTC" style="min-width:118px"><div class="caja-meta-label">TC</div><div class="caja-meta-val" style="font-weight:600">C$36.6243</div></div>
+          </div>
+          <div class="caja-bar-row">
+            <button class="caja-prod-btn" id="btnProdModal" onclick="document.getElementById('modalProdBg').style.display='flex'">👁 Productos</button>
+            <div class="caja-barcode-card" id="cardBarcode"><label for="fBarcode">Código de Barras</label><input id="fBarcode" placeholder="Escanee o escriba el código de barras" onkeydown="if(event.key==='Enter'){addItem('VT83','BLUSA DE VERANO L/M',59);this.value='';}" /></div>
+          </div>
+          <div class="caja-canvas" id="cajaCanvas">
+            <div class="caja-empty" id="cajaEmpty"><div>No se han agregado productos</div></div>
+            <div class="caja-table-wrap" id="cajaTableWrap"><table class="dt"><thead><tr><th>Departamento</th><th>Código</th><th>Descripción</th><th>U/M</th><th class="num">Cantidad</th><th class="num">Precio</th><th class="num">Total</th></tr></thead><tbody id="tblFact"></tbody></table></div>
+          </div>
+          <div class="caja-bottom-grid">
+            <div>
+              <div class="caja-items-card" id="cardItems"><div style="font-size:11.5px;color:var(--muted)">Items</div><div style="font-size:16px;font-weight:600" id="fItemsCount">0</div></div>
+              <button class="caja-confirm-btn" id="btnConfirmarCompra" onclick="abrirCobro()">Confirmar Compra</button>
+            </div>
+            <div class="caja-totals-card" id="cardTotals">
+              <div><div class="caja-tot-row"><span>Subtotal:</span><strong id="fSubtotal">C$ 0.00</strong></div><div class="caja-tot-row"><span>Impuestos:</span><strong id="fTax">C$ 0.00</strong></div></div>
+              <div class="caja-tot-row final"><span>Total:</span><strong id="fTotal">C$ 0.00</strong></div>
+              <div class="caja-tot-row" style="font-size:12px;color:var(--muted)"><span>Total USD:</span><strong id="fTotalUsd">$ 0.00</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4) PRE-CIERRE & CIERRE -->
+      <section class="view" id="view-cierre">
+        <div class="page-head"><div class="page-title-row"><button class="back-btn" onclick="goView('arqueos')">←</button><div><h1 class="page-title" id="cieTitle">Pre-Cierre de Caja</h1><p class="page-sub" id="cieSub">Llena los datos solicitados para pre-cerrar la caja</p></div></div></div>
+        <div class="grid-2">
+          <div class="card"><h2 class="card-title">Pagos realizados</h2><p class="card-sub">Lista de pagos digitales</p><div style="display:flex;justify-content:space-between;font-size:13px" id="cieDigRow"><span>COMPRA CLICK Córdobas</span><strong>C$ 59.00</strong></div></div>
+          <div class="card"><h2 class="card-title">Totales de pago</h2><p class="card-sub">Lista de totales agrupados por método de pago</p><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600"><span>Gran Total</span><span id="cieGranTot">C$ 59.00</span></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h2 class="card-title">Arqueo en Córdobas</h2><p class="card-sub">Registra la cantidad de cada denominación que tiene en caja</p><div class="denom-head"><div>Cantidad</div><div>Denominación</div><div>Total</div></div><div id="cieCord"></div><div class="tot-line"><span>Monto Total:</span><strong id="cieTotC">C$ 0.00</strong></div></div>
+          <div class="card"><h2 class="card-title">Arqueo en Dólares</h2><p class="card-sub">Registra la cantidad de cada denominación que tiene en caja</p><div class="denom-head"><div>Cantidad</div><div>Denominación</div><div>Total</div></div><div id="cieUsd"></div><div class="tot-line"><span>Monto Total:</span><strong id="cieTotU">$ 0.00</strong></div></div>
+        </div>
+        <div class="card" id="cieDepCard" style="display:none">
+          <h2 class="card-title">Depósitos</h2>
+          <p class="card-sub">Selecciona quién depositó y la cuenta destino</p>
+          <div class="grid-3" style="align-items:end">
+            <div><div style="font-size:12px;color:var(--muted)">Córdobas</div><strong id="cieDepAmt" style="font-size:16px">C$ 0.00</strong></div>
+            <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px">Depositado por</label><select class="select" id="cieDepPor" style="width:100%"><option value="">Seleccionar quién depositó</option><option value="ULTRAVAL">ULTRAVAL</option><option value="MOTORIZADO">MOTORIZADO</option><option value="SUCURSAL">SUCURSAL</option></select></div>
+            <div><label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px">Cuenta</label><select class="select" id="cieDepCta" style="width:100%"><option value="">Seleccionar Cuenta</option><option value="BAC - NIO - 000192092">BAC - NIO - 000192092</option><option value="BANPRO - NIO - 100229110">BANPRO - NIO - 100229110</option></select></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5) DEPÓSITOS -->
+      <section class="view" id="view-depositos">
+        <div class="page-head">
+          <div><h1 class="page-title">Depósitos</h1><p class="page-sub">Lista de depósitos de razón social MOVISA</p></div>
+          <div class="head-actions"><input class="input" placeholder="Buscar por cuenta, número..." style="width:210px" /><button class="btn btn-primary">+ Nuevo</button></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px"><span class="filter-chip">+ Banco</span><span class="filter-chip">+ Estado</span><span class="filter-chip">+ Fecha de creación</span></div>
+        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Fecha de creación</th><th>ID</th><th>Estado</th><th>Sucursal</th><th>Razón social</th><th>Creado por</th><th>Tipo de envío</th></tr></thead><tbody id="depTbody"></tbody></table></div>
+      </section>
+
+      <!-- 6) EDITAR DEPÓSITO -->
+      <section class="view" id="view-dep-edit">
+        <div class="page-head">
+          <div class="page-title-row"><button class="back-btn" onclick="goView('depositos')">←</button><div><h1 class="page-title" id="depEditTitle">#DP31 Editar Depósito</h1><p class="page-sub">Datos generales del depósito</p></div></div>
+          <button class="btn" onclick="document.getElementById('histDrawer').classList.add('open')">Historial</button>
+        </div>
+        <div class="note-amber">Nota: Una vez guardada la referencia, todos los campos quedan bloqueados para edición.</div>
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">Datos del depósito</h2><p class="card-sub">Datos generales del depósito</p>
+            <div class="grid-2" style="gap:10px;margin-bottom:10px">
+              <div><label style="font-size:12px;color:var(--muted)">Banco*</label><input class="input" value="BAC" disabled style="width:100%" /></div>
+              <div><label style="font-size:12px;color:var(--muted)">Cuenta*</label><input class="input" value="Córdobas - 000192092" disabled style="width:100%" /></div>
+              <div><label style="font-size:12px;color:var(--muted)">Referencia</label><input class="input" id="deRef" placeholder="Referencia del depósito" style="width:100%" /></div>
+              <div><label style="font-size:12px;color:var(--muted)">Monto*</label><input class="input" id="deMonto" value="0.05" disabled style="width:100%" /></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">Fecha del depósito</h2><p class="card-sub">Fecha en que se realizó el depósito</p>
+            <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">Fecha depósito*</label>
+            <input class="input" id="deFecha" type="date" style="width:100%" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 7) CLIENTES (Exact match to video 01:49–02:51) -->
+      <section class="view" id="view-clientes">
+        <div class="page-head">
+          <div><h1 class="page-title">Clientes</h1><p class="page-sub">Lista de clientes de NICARAGUA</p></div>
+          <div class="head-actions"><input class="input" placeholder="Buscar por código, nombre..." style="width:210px" /><button class="btn btn-primary" id="btnNewCli" onclick="openCliForm()">+ Nuevo</button></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px"><span class="filter-chip">+ Tipo ID</span><span class="filter-chip">+ Vendedor</span></div>
+        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Código</th><th>Nombre</th><th>Contacto</th><th>Vendedor</th><th>Teléfono</th><th>Email</th><th>Tipo ID</th><th>ID</th></tr></thead><tbody id="cliTbody"></tbody></table></div>
+      </section>
+
+      <!-- 7b) CREAR NUEVO CLIENTE -->
+      <section class="view" id="view-cli-new">
+        <div class="page-head"><div class="page-title-row"><button class="back-btn" onclick="goView('clientes')">←</button><div><h1 class="page-title">Crear nuevo cliente</h1><p class="page-sub">Datos generales del cliente</p></div></div></div>
+        <div class="card">
+          <h2 class="card-title">Datos del cliente</h2><p class="card-sub">Datos generales del cliente registrado</p>
+          <div class="grid-3" style="gap:12px;margin-bottom:12px">
+            <div><label style="font-size:12px">Nombre*</label><input class="input" id="cliNom" placeholder="Nombre del cliente" style="width:100%" /><div class="err-msg" id="errCliNom">El nombre debe tener al menos 3 caracteres.</div></div>
+            <div><label style="font-size:12px">Contacto</label><input class="input" id="cliCon" placeholder="Nombre del contacto" style="width:100%" /></div>
+            <div><label style="font-size:12px">Vendedor asignado*</label><select class="select" id="cliVend" style="width:100%"><option value="">Seleccionar vendedor</option><option value="NO APLICA">NO APLICA</option><option value="Claudia Espinoza">Claudia Espinoza</option></select></div>
+            <div><label style="font-size:12px">Tipo ID*</label><select class="select" id="cliTipo" style="width:100%"><option value="">Seleccionar Tipo ID</option><option value="CEDULA">CEDULA</option><option value="RUC">RUC</option></select><div class="err-msg" id="errCliTipo">Este campo es requerido.</div></div>
+            <div><label style="font-size:12px">Email</label><input class="input" id="cliEmail" placeholder="Correo del cliente" style="width:100%" /><div class="err-msg" id="errCliEmail">Por favor, introduce un email válido.</div></div>
+            <div><label style="font-size:12px">Teléfono</label><input class="input" id="cliTel" placeholder="Teléfono del cliente" style="width:100%" /></div>
+            <div><label style="font-size:12px">ID*</label><input class="input" id="cliIdNum" placeholder="Número de identificación del cliente" style="width:100%" /><div class="err-msg" id="errCliId">El número de ID es requerido.</div></div>
+            <div style="display:flex;align-items:center;gap:8px;padding-top:18px"><input type="checkbox" id="cliExento" /><label for="cliExento" style="font-size:13px">Exento de impuestos</label></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8) CAJA CHICA (Exact match to video 01:10–01:48) -->
+      <section class="view" id="view-cajachica">
+        <div class="page-head"><div><h1 class="page-title">Lista de cajas chicas</h1><p class="page-sub">Seleccione una caja chica para gestionar.</p></div></div>
+        <div class="card" id="ccCard" style="max-width:340px;cursor:pointer" onclick="goView('cc-detail')">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <strong style="font-size:15px">CAJA CHICA</strong>
+            <span class="pill pill-err" id="ccBadge">Cerrada</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Sucursal De Pruebas</div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Monto asignado</span><strong>C$ 250.00</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Balance</span><strong id="ccCardBal">C$ 250.00</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Monto usado</span><strong id="ccCardUsed">C$ 0.00</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:8px"><span>Uso</span><span id="ccCardPct">0.0%</span></div>
+          <div class="prog-track"><div class="prog-fill" id="ccCardFill" style="width:0%"></div></div>
+        </div>
+      </section>
+
+      <!-- 8b) SALIDAS DE CAJA CHICA -->
+      <section class="view" id="view-cc-detail">
+        <div class="page-head">
+          <div class="page-title-row"><button class="back-btn" onclick="goView('cajachica')">←</button><div><h1 class="page-title">Salidas de caja chica "CAJA CHICA"</h1><p class="page-sub">Registros de egresos vinculados a la caja chica</p></div></div>
+          <div class="head-actions" id="ccActions"></div>
+        </div>
+        <div class="card" id="ccClosedBox">
+          <div class="empty-box"><strong>La caja chica está cerrada.</strong><button class="btn btn-primary" id="btnAbrirCC" onclick="abrirCajaChica()" style="margin-top:8px">Abrir Caja Chica</button></div>
+        </div>
+        <div id="ccOpenArea" style="display:none">
+          <div class="grid-3" style="margin-bottom:14px">
+            <div class="card" style="margin:0"><div style="font-size:12px;color:var(--muted)">Monto usado</div><strong style="font-size:20px" id="ccKpiUsed">C$ 0.00</strong></div>
+            <div class="card" style="margin:0"><div style="font-size:12px;color:var(--muted)">Balance</div><strong style="font-size:20px" id="ccKpiBal">C$ 250.00 / C$ 250.00</strong></div>
+            <div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Dinero utilizado</span><span id="ccKpiPct">0.0%</span></div><div class="prog-track"><div class="prog-fill" id="ccKpiFill" style="width:0%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:4px">de C$ 250.00</div></div>
+          </div>
+          <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Gasto</th><th>Motivo</th><th>Factura</th><th>Proveedor</th><th>Fecha Documento</th><th>Moneda</th><th class="num">Monto</th><th>Creado por</th></tr></thead><tbody id="ccTbody"><tr><td colspan="8" style="text-align:center;color:var(--muted);padding:34px">No hay registros</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- 9) PRODUCTOS (Inventario) -->
+      <section class="view" id="view-productos">
+        <div class="page-head">
+          <div><h1 class="page-title">Productos</h1><p class="page-sub">Catálogo de inventario · Bodega 1</p></div>
+          <div class="head-actions"><input class="input" id="prodSearch" placeholder="Buscar por código o descripción..." oninput="renderProductos()" style="width:230px" /></div>
+        </div>
+        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Código de Barra</th><th>Departamento</th><th>Descripción</th><th class="num">Precio</th><th class="num">Stock</th><th>Aplica IVA</th></tr></thead><tbody id="prodTbody"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- BottomBarForm -->
+<footer class="bottom-bar" id="bottomBar">
+  <div class="bottom-meta"><strong id="bbTitle">Apertura de Caja</strong><span id="bbSub"></span></div>
+  <button class="btn btn-primary" id="bbBtn">Confirmar</button>
+</footer>
+
+<!-- Floating Tutorial Controller: Selector + Velocidad + Pausa + Voz -->
+<div class="demo-dock" id="demoDock">
+  <select id="demoSelect">
+    <option value="1">1. Apertura de Caja</option>
+    <option value="2">2. Facturación (Completa)</option>
+    <option value="3">3. Precierre</option>
+    <option value="4">4. Reapertura</option>
+    <option value="5">5. Salida de Efectivo</option>
+    <option value="6">6. Cierre de Caja</option>
+    <option value="7">7. Depósitos</option>
+    <option value="8">8. Clientes (+ Nuevo)</option>
+    <option value="9">9. Caja Chica</option>
+    <option value="10">10. Productos (Inventario)</option>
+  </select>
+  <span class="spd-lbl">Vel.</span>
+  <select id="speedSelect" title="Velocidad del tutorial">
+    <option value="0.5">0.5×</option>
+    <option value="0.75">0.75×</option>
+    <option value="1" selected>1×</option>
+    <option value="1.25">1.25×</option>
+    <option value="1.5">1.5×</option>
+    <option value="2">2×</option>
+  </select>
+  <button id="btnPlayDemo">▶ Iniciar</button>
+  <button class="ghost" id="btnPauseDemo" style="display:none">⏸ Pausa</button>
+  <button class="stop" id="btnStopDemo" style="display:none">■</button>
+  <button class="ghost" id="btnVoice">Voz: Off</button>
+</div>
+
+<div class="sub-bar" id="subBar"><div class="sub-pill" id="subPill"></div></div>
+<div class="cursor" id="cursor"></div>
+<div class="toast" id="toast"><strong id="tTitle"></strong><span id="tMsg"></span></div>
+
+<!-- MODAL: Lista de Productos bodega -->
+<div class="modal-bg" id="modalProdBg">
+  <div class="modal modal-lg">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div><h3>Lista de Productos bodega: Bodega 1</h3><p class="msub">Lista de productos</p></div><button class="btn btn-sm" onclick="document.getElementById('modalProdBg').style.display='none'">×</button></div>
+    <table class="dt"><thead><tr><th>Código</th><th>Depto.</th><th>Descripción</th><th class="num">Precio</th><th class="num">Stock</th></tr></thead><tbody id="modalProdBody"></tbody></table>
+  </div>
+</div>
+
+<!-- MODAL: Generar factura -->
+<div class="modal-bg" id="modalPayBg">
+  <div class="modal modal-lg">
+    <h3>Generar factura</h3>
+    <p class="msub">Selecciona los métodos de pago y completa los datos</p>
+    <div style="margin-bottom:10px"><span class="pill pill-reg" style="background:var(--primary);color:var(--primary-text)">Contado</span></div>
+    <div class="grid-3" id="payKpis" style="margin-bottom:12px">
+      <div class="kpi-pay"><small>Monto Factura</small><strong id="payTotalTxt">C$ 0.00</strong></div>
+      <div class="kpi-pay err" id="kpiFalta"><small>Faltante</small><strong id="payFaltaTxt">C$ 0.00</strong></div>
+      <div class="kpi-pay ok"><small>Cambio</small><strong id="payCambioTxt">C$ 0.00</strong></div>
+    </div>
+    <div class="grid-2" style="gap:10px;margin-bottom:10px">
+      <div><label style="font-size:12px;color:var(--muted)">Vendedor</label><input class="input" id="payVendTxt" disabled style="width:100%" /></div>
+      <div><label style="font-size:12px;color:var(--muted)">Comentarios</label><input class="input" id="payCom" placeholder="Comentarios adicionales para la factura" style="width:100%" /></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px"><strong style="font-size:13.5px">Métodos de pago</strong><button class="btn btn-sm" id="btnLimpiarPagos" onclick="clearPayInputs()">Limpiar todo</button></div>
+    <table class="dt" id="payTable">
+      <thead><tr><th>Método</th><th>Moneda</th><th>Monto</th><th>Referencia</th><th>N° Tarjeta</th></tr></thead>
+      <tbody>
+        <tr id="rowEfC"><td>EFECTIVO</td><td>Córdobas</td><td><input class="input pay-in" id="pmEfC" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td style="color:var(--muted)">N/A</td><td style="color:var(--muted)">N/A</td></tr>
+        <tr id="rowEfU"><td>EFECTIVO</td><td>Dólares</td><td><input class="input pay-in" id="pmEfU" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td style="color:var(--muted)">N/A</td><td style="color:var(--muted)">N/A</td></tr>
+        <tr id="rowPos"><td>POS-MANUAL</td><td>Córdobas</td><td><input class="input pay-in" id="pmPos" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td><input class="input" id="pmPosRef" placeholder="N° referencia" style="width:125px" /></td><td><input class="input" id="pmPos4" placeholder="Últimos 4" maxlength="4" style="width:85px" /></td></tr>
+        <tr id="rowClick"><td>COMPRA CLICK</td><td>Córdobas</td><td><input class="input pay-in" id="pmClick" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td><input class="input" id="pmClickRef" placeholder="N° referencia" style="width:125px" /></td><td><input class="input" id="pmClick4" placeholder="Últimos 4" maxlength="4" style="width:85px" /></td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+      <button class="btn" onclick="document.getElementById('modalPayBg').style.display='none'">Cancelar</button>
+      <button class="btn btn-primary" id="btnCobrarPrint" onclick="cobrarFactura()">Cobrar e imprimir</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Salida de Efectivo (Arqueos) -->
+<div class="modal-bg" id="modalSalBg">
+  <div class="modal">
+    <h3>Salida de Efectivo</h3>
+    <div class="seg-tabs" style="margin-top:10px">
+      <button class="seg-tab active" onclick="this.classList.add('active');this.nextElementSibling.classList.remove('active')">Depósito</button>
+      <button class="seg-tab" onclick="this.classList.add('active');this.previousElementSibling.classList.remove('active')">Otros Cobros</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+      <div><label style="font-size:12px;color:var(--muted)">Banco</label><select class="select" style="width:100%"><option>BAC</option><option>BANPRO</option></select></div>
+      <div><label style="font-size:12px;color:var(--muted)">Cuenta</label><select class="select" style="width:100%"><option>Córdobas - 000192092</option></select></div>
+      <div><label style="font-size:12px;color:var(--muted)">Monto</label><input class="input" id="salMonto" type="number" placeholder="Monto de la salida" style="width:100%" /></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="document.getElementById('modalSalBg').style.display='none'">Cancelar</button><button class="btn btn-primary" id="btnSaveSal" onclick="guardarSalida()">Guardar</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Agregar salida de caja (Caja Chica - video 01:18) -->
+<div class="modal-bg" id="modalCCOutBg">
+  <div class="modal">
+    <h3>Agregar salida de caja</h3>
+    <p class="msub">Registra una salida vinculada a la caja actual.</p>
+    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px">
+      <div><label style="font-size:12px">Fecha Documento</label><input class="input" type="date" value="2026-12-21" style="width:100%" /></div>
+      <div class="grid-2" style="gap:10px">
+        <div><label style="font-size:12px"># Factura / Recibo</label><input class="input" id="ccFac" placeholder="Factura o recibo" style="width:100%" /></div>
+        <div><label style="font-size:12px">Proveedor</label><input class="input" id="ccProv" placeholder="Nombre del proveedor" style="width:100%" /></div>
+      </div>
+      <div class="grid-2" style="gap:10px">
+        <div><label style="font-size:12px">Retiro en C$</label><input class="input" id="ccMonto" type="number" placeholder="0.00" style="width:100%" /></div>
+        <div><label style="font-size:12px">Gasto</label><select class="select" id="ccGasto" style="width:100%"><option>Artículos de Aseo y Cafetería</option><option>Transporte</option><option>Papelería</option><option>Alimentación</option><option>Empaque</option></select></div>
+      </div>
+      <div><label style="font-size:12px">Motivo</label><textarea class="input" id="ccMotivo" placeholder="Detalle del egreso"></textarea></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="document.getElementById('modalCCOutBg').style.display='none'">Cancelar</button><button class="btn btn-primary" id="btnSaveCCOut" onclick="guardarSalidaCC()">Guardar egreso</button></div>
+  </div>
+</div>
+
+<!-- MODAL: ¿Imprimir siguiente formato? -->
+<div class="modal-bg" id="modalPrintBg">
+  <div class="modal" style="width:400px">
+    <h3>¿Imprimir siguiente formato?</h3>
+    <p class="msub" id="printMsg">No es el formato que acaba de imprimirse. ¿Desea imprimir recibo de entrega?</p>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="finishPrint()">Omitir</button><button class="btn btn-primary" onclick="finishPrint()">Imprimir</button></div>
+  </div>
+</div>
+
+<!-- Drawer Historial Depósito -->
+<div class="drawer" id="histDrawer">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:15px">Historial de depósito</strong><div style="font-size:12px;color:var(--muted)">Cambios realizados en este depósito</div></div><button class="btn btn-sm" onclick="document.getElementById('histDrawer').classList.remove('open')">×</button></div>
+  <div class="empty-box" style="flex:1"><span>No hay registros de historial para este depósito.</span></div>
+</div>
+
+<script>
+const CORD_OPEN = [1000,500,200,100,50,20,10];
+const CORD_FULL = [1000,500,200,100,50,20,10,5,1,0.5,0.25];
+const USD_LIST  = [100,50,20,10,5,1];
+const TC = 36.6243;
+
+let boxOpen = false, boxMode = "pre", ccOpen = false, ccUsed = 0;
+let arqueos = [], ccRows = [], factItems = 0, factTotal = 0, currentDepIdx = 0;
+let voiceEnabled = false, afterPrint = null;
+let demoRunning = false, demoPaused = false, demoAbort = false;
+
+const productos = [
+  { code:"VT83", dept:"VARIOS", desc:"BLUSA DE VERANO L/M", price:59, stock:282, iva:"NO" },
+  { code:"NA10", dept:"SEDC",   desc:"CAMISA POLO",         price:87.5, stock:650, iva:"NO" },
+  { code:"FK35", dept:"VARIOS", desc:"BLUSA NANCY",         price:96.5, stock:36,  iva:"NO" },
+  { code:"FK20", dept:"VARIOS", desc:"CALCETINES",          price:43.5, stock:154, iva:"NO" },
+  { code:"FK9",  dept:"VARIOS", desc:"DEPORTIVA",           price:76.5, stock:189, iva:"NO" },
+];
+const clientes = [
+  { code:"CL75819", nom:"JOSE DE JESUS GARCIA", con:"-", vend:"NO APLICA", tel:"-", email:"jose@gmail.com", tipo:"CEDULA", id:"0012202006045F" },
+  { code:"CL75805", nom:"MARIA CECILIA",        con:"-", vend:"NO APLICA", tel:"-", email:"mariacelia@gmail.com", tipo:"CEDULA", id:"0011200060212D" },
+  { code:"CL75804", nom:"JOSE LUIS MENDOZA",    con:"-", vend:"NO APLICA", tel:"-", email:"josluis@gmail.com", tipo:"CEDULA", id:"001133899000L" },
+  { code:"CL1",     nom:"Cliente de prueba",    con:"-", vend:"Claudia Espinoza", tel:"-", email:"-", tipo:"CEDULA", id:"0011401251011P" },
+];
+const depositos = [
+  { fecha:"21/12/2026 11:37 AM", id:"DP31", estado:"REGISTRADO", suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"SUCURSAL", monto:"0.05", ref:"" },
+  { fecha:"21/12/2026 11:21 AM", id:"DP30", estado:"REGISTRADO", suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"SUCURSAL", monto:"1,900.00", ref:"" },
+  { fecha:"17/12/2026 04:45 PM", id:"DP24", estado:"PENDIENTE",  suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"SUCURSAL", monto:"1,526.00", ref:"88412" },
+  { fecha:"16/11/2026 03:09 PM", id:"DP19", estado:"APROBADO",   suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"MOTORIZADO", monto:"800.00", ref:"77201" },
+];
+
+function fmt(n, sym="C$") { return `${sym} ${Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}`; }
+function buildDenoms(hostId, list, sym, pfx, fn) {
+  document.getElementById(hostId).innerHTML = list.map(d => {
+    const k = String(d).replace(".","_");
+    return `<div class="denom-row"><div><input class="denom-input" id="${pfx}_${k}" type="number" min="0" value="0" oninput="${fn}()" /></div><div style="font-size:13px;font-weight:500">${fmt(d,sym)}</div><div style="font-size:13px;font-weight:500" id="t_${pfx}_${k}">${fmt(0,sym)}</div></div>`;
+  }).join("");
+}
+buildDenoms("apCord", CORD_OPEN, "C$", "ac", "calcOpen");
+buildDenoms("apUsd",  USD_LIST,  "$",  "au", "calcOpen");
+buildDenoms("cieCord", CORD_FULL, "C$", "cc", "calcCie");
+buildDenoms("cieUsd",  USD_LIST,  "$",  "cu", "calcCie");
+
+function calcOpen() {
+  let c=0,u=0;
+  CORD_OPEN.forEach(d=>{const k=String(d).replace(".","_");const q=Math.max(0,+document.getElementById(`ac_${k}`).value||0);c+=q*d;document.getElementById(`t_ac_${k}`).textContent=fmt(q*d,"C$");});
+  USD_LIST.forEach(d=>{const k=String(d).replace(".","_");const q=Math.max(0,+document.getElementById(`au_${k}`).value||0);u+=q*d;document.getElementById(`t_au_${k}`).textContent=fmt(q*d,"$");});
+  document.getElementById("apTotC").textContent=fmt(c,"C$"); document.getElementById("apTotU").textContent=fmt(u,"$"); return {c,u};
+}
+function calcCie() {
+  let c=0,u=0;
+  CORD_FULL.forEach(d=>{const k=String(d).replace(".","_");const q=Math.max(0,+document.getElementById(`cc_${k}`).value||0);c+=q*d;document.getElementById(`t_cc_${k}`).textContent=fmt(q*d,"C$");});
+  USD_LIST.forEach(d=>{const k=String(d).replace(".","_");const q=Math.max(0,+document.getElementById(`cu_${k}`).value||0);u+=q*d;document.getElementById(`t_cu_${k}`).textContent=fmt(q*d,"$");});
+  document.getElementById("cieTotC").textContent=fmt(c,"C$"); document.getElementById("cieTotU").textContent=fmt(u,"$"); document.getElementById("cieDepAmt").textContent=fmt(c,"C$"); return {c,u};
+}
+function showToast(title, msg, kind="ok") {
+  const t = document.getElementById("toast"); document.getElementById("tTitle").textContent=title; document.getElementById("tMsg").textContent=msg;
+  t.className="toast "+kind; t.style.display="block"; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display="none",3400);
+}
+
+function renderProductos() {
+  const q = (document.getElementById("prodSearch")?.value||"").toLowerCase();
+  const rows = productos.filter(p => !q || p.code.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+  document.getElementById("prodTbody").innerHTML = rows.map(p => `<tr><td><strong>${p.code}</strong></td><td><span class="pill-var">${p.dept}</span></td><td>${p.desc}</td><td class="num">${fmt(p.price)}</td><td class="num">${p.stock}</td><td>${p.iva}</td></tr>`).join("");
+  document.getElementById("modalProdBody").innerHTML = productos.map(p => `<tr class="clickable" onclick="addItem('${p.code}','${p.desc}',${p.price});document.getElementById('modalProdBg').style.display='none'"><td>${p.code}</td><td><span class="pill-var">${p.dept}</span></td><td>${p.desc}</td><td class="num">${fmt(p.price)}</td><td class="num">${p.stock}</td></tr>`).join("");
+}
+function renderClientes() {
+  document.getElementById("cliTbody").innerHTML = clientes.map(c => `<tr><td>${c.code}</td><td>${c.nom}</td><td>${c.con}</td><td>${c.vend}</td><td>${c.tel}</td><td>${c.email}</td><td><span class="pill-ced">${c.tipo}</span></td><td>${c.id}</td></tr>`).join("");
+  document.getElementById("dashCliCount").textContent = clientes.length.toFixed(2);
+}
+function renderDepositos() {
+  document.getElementById("depTbody").innerHTML = depositos.map((d,i)=>`<tr class="clickable" onclick="openDepEdit(${i})"><td>${d.fecha}</td><td><strong>${d.id}</strong></td><td><span class="pill ${d.estado==='REGISTRADO'?'pill-reg':d.estado==='PENDIENTE'?'pill-pen':'pill-apr'}">${d.estado}</span></td><td>${d.suc}</td><td>${d.rs}</td><td>${d.user}</td><td>${d.envio}</td></tr>`).join("");
+}
+function renderArqueos() {
+  const empty = document.getElementById("arqEmptyCard"), tbl = document.getElementById("arqTableCard"), act = document.getElementById("arqActions");
+  if (!boxOpen && arqueos.length === 0) {
+    empty.style.display="block"; tbl.style.display="none"; document.getElementById("arqTitle").textContent="Historial de Arqueos";
+    act.innerHTML=`<button class="btn btn-primary" id="btnAperturarTop" onclick="openApertura('open')">Aperturar Caja</button>`;
+  } else {
+    empty.style.display="none"; tbl.style.display="block";
+    document.getElementById("arqTitle").textContent = boxOpen ? "Arqueos Caja 1, Cierre #CR25" : "Historial de Arqueos";
+    act.innerHTML = boxOpen ? `<button class="btn" id="btnPreCierreTop" onclick="openCierre('pre')">Pre Cierre</button><button class="btn btn-primary" id="btnSalEfTop" onclick="document.getElementById('modalSalBg').style.display='flex'">Salida Efectivo</button>` : `<button class="btn btn-primary" id="btnAperturarTop" onclick="openApertura('reopen')">Aperturar Caja</button>`;
+    document.getElementById("arqTbody").innerHTML = arqueos.map(a=>`<tr><td>${a.num}</td><td><span class="pill ${a.est==='Abierto'?'pill-open':'pill-closed'}">${a.est}</span></td><td>CAJAPRUEBA</td><td>${a.fAp}</td><td>${a.fCi}</td><td>Córdobas</td><td class="num">${fmt(a.ap)}</td><td class="num">${fmt(a.arq)}</td><td class="num">${fmt(a.dep)}</td><td class="num">${fmt(a.fac)}</td></tr>`).join("");
+  }
+}
+function renderCajaChica() {
+  const bal = 250 - ccUsed, pct = Math.min(100, (ccUsed/250)*100);
+  document.getElementById("ccBadge").textContent = ccOpen ? "Abierta" : "Cerrada";
+  document.getElementById("ccBadge").className = "pill " + (ccOpen ? "pill-open" : "pill-err");
+  document.getElementById("ccCardBal").textContent = fmt(bal);
+  document.getElementById("ccCardUsed").textContent = fmt(ccUsed);
+  document.getElementById("ccCardPct").textContent = pct.toFixed(1)+"%";
+  document.getElementById("ccCardFill").style.width = pct+"%";
+  document.getElementById("ccClosedBox").style.display = ccOpen ? "none" : "block";
+  document.getElementById("ccOpenArea").style.display = ccOpen ? "block" : "none";
+  document.getElementById("ccActions").innerHTML = ccOpen ? `<button class="btn btn-primary" id="btnAddCCOut" onclick="document.getElementById('modalCCOutBg').style.display='flex'">+ Agregar Salida</button>` : "";
+  document.getElementById("ccKpiUsed").textContent = fmt(ccUsed);
+  document.getElementById("ccKpiBal").textContent = `${fmt(bal)} / C$ 250.00`;
+  document.getElementById("ccKpiPct").textContent = pct.toFixed(1)+"%";
+  document.getElementById("ccKpiFill").style.width = pct+"%";
+  if (ccRows.length > 0) {
+    document.getElementById("ccTbody").innerHTML = ccRows.map(r=>`<tr><td>${r.gasto}</td><td>${r.motivo}</td><td>${r.fac}</td><td>${r.prov}</td><td>21/12/2026</td><td>Córdobas</td><td class="num">${fmt(r.monto)}</td><td>CAJAPRUEBA</td></tr>`).join("");
+  }
+}
+
+function goView(v) {
+  document.querySelectorAll(".view").forEach(e=>e.classList.remove("active"));
+  document.getElementById("view-"+v).classList.add("active");
+  const navMap = { dashboard:"dashboard", arqueos:"arqueos", apertura:"arqueos", cierre:"arqueos", caja:"caja", depositos:"depositos", "dep-edit":"depositos", clientes:"clientes", "cli-new":"clientes", cajachica:"cajachica", "cc-detail":"cajachica", productos:"productos" };
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active", n.dataset.nav===navMap[v]));
+  const bar=document.getElementById("bottomBar"), bbT=document.getElementById("bbTitle"), bbS=document.getElementById("bbSub"), bbB=document.getElementById("bbBtn");
+  let show=false;
+  if (v==="apertura") { show=true; bbT.textContent="Apertura de Caja"; bbS.textContent=""; bbB.textContent="Confirmar"; bbB.onclick=confirmarApertura; }
+  else if (v==="arqueos" && boxOpen) { show=true; bbT.textContent="Realizar cierre total de caja"; bbS.textContent=""; bbB.textContent="Cierre"; bbB.onclick=()=>openCierre("final"); }
+  else if (v==="cierre") { show=true; bbT.textContent=boxMode==="pre"?"Pre-Cierre de Caja":"Cerrar Caja"; bbS.textContent=boxMode==="pre"?"Precierre - No se generan depósitos":"1 depósito generado"; bbB.textContent=boxMode==="pre"?"Confirmar Pre Cierre":"Confirmar Cierre"; bbB.onclick=confirmarCierre; }
+  else if (v==="dep-edit") { show=true; bbT.textContent="Guardar los cambios realizados"; bbS.textContent=""; bbB.textContent="Guardar"; bbB.onclick=guardarDeposito; }
+  else if (v==="cli-new") { show=true; bbT.textContent="Guardar los cambios realizados"; bbS.textContent=""; bbB.textContent="Guardar"; bbB.onclick=guardarCliente; }
+  bar.classList.toggle("show", show); document.getElementById("demoDock").classList.toggle("pushed", show);
+  if (v==="arqueos") renderArqueos(); if (v==="depositos") renderDepositos(); if (v==="clientes") renderClientes(); if (v==="cajachica"||v==="cc-detail") renderCajaChica(); if (v==="productos") renderProductos();
+}
+document.querySelectorAll(".nav-item").forEach(n=>n.addEventListener("click",()=>goView(n.dataset.nav)));
+
+function openApertura(mode) { document.getElementById("openTitle").textContent=mode==="reopen"?"Apertura de Caja (Reapertura)":"Apertura de Caja"; document.querySelectorAll("#apCord input,#apUsd input").forEach(i=>i.value=0); calcOpen(); goView("apertura"); }
+function confirmarApertura() { const {c,u}=calcOpen(); if(c<=0&&u<=0){showToast("Monto inválido","No se puede abrir la caja con un monto de 0","err");return;} boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:c,arq:0,dep:0,fac:0}); showToast("PDF generado correctamente","El documento se ha guardado como PDF","ok"); goView("caja"); }
+function addItem(code,desc,price) { document.getElementById("cajaEmpty").style.display="none"; document.getElementById("cajaTableWrap").style.display="block"; document.getElementById("tblFact").insertAdjacentHTML("beforeend",`<tr><td><span class="pill-var">VARIOS</span></td><td>${code}</td><td>${desc}</td><td>UND</td><td class="num">1</td><td class="num">${fmt(price)}</td><td class="num">${fmt(price)}</td></tr>`); factItems++; factTotal+=price; document.getElementById("fItemsCount").textContent=factItems; document.getElementById("fSubtotal").textContent=fmt(factTotal); document.getElementById("fTotal").textContent=fmt(factTotal); document.getElementById("fTotalUsd").textContent=fmt(factTotal/TC,"$"); document.getElementById("btnConfirmarCompra").classList.add("ready"); }
+function clearPayInputs() { document.querySelectorAll(".pay-in").forEach(i=>i.value=0); calcPay(); }
+function abrirCobro() { if(factItems===0){showToast("Sin productos","Agrega un producto primero.","warn");return;} const v=document.getElementById("fVendedor"); if(!v.value){document.getElementById("cardVendedor").classList.add("err");showToast("Vendedor requerido","Debe seleccionar un vendedor para guardar.","err");return;} document.getElementById("payTotalTxt").textContent=fmt(factTotal); document.getElementById("payVendTxt").value=v.value; clearPayInputs(); document.getElementById("modalPayBg").style.display="flex"; }
+function calcPay() { const paid=(+document.getElementById("pmEfC").value||0)+(+document.getElementById("pmEfU").value||0)*TC+(+document.getElementById("pmPos").value||0)+(+document.getElementById("pmClick").value||0); const d=paid-factTotal; document.getElementById("payFaltaTxt").textContent=fmt(d<0?-d:0); document.getElementById("payCambioTxt").textContent=fmt(d>0?d:0); document.getElementById("kpiFalta").className=d<0?"kpi-pay err":"kpi-pay"; }
+function cobrarFactura() { const cAmt=+document.getElementById("pmClick").value||0; if(cAmt>0&&(!document.getElementById("pmClickRef").value.trim()||!document.getElementById("pmClick4").value.trim())){document.getElementById("pmClickRef").classList.add("req-err");document.getElementById("pmClick4").classList.add("req-err");showToast("Campos obligatorios","Ingresa Referencia y Últimos 4.","err");return;} document.getElementById("modalPayBg").style.display="none"; factItems=0; factTotal=0; document.getElementById("tblFact").innerHTML=""; document.getElementById("cajaTableWrap").style.display="none"; document.getElementById("cajaEmpty").style.display="flex"; document.getElementById("fItemsCount").textContent="0"; document.getElementById("fSubtotal").textContent="C$ 0.00"; document.getElementById("fTotal").textContent="C$ 0.00"; document.getElementById("fTotalUsd").textContent="$ 0.00"; document.getElementById("btnConfirmarCompra").classList.remove("ready"); showToast("PDF generado correctamente","Factura emitida y guardada como PDF.","ok"); }
+function openCierre(mode) { boxMode=mode; document.getElementById("cieTitle").textContent=mode==="pre"?"Pre-Cierre de Caja":"Cierre de Caja"; document.getElementById("cieSub").textContent=mode==="pre"?"Llena los datos solicitados para pre-cerrar la caja":"Llena los datos solicitados para cerrar la caja"; document.getElementById("cieDepCard").style.display=mode==="final"?"block":"none"; document.querySelectorAll("#cieCord input,#cieUsd input").forEach(i=>i.value=0); calcCie(); goView("cierre"); }
+function confirmarCierre() { const {c}=calcCie(); if(boxMode==="final"&&(!document.getElementById("cieDepPor").value||!document.getElementById("cieDepCta").value)){showToast("Depósitos incompletos","Por favor, selecciona quien depositó y la cuenta para todos los depósitos","warn");return;} boxOpen=false; if(arqueos[0]){arqueos[0].est="Cerrado";arqueos[0].fCi="21/12/2026 11:39 AM";arqueos[0].arq=c;} if(boxMode==="final"){depositos.unshift({fecha:"21/12/2026 11:40 AM",id:"DP"+(32+depositos.length),estado:"REGISTRADO",suc:"Sucursal De Pruebas",rs:"MOVISA",user:"CAJAPRUEBA",envio:document.getElementById("cieDepPor").value,monto:c.toFixed(2),ref:""});} document.getElementById("printMsg").textContent=boxMode==="pre"?"¿Desea imprimir recibo de entrega de precierre?":"¿Desea imprimir recibo de entrega de cierre?"; afterPrint=()=>goView("arqueos"); document.getElementById("modalPrintBg").style.display="flex"; }
+function finishPrint() { document.getElementById("modalPrintBg").style.display="none"; if(afterPrint){const f=afterPrint;afterPrint=null;f();} }
+function guardarSalida() { const m=+document.getElementById("salMonto").value||0; if(m<=0){showToast("Monto inválido","Ingresa un monto mayor a 0.","err");return;} document.getElementById("modalSalBg").style.display="none"; showToast("Salida de efectivo registrada","El depósito ha sido creado exitosamente.","ok"); }
+function openDepEdit(i) { currentDepIdx=i; const d=depositos[i]; document.getElementById("depEditTitle").textContent=`#${d.id} Editar Depósito`; document.getElementById("deMonto").value=d.monto; document.getElementById("deRef").value=d.ref; document.getElementById("deRef").disabled=d.estado!=="REGISTRADO"; document.getElementById("deFecha").disabled=d.estado!=="REGISTRADO"; goView("dep-edit"); }
+function guardarDeposito() { const r=document.getElementById("deRef").value.trim(), f=document.getElementById("deFecha").value; if(!r||!f){showToast("Campos requeridos","Ingresa referencia y fecha.","err");return;} depositos[currentDepIdx].ref=r; depositos[currentDepIdx].estado="PENDIENTE"; showToast("Depósito Actualizado","El depósito ha sido guardado exitosamente.","ok"); goView("depositos"); }
+function openCliForm() { document.querySelectorAll(".err-msg").forEach(e=>e.classList.remove("show")); document.querySelectorAll("#view-cli-new input,#view-cli-new select").forEach(e=>{if(e.type!=="checkbox")e.value="";e.classList.remove("req-err");}); goView("cli-new"); }
+function guardarCliente() {
+  const nom=document.getElementById("cliNom").value.trim(), tipo=document.getElementById("cliTipo").value, idNum=document.getElementById("cliIdNum").value.trim(), email=document.getElementById("cliEmail").value.trim();
+  let ok=true;
+  if(nom.length<3){document.getElementById("errCliNom").classList.add("show");document.getElementById("cliNom").classList.add("req-err");ok=false;} else {document.getElementById("errCliNom").classList.remove("show");document.getElementById("cliNom").classList.remove("req-err");}
+  if(!tipo){document.getElementById("errCliTipo").classList.add("show");ok=false;} else document.getElementById("errCliTipo").classList.remove("show");
+  if(!idNum){document.getElementById("errCliId").classList.add("show");ok=false;} else document.getElementById("errCliId").classList.remove("show");
+  if(email&&!email.includes("@")){document.getElementById("errCliEmail").classList.add("show");ok=false;} else document.getElementById("errCliEmail").classList.remove("show");
+  if(!ok) return;
+  clientes.unshift({code:"CL"+(77822+clientes.length),nom,con:document.getElementById("cliCon").value||"-",vend:document.getElementById("cliVend").value||"NO APLICA",tel:document.getElementById("cliTel").value||"-",email:email||"-",tipo,id:idNum});
+  showToast("Cliente Creado","El cliente ha sido guardado exitosamente.","ok"); goView("clientes");
+}
+function abrirCajaChica() { ccOpen=true; renderCajaChica(); showToast("Éxito","La caja chica ha sido abierta exitosamente.","ok"); }
+function guardarSalidaCC() { const m=+document.getElementById("ccMonto").value||0; if(m<=0||m>(250-ccUsed)){showToast("Monto inválido","Ingresa un monto dentro del balance disponible.","err");return;} ccUsed+=m; ccRows.unshift({gasto:document.getElementById("ccGasto").value,motivo:document.getElementById("ccMotivo").value||"Gasto menor",fac:document.getElementById("ccFac").value||"123",prov:document.getElementById("ccProv").value||"Proveedor",monto:m}); document.getElementById("modalCCOutBg").style.display="none"; renderCajaChica(); showToast("PDF generado correctamente","Egreso de caja chica registrado.","ok"); }
+
+// ---------- MOTOR DE TUTORIALES SINCRONIZADO CON DURACIÓN REAL DE VOZ ----------
+// Mantiene referencias globales para evitar que Chromium/Edge recolecte la locución antes de onend.
+let activeUtterance = null;
+let activeAudio = null;
+let currentDemoId = null;
+let currentStepIdx = 0;
+let stepCounter = 0;
+let demoTimeline = [];
+let isSpeakingNow = false;
+let audioManifest = window.POSML_AUDIO_MANIFEST || null; // opcional: { "1": [{url, durationMs}, ...] }
+const STEP_GAP_MS = 650;      // pausa de seguridad entre el fin de una voz y el inicio del siguiente paso
+const END_MARGIN_MS = 1200;   // margen de seguridad al finalizar el último paso para no cortar audio
+
+function getSpeed() {
+  return parseFloat(document.getElementById("speedSelect").value) || 1;
+}
+
+function estimateSpeechMs(txt) {
+  const words = (txt || "").trim().split(/\s+/).filter(Boolean).length;
+  // ~135 palabras/minuto en español claro para capacitación + margen base
+  return Math.max(2600, Math.round((words / 2.25) * 1000) + 1100);
+}
+
+function pickSpanishVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  const preferred = ["es-NI", "es-MX", "es-US", "es-419", "es-CO", "es-ES"];
+  for (const lang of preferred) {
+    const found = voices.find(v => (v.lang || "").toLowerCase() === lang.toLowerCase());
+    if (found) return found;
+  }
+  return voices.find(v => (v.lang || "").toLowerCase().startsWith("es")) || null;
+}
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+function updateSubMeta(state, label) {
+  const meta = document.getElementById("subMeta");
+  if (!meta) return;
+  meta.className = "sub-meta" + (state ? " " + state : "");
+  meta.textContent = label || "";
+}
+
+function stopActiveSpeech() {
+  isSpeakingNow = false;
+  if (activeAudio) {
+    try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
+    activeAudio.onended = null;
+    activeAudio.onerror = null;
+    activeAudio = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+  activeUtterance = null;
+}
+
+async function wait(ms) {
+  let elapsed = 0;
+  const tick = 60;
+  while (elapsed < ms) {
+    if (demoAbort) throw new Error("ABORT");
+    while (demoPaused) {
+      if (demoAbort) throw new Error("ABORT");
+      await new Promise(r => setTimeout(r, 80));
+    }
+    await new Promise(r => setTimeout(r, tick));
+    elapsed += tick * getSpeed();
+  }
+}
+
+// Reproduce audio externo (edge-tts MP3) midiendo su duración real con Audio.duration + evento ended
+function playExternalAudio(entry) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const done = (measuredMs) => {
+      if (settled) return;
+      settled = true;
+      isSpeakingNow = false;
+      activeAudio = null;
+      resolve(measuredMs);
+    };
+
+    const audio = new Audio(entry.url);
+    activeAudio = audio;
+    audio.playbackRate = Math.min(2, Math.max(0.5, getSpeed()));
+    const startedAt = performance.now();
+    let knownDurationMs = entry.durationMs || 0;
+
+    audio.addEventListener("loadedmetadata", () => {
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        knownDurationMs = Math.round((audio.duration * 1000) / Math.max(0.5, getSpeed()));
+        updateSubMeta("speaking", `Voz · ${(audio.duration / Math.max(0.5, getSpeed())).toFixed(1)}s`);
+      }
+    });
+
+    const watcher = setInterval(() => {
+      if (demoAbort) {
+        clearInterval(watcher);
+        try { audio.pause(); } catch (_) {}
+        done(Math.round(performance.now() - startedAt));
+        return;
+      }
+      if (demoPaused && !audio.paused) {
+        try { audio.pause(); } catch (_) {}
+        updateSubMeta("pause", "Pausa");
+      } else if (!demoPaused && audio.paused && !audio.ended) {
+        try { audio.play().catch(() => {}); } catch (_) {}
+        updateSubMeta("speaking", knownDurationMs ? `Voz · ${(knownDurationMs / 1000).toFixed(1)}s` : "Escuchando…");
+      }
+      audio.playbackRate = Math.min(2, Math.max(0.5, getSpeed()));
+    }, 80);
+
+    audio.onended = () => {
+      clearInterval(watcher);
+      done(Math.max(knownDurationMs, Math.round(performance.now() - startedAt)));
+    };
+    audio.onerror = () => {
+      clearInterval(watcher);
+      done(0); // fallback si el archivo externo no carga
+    };
+
+    isSpeakingNow = true;
+    updateSubMeta("speaking", knownDurationMs ? `Voz · ${(knownDurationMs / 1000).toFixed(1)}s` : "Escuchando…");
+    audio.play().catch(() => {
+      clearInterval(watcher);
+      done(0);
+    });
+  });
+}
+
+// Reproduce con Web Speech API esperando estrictamente a que dispare onend (sin cortar ni solapar)
+function speakAndWait(txt, minMs) {
+  return new Promise((resolve) => {
+    const extEntry = audioManifest && currentDemoId && audioManifest[currentDemoId]
+      ? audioManifest[currentDemoId][currentStepIdx - 1]
+      : null;
+
+    if (extEntry && extEntry.url) {
+      playExternalAudio(extEntry).then((measuredMs) => {
+        if (measuredMs > 0) {
+          resolve(measuredMs);
+        } else {
+          // Si falló audio externo, usar Web Speech API como respaldo
+          speakWithWebSpeech(txt, minMs).then(resolve);
+        }
+      });
+      return;
+    }
+
+    if (!voiceEnabled || !("speechSynthesis" in window)) {
+      const readMs = Math.max(minMs, estimateSpeechMs(txt));
+      wait(readMs).then(() => resolve(Math.round(readMs / getSpeed()))).catch(() => resolve(0));
+      return;
+    }
+
+    speakWithWebSpeech(txt, minMs).then(resolve);
+  });
+}
+
+function speakWithWebSpeech(txt, minMs) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const startedAt = performance.now();
+    const rate = Math.min(2, Math.max(0.5, 0.94 * getSpeed()));
+    const estMs = Math.round(estimateSpeechMs(txt) / Math.max(0.5, rate));
+    // Watchdog generoso solo por si el navegador bloquea el evento onend
+    const maxSafetyMs = Math.max(12000, Math.round(estMs * 2.8) + 4000);
+
+    const finish = (elapsedOverride) => {
+      if (settled) return;
+      settled = true;
+      clearInterval(poll);
+      isSpeakingNow = false;
+      activeUtterance = null;
+      resolve(elapsedOverride != null ? elapsedOverride : Math.round(performance.now() - startedAt));
+    };
+
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "es-NI";
+    const voice = pickSpanishVoice();
+    if (voice) { u.voice = voice; u.lang = voice.lang; }
+    u.rate = rate;
+    u.pitch = 1.0;
+    activeUtterance = u; // evita GC prematuro
+    isSpeakingNow = true;
+    updateSubMeta("speaking", `Voz · ~${(estMs / 1000).toFixed(1)}s`);
+
+    let pausedMs = 0;
+    let lastPauseAt = null;
+    const poll = setInterval(() => {
+      if (demoAbort) {
+        stopActiveSpeech();
+        finish(Math.round(performance.now() - startedAt - pausedMs));
+        return;
+      }
+      if (demoPaused) {
+        if (!lastPauseAt) lastPauseAt = performance.now();
+        try { if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) window.speechSynthesis.pause(); } catch (_) {}
+        updateSubMeta("pause", "Pausa");
+        return;
+      } else if (lastPauseAt) {
+        pausedMs += performance.now() - lastPauseAt;
+        lastPauseAt = null;
+        try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (_) {}
+        updateSubMeta("speaking", "Escuchando…");
+      }
+      const activeElapsed = performance.now() - startedAt - pausedMs;
+      if (activeElapsed > maxSafetyMs && !window.speechSynthesis.speaking) {
+        finish(Math.round(activeElapsed));
+      }
+    }, 80);
+
+    u.onend = () => {
+      const realMs = Math.round(performance.now() - startedAt - pausedMs);
+      finish(realMs);
+    };
+    u.onerror = () => {
+      // Si el motor falla o no hay voz instalada, respetar tiempo estimado de lectura
+      const fallbackMs = Math.max(minMs, estimateSpeechMs(txt));
+      wait(fallbackMs).then(() => finish(Math.round(fallbackMs / getSpeed()))).catch(() => finish(0));
+    };
+
+    // Pequeño respiro tras cancel() para evitar bug de Chromium que omite la siguiente frase
+    setTimeout(() => {
+      if (demoAbort) { finish(0); return; }
+      try {
+        window.speechSynthesis.speak(u);
+      } catch (_) {
+        wait(Math.max(minMs, estimateSpeechMs(txt))).then(() => finish(Math.round(performance.now() - startedAt - pausedMs))).catch(() => finish(0));
+      }
+    }, 90);
+  });
+}
+
+function setSub(step, txt, showMeta) {
+  const bar = document.getElementById("subBar");
+  if (!txt) {
+    bar.style.display = "none";
+    updateSubMeta("", "");
+    return;
+  }
+  document.getElementById("subPill").innerHTML = `<span class="step-chip">${step}</span><span class="sub-text">${txt}</span><span class="sub-meta" id="subMeta"></span>`;
+  bar.style.display = "flex";
+  if (showMeta) updateSubMeta("speaking", showMeta);
+}
+
+function clearHl() { document.querySelectorAll(".hl").forEach(e => e.classList.remove("hl")); }
+
+async function focusEl(sel, step, txt, ms = 3200) {
+  if (demoAbort) throw new Error("ABORT");
+  stepCounter += 1;
+  currentStepIdx = stepCounter;
+  const tStart = performance.now();
+
+  setSub(step, txt, voiceEnabled ? "Escuchando…" : `Lectura · ${(Math.max(ms, estimateSpeechMs(txt)) / 1000 / getSpeed()).toFixed(1)}s`);
+  clearHl();
+  const el = document.querySelector(sel);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("hl");
+    const r = el.getBoundingClientRect();
+    const cur = document.getElementById("cursor");
+    cur.style.display = "block";
+    cur.style.left = (r.left + r.width / 2) + "px";
+    cur.style.top = (r.top + r.height / 2) + "px";
+  }
+
+  if (typeof window.__onPosmlStepStart === "function") {
+    try { window.__onPosmlStepStart({ demo: currentDemoId, index: currentStepIdx, step, text: txt, minMs: ms }); } catch (_) {}
+  }
+
+  // Espera estrictamente a que la voz (o lectura mínima) termine POR COMPLETO
+  const spokenMs = await speakAndWait(txt, ms);
+  if (demoAbort) throw new Error("ABORT");
+
+  // Pausa de seguridad visible antes de pasar al siguiente paso (evita solapamientos)
+  updateSubMeta("", `Listo · ${(spokenMs / 1000).toFixed(1)}s`);
+  await wait(STEP_GAP_MS);
+
+  const realTotalMs = Math.round(performance.now() - tStart);
+  demoTimeline.push({ index: currentStepIdx, step, text: txt, spokenMs, realTotalMs });
+  window.__POSML_TIMELINE__ = demoTimeline;
+
+  if (typeof window.__onPosmlStepEnd === "function") {
+    try { window.__onPosmlStepEnd({ demo: currentDemoId, index: currentStepIdx, step, spokenMs, realTotalMs }); } catch (_) {}
+  }
+}
+
+async function clickEl(sel) {
+  const cur = document.getElementById("cursor");
+  cur.classList.add("down");
+  await wait(220);
+  cur.classList.remove("down");
+}
+
+function setDemoUI(active) {
+  demoRunning = active;
+  demoPaused = false;
+  document.getElementById("btnPlayDemo").style.display = active ? "none" : "inline-block";
+  document.getElementById("btnPauseDemo").style.display = active ? "inline-block" : "none";
+  document.getElementById("btnPauseDemo").textContent = "⏸ Pausa";
+  document.getElementById("btnStopDemo").style.display = active ? "inline-block" : "none";
+}
+
+async function playDemo(n) {
+  stopActiveSpeech();
+  demoAbort = false;
+  currentDemoId = String(n);
+  stepCounter = 0;
+  currentStepIdx = 0;
+  demoTimeline = [];
+  window.__POSML_TIMELINE__ = demoTimeline;
+  window.__POSML_DONE__ = false;
+  setDemoUI(true);
+  const demoStartedAt = performance.now();
+
+  try {
+    if (n === "1") {
+      boxOpen=false; arqueos=[]; goView("arqueos"); await wait(600);
+      await focusEl("#btnAperturarTop", "Paso 1/4", "Antes de facturar, entra a Arqueos. Si la caja está cerrada, pulsa Aperturar Caja.", 3400);
+      await clickEl("#btnAperturarTop"); openApertura("open"); await wait(800);
+      await focusEl("#ac_1000", "Paso 2/4", "Cuenta el fondo inicial por denominación en Córdobas (por ejemplo, 2 billetes de C$ 1,000.00 = C$ 2,000.00).", 3800);
+      document.getElementById("ac_1000").value = 2; calcOpen(); await wait(1200);
+      await focusEl("#apTotC", "Paso 3/4", "Verifica que el Monto Total coincida exactamente con el efectivo físico que tienes en gaveta.", 3400);
+      await focusEl("#bbBtn", "Paso 4/4", "Pulsa Confirmar para emitir el boleto PDF de apertura y pasar automáticamente a Caja.", 3400);
+      await clickEl("#bbBtn"); confirmarApertura(); await wait(END_MARGIN_MS);
+    } else if (n === "2") {
+      // TUTORIAL DE FACTURACIÓN COMPLETO — explica TODOS los apartados paso a paso
+      goView("caja"); await wait(700);
+      await focusEl("#cardCliente", "1/14 · Cliente", "Por defecto aparece Cliente Contado. Si el cliente requiere factura a su nombre, cámbialo aquí.", 3800);
+      await focusEl("#cardVendedor", "2/14 · Vendedor", "El Vendedor es obligatorio para poder cobrar. Si la venta no tiene vendedor asignado, elige NO APLICA.", 4000);
+      document.getElementById("fVendedor").value = "NO APLICA"; await wait(700);
+      await focusEl("#cardBodega", "3/14 · Bodega", "Confirma que la Bodega seleccionada sea de donde sale la mercancía (por ejemplo, Bodega 1).", 3400);
+      await focusEl("#cardTC", "4/14 · Tipo de cambio", "Aquí ves el tipo de cambio oficial del día (C$ 36.6243), usado automáticamente si cobras en dólares.", 3600);
+      await focusEl("#btnProdModal", "5/14 · Botón Productos", "Puedes abrir la lista de Productos de la bodega para buscar manualmente si no tienes el lector a mano.", 3600);
+      await clickEl("#btnProdModal"); document.getElementById("modalProdBg").style.display="flex"; await wait(2000);
+      document.getElementById("modalProdBg").style.display="none";
+      await focusEl("#cardBarcode", "6/14 · Código de Barras", "O escanea/escribe el código directamente en Código de Barras y presiona Enter. Agregaremos VT83.", 3800);
+      document.getElementById("fBarcode").value = "VT83"; await wait(600);
+      addItem("VT83","BLUSA DE VERANO L/M",59); document.getElementById("fBarcode").value=""; await wait(1200);
+      await focusEl("#cajaCanvas", "7/14 · Detalle de ítems", "Aquí aparece cada línea con Departamento, Código, Descripción, U/M, Cantidad, Precio y Total.", 3800);
+      await focusEl("#cardItems", "8/14 · Conteo de Items", "La tarjeta Items lleva el conteo total de artículos agregados a la factura.", 3000);
+      await focusEl("#cardTotals", "9/14 · Totales", "En este panel revisas Subtotal, Impuestos, Total en Córdobas y su equivalente en Dólares.", 3600);
+      await focusEl("#btnConfirmarCompra", "10/14 · Confirmar Compra", "Cuando todo esté listo, pulsa Confirmar Compra para abrir la ventana Generar factura.", 3200);
+      await clickEl("#btnConfirmarCompra"); abrirCobro(); await wait(1000);
+      await focusEl("#payKpis", "11/14 · Resumen de cobro", "Observa Monto Factura, Faltante (rojo mientras falte dinero) y Cambio (verde si hay vuelto).", 4000);
+      await focusEl("#payTable", "12/14 · Métodos de pago", "Puedes pagar en EFECTIVO Córdobas, EFECTIVO Dólares, POS-MANUAL o COMPRA CLICK, e incluso combinarlos.", 4400);
+      await focusEl("#rowClick", "13/14 · Pagos digitales", "Si eliges POS-MANUAL o COMPRA CLICK, es obligatorio escribir el N° de referencia y los últimos 4 dígitos de la tarjeta.", 4400);
+      document.getElementById("pmClick").value = 59; document.getElementById("pmClickRef").value = "123456789"; document.getElementById("pmClick4").value = "1234"; calcPay(); await wait(1500);
+      await focusEl("#btnCobrarPrint", "14/14 · Cobrar e imprimir", "Cuando Faltante esté en C$ 0.00, pulsa Cobrar e imprimir para generar la factura PDF.", 3400);
+      await clickEl("#btnCobrarPrint"); cobrarFactura(); await wait(END_MARGIN_MS);
+    } else if (n === "3") {
+      if (!boxOpen) { boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:2000,arq:0,dep:0,fac:59}); }
+      goView("arqueos"); await wait(600);
+      await focusEl("#btnPreCierreTop", "Paso 1/3", "El Pre Cierre se usa en relevos de turno (por ejemplo almuerzo). Pulsa Pre Cierre en la parte superior.", 3600);
+      await clickEl("#btnPreCierreTop"); openCierre("pre"); await wait(900);
+      await focusEl("#cc_200", "Paso 2/3", "Revisa los pagos digitales y cuenta TODO el efectivo físico que tienes en caja.", 3800);
+      document.getElementById("cc_200").value = 1; calcCie(); await wait(1100);
+      await focusEl("#bbBtn", "Paso 3/3", "Pulsa Confirmar Pre Cierre. Recuerda: el precierre NO genera depósitos bancarios.", 3600);
+      await clickEl("#bbBtn"); confirmarCierre(); await wait(END_MARGIN_MS); finishPrint();
+    } else if (n === "4") {
+      goView("arqueos"); await wait(600);
+      await focusEl("#btnAperturarTop", "Paso 1/3", "Al regresar del precierre, el cajero entrante pulsa Aperturar Caja para hacer la reapertura.", 3400);
+      await clickEl("#btnAperturarTop"); openApertura("reopen"); await wait(800);
+      await focusEl("#ac_1000", "Paso 2/3", "Ingresa exactamente el efectivo recibido en el relevo (por ejemplo C$ 2,000.00).", 3400);
+      document.getElementById("ac_1000").value = 2; calcOpen(); await wait(1100);
+      await focusEl("#bbBtn", "Paso 3/3", "Pulsa Confirmar para retomar la facturación.", 3000);
+      await clickEl("#bbBtn"); confirmarApertura(); await wait(END_MARGIN_MS);
+    } else if (n === "5") {
+      if (!boxOpen) { boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:2000,arq:0,dep:0,fac:59}); }
+      goView("arqueos"); await wait(600);
+      await focusEl("#btnSalEfTop", "Paso 1/3", "Para retirar efectivo antes del cierre, pulsa Salida Efectivo dentro de Arqueos.", 3400);
+      await clickEl("#btnSalEfTop"); document.getElementById("modalSalBg").style.display="flex"; await wait(900);
+      await focusEl("#salMonto", "Paso 2/3", "Elige Depósito u Otros Cobros, selecciona Banco y Cuenta, y escribe el monto a retirar.", 3800);
+      document.getElementById("salMonto").value = 100; await wait(900);
+      await focusEl("#btnSaveSal", "Paso 3/3", "Pulsa Guardar para registrar la salida y descontarla del arqueo.", 3200);
+      await clickEl("#btnSaveSal"); guardarSalida(); await wait(END_MARGIN_MS);
+    } else if (n === "6") {
+      if (!boxOpen) { boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:2000,arq:0,dep:0,fac:59}); }
+      goView("arqueos"); await wait(600);
+      await focusEl("#bbBtn", "Paso 1/4", "Al finalizar el día, pulsa Cierre en la barra inferior de Arqueos.", 3200);
+      await clickEl("#bbBtn"); openCierre("final"); await wait(900);
+      await focusEl("#cieCord", "Paso 2/4", "Aparta el fondo inicial e ingresa únicamente el efectivo que vas a depositar al banco.", 3800);
+      document.getElementById("cc_1000").value=1; document.getElementById("cc_500").value=1; document.getElementById("cc_200").value=2; calcCie(); await wait(1200);
+      await focusEl("#cieDepCard", "Paso 3/4", "En la sección Depósitos elige quién depositó (ULTRAVAL, MOTORIZADO o SUCURSAL) y la cuenta bancaria.", 4000);
+      document.getElementById("cieDepPor").value="ULTRAVAL"; document.getElementById("cieDepCta").value="BAC - NIO - 000192092"; await wait(1100);
+      await focusEl("#bbBtn", "Paso 4/4", "Pulsa Confirmar Cierre. El sistema genera los documentos y crea el depósito en estado REGISTRADO.", 3800);
+      await clickEl("#bbBtn"); confirmarCierre(); await wait(END_MARGIN_MS); finishPrint();
+    } else if (n === "7") {
+      goView("depositos"); await wait(700);
+      await focusEl("#depTbody", "Paso 1/3", "Los depósitos creados en el cierre aparecen en estado REGISTRADO. Haz clic en una fila para editarla.", 3600);
+      openDepEdit(0); await wait(900);
+      await focusEl("#deRef", "Paso 2/3", "Ingresa el número de referencia de la minuta bancaria y la fecha real del depósito.", 3800);
+      document.getElementById("deRef").value="123456789"; document.getElementById("deFecha").value="2026-12-21"; await wait(1100);
+      await focusEl("#bbBtn", "Paso 3/3", "Pulsa Guardar: la referencia queda bloqueada y el estado cambia a PENDIENTE.", 3400);
+      await clickEl("#bbBtn"); guardarDeposito(); await wait(END_MARGIN_MS);
+    } else if (n === "8") {
+      goView("clientes"); await wait(600);
+      await focusEl("#btnNewCli", "Paso 1/3", "En Clientes puedes buscar o crear nuevos registros. Pulsa + Nuevo.", 3200);
+      await clickEl("#btnNewCli"); openCliForm(); await wait(900);
+      await focusEl("#cliNom", "Paso 2/3", "Completa los campos obligatorios: Nombre (mínimo 3 caracteres), Tipo ID, ID y Vendedor asignado.", 4000);
+      document.getElementById("cliNom").value="CLIENTE DEMO"; document.getElementById("cliVend").value="NO APLICA"; document.getElementById("cliTipo").value="CEDULA"; document.getElementById("cliIdNum").value="0011202990001A"; document.getElementById("cliEmail").value="demo@correo.com"; await wait(1200);
+      await focusEl("#bbBtn", "Paso 3/3", "Pulsa Guardar para registrar al cliente en el sistema.", 3200);
+      await clickEl("#bbBtn"); guardarCliente(); await wait(END_MARGIN_MS);
+    } else if (n === "9") {
+      ccOpen=false; ccUsed=0; ccRows=[]; goView("cajachica"); await wait(700);
+      await focusEl("#ccCard", "Paso 1/4", "En Lista de cajas chicas selecciona CAJA CHICA para ver su balance y estado.", 3400);
+      await clickEl("#ccCard"); goView("cc-detail"); await wait(900);
+      await focusEl("#btnAbrirCC", "Paso 2/4", "Si está cerrada, pulsa Abrir Caja Chica para habilitar los egresos.", 3200);
+      await clickEl("#btnAbrirCC"); abrirCajaChica(); await wait(900);
+      await focusEl("#btnAddCCOut", "Paso 3/4", "Pulsa + Agregar Salida para registrar un gasto menor con factura, proveedor y categoría.", 3600);
+      await clickEl("#btnAddCCOut"); document.getElementById("modalCCOutBg").style.display="flex"; await wait(1000);
+      document.getElementById("ccFac").value="123"; document.getElementById("ccProv").value="Proveedor Demo"; document.getElementById("ccMonto").value=200; document.getElementById("ccMotivo").value="Artículos de aseo"; await wait(1100);
+      await focusEl("#btnSaveCCOut", "Paso 4/4", "Pulsa Guardar egreso: el porcentaje utilizado y el balance se actualizan al instante.", 3400);
+      await clickEl("#btnSaveCCOut"); guardarSalidaCC(); await wait(END_MARGIN_MS);
+    } else if (n === "10") {
+      goView("productos"); await wait(700);
+      await focusEl("#prodSearch", "Paso 1/2", "En Inventario → Productos puedes consultar códigos de barra, precios, stock y si aplican IVA.", 3800);
+      document.getElementById("prodSearch").value="VT83"; renderProductos(); await wait(1600);
+      document.getElementById("prodSearch").value=""; renderProductos();
+      await focusEl("#prodTbody", "Paso 2/2", "Cada producto aparece con su departamento y disponibilidad en bodega para facturación.", 3400);
+      await wait(END_MARGIN_MS);
+    }
+  } catch (e) {
+    // detenido por el usuario
+  }
+
+  const totalRealMs = Math.round(performance.now() - demoStartedAt);
+  window.__POSML_TOTAL_MS__ = totalRealMs;
+  window.__POSML_DONE__ = true;
+  if (!demoAbort) {
+    console.info(`[POS-ML Tutorial #${n}] Completado en ${(totalRealMs / 1000).toFixed(2)}s (${demoTimeline.length} pasos)`);
+  }
+  stopActiveSpeech();
+  clearHl();
+  document.getElementById("cursor").style.display = "none";
+  setSub(0, "");
+  setDemoUI(false);
+}
+
+// API pública para automatización con Playwright + edge-tts
+window.__POSML_TUTORIAL__ = {
+  setAudioManifest(manifest) { audioManifest = manifest; },
+  start(n, opts = {}) {
+    if (opts.speed) document.getElementById("speedSelect").value = String(opts.speed);
+    if (typeof opts.voice === "boolean") {
+      voiceEnabled = opts.voice;
+      document.getElementById("btnVoice").textContent = voiceEnabled ? "Voz: On" : "Voz: Off";
+    }
+    return playDemo(String(n));
+  },
+  getState() {
+    return {
+      running: demoRunning,
+      paused: demoPaused,
+      demo: currentDemoId,
+      stepIndex: currentStepIdx,
+      speaking: isSpeakingNow,
+      done: Boolean(window.__POSML_DONE__),
+      totalRealMs: window.__POSML_TOTAL_MS__ || 0,
+      timeline: demoTimeline
+    };
+  }
+};
+
+document.getElementById("btnPlayDemo").addEventListener("click", () => playDemo(document.getElementById("demoSelect").value));
+document.getElementById("btnPauseDemo").addEventListener("click", () => {
+  demoPaused = !demoPaused;
+  document.getElementById("btnPauseDemo").textContent = demoPaused ? "▶ Reanudar" : "⏸ Pausa";
+  if (demoPaused) {
+    if (activeAudio && !activeAudio.paused) { try { activeAudio.pause(); } catch (_) {} }
+    if ("speechSynthesis" in window) { try { window.speechSynthesis.pause(); } catch (_) {} }
+    updateSubMeta("pause", "Pausa");
+  } else {
+    if (activeAudio && activeAudio.paused && !activeAudio.ended) { try { activeAudio.play().catch(() => {}); } catch (_) {} }
+    if ("speechSynthesis" in window) { try { window.speechSynthesis.resume(); } catch (_) {} }
+    updateSubMeta("speaking", isSpeakingNow ? "Escuchando…" : "");
+  }
+});
+document.getElementById("btnStopDemo").addEventListener("click", () => {
+  demoAbort = true;
+  demoPaused = false;
+  stopActiveSpeech();
+});
+document.getElementById("btnTheme").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  document.getElementById("btnTheme").textContent = document.body.classList.contains("dark") ? "☾" : "☀";
+});
+document.getElementById("btnVoice").addEventListener("click", () => {
+  voiceEnabled = !voiceEnabled;
+  document.getElementById("btnVoice").textContent = voiceEnabled ? "Voz: On" : "Voz: Off";
+});
+
+renderArqueos(); renderDepositos(); renderClientes(); renderCajaChica(); renderProductos();
+</script>
+</body>
+</html>
