@@ -663,6 +663,7 @@
 <div class="demo-dock" id="demoDock">
   <span class="dock-label">Tutorial</span>
   <select id="demoSelect" title="Selecciona un tutorial">
+    <option value="all">★ Todos de corrido (1 al 10)</option>
     <option value="1">1. Apertura de Caja</option>
     <option value="2">2. Facturación</option>
     <option value="3">3. Precierre</option>
@@ -686,6 +687,7 @@
   </select>
   <div class="dock-divider"></div>
   <button id="btnPlayDemo">▶ Reproducir</button>
+  <button class="ghost" id="btnPlayAll" title="Reproducir todos los tutoriales del 1 al 10 de corrido">▶▶ Todos</button>
   <button class="ghost" id="btnPauseDemo" style="display:none">⏸ Pausar</button>
   <button class="stop" id="btnStopDemo" style="display:none">⏹ Detener</button>
   <button class="ghost" id="btnVoice">🔊 Voz</button>
@@ -1217,6 +1219,7 @@ async function clickEl(sel) {
 function setDemoUI(active) {
   demoRunning = active; demoPaused = false;
   document.getElementById("btnPlayDemo").style.display = active ? "none" : "inline-block";
+  const _ba = document.getElementById("btnPlayAll"); if (_ba) _ba.style.display = active ? "none" : "inline-block";
   document.getElementById("btnPauseDemo").style.display = active ? "inline-block" : "none";
   document.getElementById("btnPauseDemo").textContent = "⏸ Pausar";
   document.getElementById("btnStopDemo").style.display = active ? "inline-block" : "none";
@@ -1231,7 +1234,61 @@ function setDockHidden(hidden) {
   fab.classList.toggle("pushed", dock.classList.contains("pushed"));
 }
 
-async function playDemo(n) {
+let playAllActive = false;
+const DEMO_ORDER = ["1","2","3","4","5","6","7","8","9","10"];
+const DEMO_TITLES = {
+  "1": "1. Apertura de Caja",
+  "2": "2. Facturación",
+  "3": "3. Precierre",
+  "4": "4. Reapertura",
+  "5": "5. Salida de Efectivo",
+  "6": "6. Cierre de Caja",
+  "7": "7. Depósitos",
+  "8": "8. Clientes",
+  "9": "9. Caja Chica",
+  "10": "10. Productos"
+};
+
+async function playAllDemos() {
+  if (demoRunning) return;
+  playAllActive = true;
+  demoAbort = false;
+  setDemoUI(true);
+  const sel = document.getElementById("demoSelect");
+
+  try {
+    for (let i = 0; i < DEMO_ORDER.length; i++) {
+      if (demoAbort) break;
+      const id = DEMO_ORDER[i];
+      if (sel) sel.value = id;
+      showToast(`Tutorial ${i + 1} de ${DEMO_ORDER.length}`, DEMO_TITLES[id] || `Tutorial ${id}`, "ok");
+      await playDemo(id, { keepPlaylistUI: true });
+      if (demoAbort) break;
+      if (i < DEMO_ORDER.length - 1) {
+        await wait(1400);
+      }
+    }
+    if (!demoAbort) {
+      showToast("Recorrido completado", "Se reprodujeron los 10 tutoriales de corrido.", "ok");
+    }
+  } catch (e) {
+    // detenido por el usuario
+  } finally {
+    playAllActive = false;
+    if (sel) sel.value = "all";
+    stopActiveSpeech();
+    clearHl();
+    document.getElementById("cursor").style.display = "none";
+    setSub(0, "");
+    setDemoUI(false);
+  }
+}
+
+async function playDemo(n, opts = {}) {
+  const keepPlaylistUI = Boolean(opts && opts.keepPlaylistUI);
+  if (String(n) === "all" && !keepPlaylistUI) {
+    return playAllDemos();
+  }
   stopActiveSpeech();
   demoAbort = false; currentDemoId = String(n); stepCounter = 0; currentStepIdx = 0;
   demoTimeline = []; window.__POSML_TIMELINE__ = demoTimeline; window.__POSML_DONE__ = false;
@@ -1355,7 +1412,7 @@ async function playDemo(n) {
   stopActiveSpeech(); clearHl();
   document.getElementById("cursor").style.display = "none";
   setSub(0, "");
-  setDemoUI(false);
+  if (!keepPlaylistUI) setDemoUI(false);
 }
 
 window.__POSML_TUTORIAL__ = {
@@ -1392,8 +1449,9 @@ document.getElementById("btnPauseDemo").addEventListener("click", () => {
     updateSubMeta("speaking", "Escuchando…");
   }
 });
+document.getElementById("btnPlayAll").addEventListener("click", () => playAllDemos());
 document.getElementById("btnStopDemo").addEventListener("click", () => {
-  demoAbort = true; stopActiveSpeech(); demoPaused = false;
+  playAllActive = false; demoAbort = true; stopActiveSpeech(); demoPaused = false;
   setDemoUI(false); clearHl();
   document.getElementById("cursor").style.display = "none";
   setSub(0, "");
