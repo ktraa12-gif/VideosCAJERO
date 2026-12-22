@@ -524,7 +524,7 @@
       <section class="view" id="view-cierre">
         <div class="page-head"><div class="page-title-row"><button class="back-btn" onclick="goView('arqueos')">←</button><div><h1 class="page-title" id="cieTitle">Pre-Cierre de Caja</h1><p class="page-sub" id="cieSub">Llena los datos solicitados para pre-cerrar la caja</p></div></div></div>
         <div class="grid-2">
-          <div class="card"><h2 class="card-title">Pagos realizados</h2><p class="card-sub">Lista de pagos digitales</p><div style="display:flex;justify-content:space-between;font-size:13px" id="cieDigRow"><span>COMPRA CLICK Córdobas</span><strong>C$ 59.00</strong></div></div>
+          <div class="card"><h2 class="card-title">Pagos realizados</h2><p class="card-sub">Lista de pagos digitales</p><div style="display:flex;justify-content:space-between;font-size:13px" id="cieDigRow"><span>POS-MANUAL Córdobas</span><strong>C$ 59.00</strong></div></div>
           <div class="card"><h2 class="card-title">Totales de pago</h2><p class="card-sub">Lista de totales agrupados por método de pago</p><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600"><span>Gran Total</span><span id="cieGranTot">C$ 59.00</span></div></div>
         </div>
         <div class="grid-2">
@@ -663,7 +663,7 @@
 <div class="demo-dock" id="demoDock">
   <span class="dock-label">Tutorial</span>
   <select id="demoSelect" title="Selecciona un tutorial">
-    <option value="all">★ Todos de corrido (1 al 10)</option>
+    <option value="all">★ Todos de corrido (sin Caja Chica)</option>
     <option value="1">1. Apertura de Caja</option>
     <option value="2">2. Facturación</option>
     <option value="3">3. Precierre</option>
@@ -672,7 +672,7 @@
     <option value="6">6. Cierre de Caja</option>
     <option value="7">7. Depósitos</option>
     <option value="8">8. Clientes</option>
-    <option value="9">9. Caja Chica</option>
+    <option value="9">9. Caja Chica (video aparte)</option>
     <option value="10">10. Productos</option>
   </select>
   <div class="dock-divider"></div>
@@ -922,12 +922,12 @@ function goView(v) {
 document.querySelectorAll(".nav-item").forEach(n=>n.addEventListener("click",()=>goView(n.dataset.nav)));
 
 function openApertura(mode) { document.getElementById("openTitle").textContent=mode==="reopen"?"Apertura de Caja (Reapertura)":"Apertura de Caja"; document.querySelectorAll("#apCord input,#apUsd input").forEach(i=>i.value=0); calcOpen(); goView("apertura"); }
-function confirmarApertura() { const {c,u}=calcOpen(); if(c<=0&&u<=0){showToast("Monto inválido","No se puede abrir la caja con un monto de 0","err");return;} boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:c,arq:0,dep:0,fac:0}); showToast("PDF generado correctamente","El documento se ha guardado como PDF","ok"); goView("caja"); }
+function confirmarApertura() { const {c,u}=calcOpen(); if(c<=0&&u<=0){showToast("Monto inválido","No se puede abrir la caja con un monto de 0","err");return;} boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:c,arq:0,dep:0,fac:0}); showToast("Apertura impresa","Se imprimió el comprobante de apertura.","ok"); goView("caja"); }
 function addItem(code,desc,price) { document.getElementById("cajaEmpty").style.display="none"; document.getElementById("cajaTableWrap").style.display="block"; document.getElementById("tblFact").insertAdjacentHTML("beforeend",`<tr><td><span class="pill-var">VARIOS</span></td><td>${code}</td><td>${desc}</td><td>UND</td><td class="num">1</td><td class="num">${fmt(price)}</td><td class="num">${fmt(price)}</td></tr>`); factItems++; factTotal+=price; document.getElementById("fItemsCount").textContent=factItems; document.getElementById("fSubtotal").textContent=fmt(factTotal); document.getElementById("fTotal").textContent=fmt(factTotal); document.getElementById("fTotalUsd").textContent=fmt(factTotal/TC,"$"); document.getElementById("btnConfirmarCompra").classList.add("ready"); }
 function clearPayInputs() { document.querySelectorAll(".pay-in").forEach(i=>i.value=0); calcPay(); }
 function abrirCobro() { if(factItems===0){showToast("Sin productos","Agrega un producto primero.","warn");return;} const v=document.getElementById("fVendedor"); if(!v.value){document.getElementById("cardVendedor").classList.add("err");showToast("Vendedor requerido","Debe seleccionar un vendedor para guardar.","err");return;} document.getElementById("payTotalTxt").textContent=fmt(factTotal); document.getElementById("payVendTxt").value=v.value; clearPayInputs(); document.getElementById("modalPayBg").style.display="flex"; }
 function calcPay() { const paid=(+document.getElementById("pmEfC").value||0)+(+document.getElementById("pmEfU").value||0)*TC+(+document.getElementById("pmPos").value||0)+(+document.getElementById("pmClick").value||0); const d=paid-factTotal; document.getElementById("payFaltaTxt").textContent=fmt(d<0?-d:0); document.getElementById("payCambioTxt").textContent=fmt(d>0?d:0); document.getElementById("kpiFalta").className=d<0?"kpi-pay err":"kpi-pay"; }
-function cobrarFactura() { const cAmt=+document.getElementById("pmClick").value||0; if(cAmt>0&&(!document.getElementById("pmClickRef").value.trim()||!document.getElementById("pmClick4").value.trim())){document.getElementById("pmClickRef").classList.add("req-err");document.getElementById("pmClick4").classList.add("req-err");showToast("Campos obligatorios","Ingresa Referencia y Últimos 4.","err");return;} document.getElementById("modalPayBg").style.display="none"; factItems=0; factTotal=0; document.getElementById("tblFact").innerHTML=""; document.getElementById("cajaTableWrap").style.display="none"; document.getElementById("cajaEmpty").style.display="flex"; document.getElementById("fItemsCount").textContent="0"; document.getElementById("fSubtotal").textContent="C$ 0.00"; document.getElementById("fTotal").textContent="C$ 0.00"; document.getElementById("fTotalUsd").textContent="$ 0.00"; document.getElementById("btnConfirmarCompra").classList.remove("ready"); showToast("PDF generado correctamente","Factura emitida y guardada como PDF.","ok"); }
+function cobrarFactura() { const pAmt=+document.getElementById("pmPos").value||0; const cAmt=+document.getElementById("pmClick").value||0; if(pAmt>0&&(!document.getElementById("pmPosRef").value.trim()||!document.getElementById("pmPos4").value.trim())){document.getElementById("pmPosRef").classList.add("req-err");document.getElementById("pmPos4").classList.add("req-err");showToast("Campos obligatorios","Ingresa Referencia y Últimos 4 de POS-MANUAL.","err");return;} if(cAmt>0&&(!document.getElementById("pmClickRef").value.trim()||!document.getElementById("pmClick4").value.trim())){document.getElementById("pmClickRef").classList.add("req-err");document.getElementById("pmClick4").classList.add("req-err");showToast("Campos obligatorios","Ingresa Referencia y Últimos 4.","err");return;} document.getElementById("modalPayBg").style.display="none"; factItems=0; factTotal=0; document.getElementById("tblFact").innerHTML=""; document.getElementById("cajaTableWrap").style.display="none"; document.getElementById("cajaEmpty").style.display="flex"; document.getElementById("fItemsCount").textContent="0"; document.getElementById("fSubtotal").textContent="C$ 0.00"; document.getElementById("fTotal").textContent="C$ 0.00"; document.getElementById("fTotalUsd").textContent="$ 0.00"; document.getElementById("btnConfirmarCompra").classList.remove("ready"); showToast("Factura impresa","Se imprimió la factura correctamente.","ok"); }
 function openCierre(mode) { boxMode=mode; document.getElementById("cieTitle").textContent=mode==="pre"?"Pre-Cierre de Caja":"Cierre de Caja"; document.getElementById("cieSub").textContent=mode==="pre"?"Llena los datos solicitados para pre-cerrar la caja":"Llena los datos solicitados para cerrar la caja"; document.getElementById("cieDepCard").style.display=mode==="final"?"block":"none"; document.querySelectorAll("#cieCord input,#cieUsd input").forEach(i=>i.value=0); calcCie(); goView("cierre"); }
 function confirmarCierre() { const {c}=calcCie(); if(boxMode==="final"&&(!document.getElementById("cieDepPor").value||!document.getElementById("cieDepCta").value)){showToast("Depósitos incompletos","Por favor, selecciona quien depositó y la cuenta para todos los depósitos","warn");return;} boxOpen=false; if(arqueos[0]){arqueos[0].est="Cerrado";arqueos[0].fCi="21/12/2026 11:39 AM";arqueos[0].arq=c;} if(boxMode==="final"){depositos.unshift({fecha:"21/12/2026 11:40 AM",id:"DP"+(32+depositos.length),estado:"REGISTRADO",suc:"Sucursal De Pruebas",rs:"MOVISA",user:"CAJAPRUEBA",envio:document.getElementById("cieDepPor").value,monto:c.toFixed(2),ref:""});} document.getElementById("printMsg").textContent=boxMode==="pre"?"¿Desea imprimir recibo de entrega de precierre?":"¿Desea imprimir recibo de entrega de cierre?"; afterPrint=()=>goView("arqueos"); document.getElementById("modalPrintBg").style.display="flex"; }
 function finishPrint() { document.getElementById("modalPrintBg").style.display="none"; if(afterPrint){const f=afterPrint;afterPrint=null;f();} }
@@ -947,7 +947,7 @@ function guardarCliente() {
   showToast("Cliente Creado","El cliente ha sido guardado exitosamente.","ok"); goView("clientes");
 }
 function abrirCajaChica() { ccOpen=true; renderCajaChica(); showToast("Éxito","La caja chica ha sido abierta exitosamente.","ok"); }
-function guardarSalidaCC() { const m=+document.getElementById("ccMonto").value||0; if(m<=0||m>(250-ccUsed)){showToast("Monto inválido","Ingresa un monto dentro del balance disponible.","err");return;} ccUsed+=m; ccRows.unshift({gasto:document.getElementById("ccGasto").value,motivo:document.getElementById("ccMotivo").value||"Gasto menor",fac:document.getElementById("ccFac").value||"123",prov:document.getElementById("ccProv").value||"Proveedor",monto:m}); document.getElementById("modalCCOutBg").style.display="none"; renderCajaChica(); showToast("PDF generado correctamente","Egreso de caja chica registrado.","ok"); }
+function guardarSalidaCC() { const m=+document.getElementById("ccMonto").value||0; if(m<=0||m>(250-ccUsed)){showToast("Monto inválido","Ingresa un monto dentro del balance disponible.","err");return;} ccUsed+=m; ccRows.unshift({gasto:document.getElementById("ccGasto").value,motivo:document.getElementById("ccMotivo").value||"Gasto menor",fac:document.getElementById("ccFac").value||"123",prov:document.getElementById("ccProv").value||"Proveedor",monto:m}); document.getElementById("modalCCOutBg").style.display="none"; renderCajaChica(); showToast("Comprobante impreso","Egreso de caja chica enviado a impresora.","ok"); }
 
 /* ===== MOTOR DE TUTORIALES ===== */
 let activeUtterance = null;
@@ -1235,7 +1235,7 @@ function setDockHidden(hidden) {
 }
 
 let playAllActive = false;
-const DEMO_ORDER = ["1","2","3","4","5","6","7","8","9","10"];
+const DEMO_ORDER = ["1","2","3","4","5","6","7","8","10"];
 const DEMO_TITLES = {
   "1": "1. Apertura de Caja",
   "2": "2. Facturación",
@@ -1245,7 +1245,7 @@ const DEMO_TITLES = {
   "6": "6. Cierre de Caja",
   "7": "7. Depósitos",
   "8": "8. Clientes",
-  "9": "9. Caja Chica",
+  "9": "9. Caja Chica (video aparte)",
   "10": "10. Productos"
 };
 
@@ -1269,7 +1269,46 @@ async function playAllDemos() {
       }
     }
     if (!demoAbort) {
-      showToast("Recorrido completado", "Se reprodujeron los 10 tutoriales de corrido.", "ok");
+      showToast("Recorrido completado", "Se reprodujeron los 9 tutoriales principales. Caja Chica queda para video aparte.", "ok");
+    }
+  } catch (e) {
+    // detenido por el usuario
+  } finally {
+    playAllActive = false;
+    if (sel) sel.value = "all";
+    stopActiveSpeech();
+    clearHl();
+    document.getElementById("cursor").style.display = "none";
+    setSub(0, "");
+    setDemoUI(false);
+  }
+}
+
+async function playDemo(n, opts = {}) {
+  const keepPlaylistUI = Boolean(opts && opts.keepPlaylistUI);
+  if (String(n) === "all" && !keepPlaylistUI) {
+    return playAllDemos();
+  }
+  stopActiveSpeech();
+  demoAbort = false; currentDemoId = String(n); stepCounter = 0; currentStepIdx = 0;
+  demoTimeline = []; window.__POSML_TIMELINE__ = demoTimeline; window.__POSML_DONE__ = false;
+  setDemoUI(true);
+  const demoStartedAt = performance.now();
+
+  try {
+    for (let i = 0; i < DEMO_ORDER.length; i++) {
+      if (demoAbort) break;
+      const id = DEMO_ORDER[i];
+      if (sel) sel.value = id;
+      showToast(`Tutorial ${i + 1} de ${DEMO_ORDER.length}`, DEMO_TITLES[id] || `Tutorial ${id}`, "ok");
+      await playDemo(id, { keepPlaylistUI: true });
+      if (demoAbort) break;
+      if (i < DEMO_ORDER.length - 1) {
+        await wait(1400);
+      }
+    }
+    if (!demoAbort) {
+      showToast("Recorrido completado", "Se reprodujeron los 9 tutoriales principales. Caja Chica queda para video aparte.", "ok");
     }
   } catch (e) {
     // detenido por el usuario
@@ -1298,107 +1337,125 @@ async function playDemo(n, opts = {}) {
   try {
     if (n === "1") {
       boxOpen=false; arqueos=[]; goView("arqueos"); await wait(600);
-      await focusEl("#btnAperturarTop", "Paso 1/4", "Antes de facturar, entra a Arqueos. Si la caja está cerrada, pulsa Aperturar Caja.", 3400);
+      await focusEl("#btnAperturarTop", "Paso 1/6 · Entrar a Arqueos", "Antes de poder facturar debes abrir tu caja. Entra al módulo Arqueos en el menú lateral y verifica si la caja está cerrada.", 4200);
+      await focusEl("#btnAperturarTop", "Paso 2/6 · Abrir la caja", "Cuando la caja esté cerrada verás el botón Aperturar Caja en la esquina superior derecha. Haz clic ahí para iniciar.", 3800);
       await clickEl("#btnAperturarTop"); openApertura("open"); await wait(800);
-      await focusEl("#ac_1000", "Paso 2/4", "Cuenta el fondo inicial por denominación en Córdobas. Por ejemplo, dos billetes de mil córdobas equivalen a dos mil córdobas.", 3800);
+      await focusEl("#ac_1000", "Paso 3/6 · Fondo en Córdobas", "Ingrese su fondo de caja según corresponda a su sucursal, contando cada billete por denominación en Córdobas. Por ejemplo, si te entregan dos billetes de mil córdobas, escribe el número 2.", 5200);
       document.getElementById("ac_1000").value = 2; calcOpen(); await wait(1200);
-      await focusEl("#apTotC", "Paso 3/4", "Verifica que el Monto Total coincida exactamente con el efectivo físico que tienes en gaveta.", 3400);
-      await focusEl("#bbBtn", "Paso 4/4", "Pulsa Confirmar para emitir el boleto PDF de apertura y pasar automáticamente a Caja.", 3400);
+      await focusEl("#apUsd", "Paso 4/6 · Fondo en Dólares", "Si tu sucursal también te entrega fondo inicial en dólares, regístralo aquí por denominación. Si no recibiste dólares, déjalo en cero.", 4400);
+      await focusEl("#apTotC", "Paso 5/6 · Verificar total", "Antes de guardar, comprueba que el Monto Total en pantalla coincida exactamente con el dinero físico que tienes contado en tu gaveta.", 4400);
+      await focusEl("#bbBtn", "Paso 6/6 · Confirmar apertura", "Pulsa Confirmar. El sistema registra tu apertura, se imprime la apertura en tu impresora y te lleva automáticamente a Caja para empezar a facturar.", 4800);
       await clickEl("#bbBtn"); confirmarApertura(); await wait(END_MARGIN_MS);
     } else if (n === "2") {
       goView("caja"); await wait(700);
-      await focusEl("#cardCliente", "1/14 · Cliente", "Por defecto aparece Cliente Contado. Si el cliente requiere factura a su nombre, cámbialo aquí.", 3800);
-      await focusEl("#cardVendedor", "2/14 · Vendedor", "El Vendedor es obligatorio para poder cobrar. Si la venta no tiene vendedor asignado, elige NO APLICA.", 4000);
+      await focusEl("#cardCliente", "1/14 · Cliente", "Por defecto aparece Cliente Contado para ventas rápidas. Si el cliente te pide factura a su nombre, selecciónalo aquí antes de cobrar.", 4400);
+      await focusEl("#cardVendedor", "2/14 · Vendedor obligatorio", "El Vendedor es obligatorio; el sistema no te dejará cobrar si lo dejas vacío. Selecciona al vendedor que atendió o elige NO APLICA si no aplica.", 4600);
       document.getElementById("fVendedor").value = "NO APLICA"; await wait(700);
-      await focusEl("#cardBodega", "3/14 · Bodega", "Confirma que la Bodega seleccionada sea de donde sale la mercancía, por ejemplo Bodega 1.", 3400);
-      await focusEl("#cardTC", "4/14 · Tipo de cambio", "Aquí ves el tipo de cambio oficial del día, usado automáticamente si cobras en dólares.", 3600);
-      await focusEl("#btnProdModal", "5/14 · Botón Productos", "Puedes abrir la lista de Productos de la bodega para buscar manualmente si no tienes el lector a mano.", 3600);
+      await focusEl("#cardBodega", "3/14 · Bodega de salida", "Verifica que la Bodega corresponda al lugar físico de donde estás entregando el producto, por ejemplo Bodega 1.", 3800);
+      await focusEl("#cardTC", "4/14 · Tipo de cambio", "Aquí ves el tipo de cambio oficial del día. Se aplica automáticamente cuando un cliente te paga en dólares.", 4000);
+      await focusEl("#btnProdModal", "5/14 · Buscar en Productos", "Si no tienes el lector de código de barras a mano o el producto no lee, pulsa Productos para buscarlo manualmente y hacer clic sobre él.", 4400);
       await clickEl("#btnProdModal"); document.getElementById("modalProdBg").style.display="flex"; await wait(2000);
       document.getElementById("modalProdBg").style.display="none";
-      await focusEl("#cardBarcode", "6/14 · Código de Barras", "O escanea o escribe el código directamente en Código de Barras y presiona Enter. Agregaremos VT83.", 3800);
+      await focusEl("#cardBarcode", "6/14 · Código de Barras", "La forma más rápida es escanear o escribir el código en Código de Barras y presionar Enter. En este ejemplo agregaremos VT83.", 4200);
       document.getElementById("fBarcode").value = "VT83"; await wait(600);
       addItem("VT83","BLUSA DE VERANO L/M",59); document.getElementById("fBarcode").value=""; await wait(1200);
-      await focusEl("#cajaCanvas", "7/14 · Detalle de ítems", "Aquí aparece cada línea con Departamento, Código, Descripción, U M, Cantidad, Precio y Total.", 3800);
-      await focusEl("#cardItems", "8/14 · Conteo de Items", "La tarjeta Items lleva el conteo total de artículos agregados a la factura.", 3000);
-      await focusEl("#cardTotals", "9/14 · Totales", "En este panel revisas Subtotal, Impuestos, Total en Córdobas y su equivalente en Dólares.", 3600);
-      await focusEl("#btnConfirmarCompra", "10/14 · Confirmar Compra", "Cuando todo esté listo, pulsa Confirmar Compra para abrir la ventana Generar factura.", 3200);
+      await focusEl("#cajaCanvas", "7/14 · Revisar líneas", "Cada producto agregado aparece aquí con su Departamento, Código, Descripción, Unidad de medida, Cantidad, Precio y Total. Revisa que no falte ni sobre ningún artículo.", 4800);
+      await focusEl("#cardItems", "8/14 · Conteo de Items", "La tarjeta Items muestra cuántos artículos llevas registrados en la factura para confirmar rápido con el cliente.", 3800);
+      await focusEl("#cardTotals", "9/14 · Subtotal y Total", "Aquí revisas Subtotal, Impuestos, el Total en Córdobas y su equivalente en Dólares para informarle el monto exacto al cliente.", 4200);
+      await focusEl("#btnConfirmarCompra", "10/14 · Pasar a cobrar", "Cuando ya verificaste productos y vendedor, pulsa Confirmar Compra para entrar a la pantalla para generar cobro o pasar a cobrar.", 4200);
       await clickEl("#btnConfirmarCompra"); abrirCobro(); await wait(1000);
-      await focusEl("#payKpis", "11/14 · Resumen de cobro", "Observa Monto Factura, Faltante en rojo mientras falte dinero y Cambio en verde si hay vuelto.", 4000);
-      await focusEl("#payTable", "12/14 · Métodos de pago", "Puedes pagar en EFECTIVO Córdobas, EFECTIVO Dólares, POS MANUAL o COMPRA CLICK, e incluso combinarlos.", 4400);
-      await focusEl("#rowClick", "13/14 · Pagos digitales", "Si eliges POS MANUAL o COMPRA CLICK, es obligatorio escribir el número de referencia y los últimos cuatro dígitos de la tarjeta.", 4400);
-      document.getElementById("pmClick").value = 59; document.getElementById("pmClickRef").value = "123456789"; document.getElementById("pmClick4").value = "1234"; calcPay(); await wait(1500);
-      await focusEl("#btnCobrarPrint", "14/14 · Cobrar e imprimir", "Cuando Faltante esté en cero, pulsa Cobrar e imprimir para generar la factura PDF.", 3400);
+      await focusEl("#payKpis", "11/14 · Resumen de cobro", "Observa estos tres recuadros: Monto Factura es lo que debes cobrar, Faltante se pone rojo mientras falte dinero y Cambio se pone verde si debes dar vuelto.", 4800);
+      await focusEl("#payTable", "12/14 · Métodos de pago", "Puedes cobrar en EFECTIVO Córdobas, EFECTIVO Dólares o POS MANUAL. Incluso puedes combinar dos métodos en la misma venta si el cliente lo pide.", 4800);
+      await focusEl("#rowPos", "13/14 · Ejemplo POS MANUAL", "Como ejemplo usamos POS MANUAL, pero igual puedes cobrar en efectivo córdobas o dólares. En POS MANUAL siempre es obligatorio escribir el número de referencia del voucher y los últimos cuatro dígitos de la tarjeta.", 5600);
+      document.getElementById("pmPos").value = 59; document.getElementById("pmPosRef").value = "123456789"; document.getElementById("pmPos4").value = "1234"; calcPay(); await wait(1500);
+      await focusEl("#btnCobrarPrint", "14/14 · Cobrar e imprimir", "Solo cuando Faltante esté en cero, pulsa Cobrar e imprimir. La venta queda registrada y se imprime la factura para entregar al cliente.", 4400);
       await clickEl("#btnCobrarPrint"); cobrarFactura(); await wait(END_MARGIN_MS);
     } else if (n === "3") {
       if (!boxOpen) { boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:2000,arq:0,dep:0,fac:59}); }
       goView("arqueos"); await wait(600);
-      await focusEl("#btnPreCierreTop", "Paso 1/3", "El Pre Cierre se usa en relevos de turno, por ejemplo almuerzo. Pulsa Pre Cierre en la parte superior.", 3600);
+      await focusEl("#btnPreCierreTop", "Paso 1/5 · Cuándo hacer Pre Cierre", "El Pre Cierre se usa cuando hay cambio de cajero durante el día, por ejemplo en relevo de turno o a la hora de almuerzo. Haz clic en Pre Cierre arriba a la derecha.", 4800);
       await clickEl("#btnPreCierreTop"); openCierre("pre"); await wait(900);
-      await focusEl("#cc_200", "Paso 2/3", "Revisa los pagos digitales y cuenta todo el efectivo físico que tienes en caja.", 3800);
-      document.getElementById("cc_200").value = 1; calcCie(); await wait(1100);
-      await focusEl("#bbBtn", "Paso 3/3", "Pulsa Confirmar Pre Cierre. Recuerda que el precierre no genera depósitos bancarios.", 3600);
+      await focusEl("#cieDigRow", "Paso 2/5 · Revisar pagos digitales", "Primero revisa los pagos realizados con tarjeta o POS MANUAL y confirma que coincidan con tus vouchers físicos.", 4200);
+      await focusEl("#cc_1000", "Paso 3/5 · Ingresar todo el efectivo", "En el precierre debes contar e ingresar TODO el efectivo físico que tienes en caja, billete por billete. En este ejemplo ingresamos dos billetes de mil, es decir, dos mil córdobas.", 5200);
+      document.getElementById("cc_1000").value = 2; calcCie(); await wait(1100);
+      await focusEl("#cieTotC", "Paso 4/5 · Confirmar monto exacto", "Verifica que el total mostrado sea exactamente lo que entregas al siguiente cajero. Recuerda ese valor porque en la reapertura deberá ingresarse el mismo monto.", 4800);
+      await focusEl("#bbBtn", "Paso 5/5 · Confirmar Pre Cierre", "Pulsa Confirmar Pre Cierre para que se imprima el comprobante. Recuerda: el precierre no genera depósitos bancarios.", 4200);
       await clickEl("#bbBtn"); confirmarCierre(); await wait(END_MARGIN_MS); finishPrint();
     } else if (n === "4") {
       goView("arqueos"); await wait(600);
-      await focusEl("#btnAperturarTop", "Paso 1/3", "Al regresar del precierre, el cajero entrante pulsa Aperturar Caja para hacer la reapertura.", 3400);
+      await focusEl("#btnAperturarTop", "Paso 1/4 · Inicio del relevo", "Después del precierre, cuando hay cambio de cajero, el cajero que recibe la caja pulsa Aperturar Caja para hacer la reapertura.", 4400);
       await clickEl("#btnAperturarTop"); openApertura("reopen"); await wait(800);
-      await focusEl("#ac_1000", "Paso 2/3", "Ingresa exactamente el efectivo recibido en el relevo, por ejemplo dos mil córdobas.", 3400);
+      await focusEl("#ac_1000", "Paso 2/4 · Mismo efectivo del precierre", "Cuenta el efectivo físico que recibiste e ingresa exactamente el mismo monto que se declaró en el precierre. Como pusimos dos mil córdobas, en reapertura también ingresamos dos mil córdobas.", 5400);
       document.getElementById("ac_1000").value = 2; calcOpen(); await wait(1100);
-      await focusEl("#bbBtn", "Paso 3/3", "Pulsa Confirmar para retomar la facturación.", 3000);
+      await focusEl("#apTotC", "Paso 3/4 · Verificar que cuadre", "Antes de confirmar, revisa que el total coincida con el comprobante del precierre para evitar diferencias entre turnos.", 4000);
+      await focusEl("#bbBtn", "Paso 4/4 · Confirmar reapertura", "Pulsa Confirmar para que se imprima la apertura y puedas continuar facturando normalmente.", 3800);
       await clickEl("#bbBtn"); confirmarApertura(); await wait(END_MARGIN_MS);
     } else if (n === "5") {
       if (!boxOpen) { boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:2000,arq:0,dep:0,fac:59}); }
       goView("arqueos"); await wait(600);
-      await focusEl("#btnSalEfTop", "Paso 1/3", "Para retirar efectivo antes del cierre, pulsa Salida Efectivo dentro de Arqueos.", 3400);
+      await focusEl("#btnSalEfTop", "Paso 1/5 · Abrir Salida Efectivo", "Dentro de Arqueos encontrarás el botón Salida Efectivo. Úsalo únicamente para retiros autorizados antes del cierre final.", 4200);
       await clickEl("#btnSalEfTop"); document.getElementById("modalSalBg").style.display="flex"; await wait(900);
-      await focusEl("#salMonto", "Paso 2/3", "Elige Depósito u Otros Cobros, selecciona Banco y Cuenta, y escribe el monto a retirar.", 3800);
+      await focusEl("#modalSalBg .seg-tabs", "Paso 2/5 · Elegir el motivo correcto", "Usa Depósito cuando tengas mucho efectivo acumulado en caja y necesites enviarlo al banco. Usa Otros Cobros cuando el cliente pague envíos y debas retirar ese dinero para pagar el acarreo.", 5800);
+      await focusEl("#modalSalBg select", "Paso 3/5 · Banco y Cuenta", "Selecciona el Banco y la Cuenta bancaria correspondiente al retiro para que quede bien clasificado en el reporte.", 4000);
+      await focusEl("#salMonto", "Paso 4/5 · Monto exacto a retirar", "Escribe exactamente la cantidad de dinero que estás sacando de la caja y verifícala físicamente antes de guardar.", 4000);
       document.getElementById("salMonto").value = 100; await wait(900);
-      await focusEl("#btnSaveSal", "Paso 3/3", "Pulsa Guardar para registrar la salida y descontarla del arqueo.", 3200);
+      await focusEl("#btnSaveSal", "Paso 5/5 · Guardar salida", "Pulsa Guardar para registrar la salida. Ese dinero se descuenta automáticamente del arqueo al momento de tu cierre.", 4200);
       await clickEl("#btnSaveSal"); guardarSalida(); await wait(END_MARGIN_MS);
     } else if (n === "6") {
       if (!boxOpen) { boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:2000,arq:0,dep:0,fac:59}); }
       goView("arqueos"); await wait(600);
-      await focusEl("#bbBtn", "Paso 1/4", "Al finalizar el día, pulsa Cierre en la barra inferior de Arqueos.", 3200);
+      await focusEl("#bbBtn", "Paso 1/6 · Botón Cierre", "Al terminar tu jornada, entra a Arqueos y pulsa el botón Cierre en la barra inferior para hacer el cierre total del día.", 4200);
       await clickEl("#bbBtn"); openCierre("final"); await wait(900);
-      await focusEl("#cieCord", "Paso 2/4", "Aparta el fondo inicial e ingresa únicamente el efectivo que vas a depositar al banco.", 3800);
+      await focusEl("#cieDigRow", "Paso 2/6 · Validar pagos digitales", "Primero confirma los totales de POS MANUAL y pagos digitales contra tus vouchers antes de contar el efectivo.", 4200);
+      await focusEl("#cieCord", "Paso 3/6 · Contar solo efectivo a depositar", "Aparta primero tu fondo de caja para el día siguiente. Luego ingresa aquí únicamente el efectivo de las ventas que vas a depositar al banco.", 4800);
       document.getElementById("cc_1000").value=1; document.getElementById("cc_500").value=1; document.getElementById("cc_200").value=2; calcCie(); await wait(1200);
-      await focusEl("#cieDepCard", "Paso 3/4", "En la sección Depósitos elige quién depositó, entre ULTRAVAL, MOTORIZADO o SUCURSAL, y la cuenta bancaria.", 4000);
+      await focusEl("#cieUsd", "Paso 4/6 · Dólares si aplica", "Si cobraste en dólares durante el día, cuenta cada billete e ingrésalo en la columna de Arqueo en Dólares.", 3800);
+      await focusEl("#cieDepCard", "Paso 5/6 · Datos del depósito", "En la tarjeta Depósitos es obligatorio elegir quién realiza el depósito (ULTRAVAL, MOTORIZADO o SUCURSAL) y seleccionar la cuenta bancaria destino.", 5000);
       document.getElementById("cieDepPor").value="ULTRAVAL"; document.getElementById("cieDepCta").value="BAC - NIO - 000192092"; await wait(1100);
-      await focusEl("#bbBtn", "Paso 4/4", "Pulsa Confirmar Cierre. El sistema genera los documentos y crea el depósito en estado REGISTRADO.", 3800);
+      await focusEl("#bbBtn", "Paso 6/6 · Confirmar Cierre", "Pulsa Confirmar Cierre. El sistema imprime el comprobante de cierre y deja creado el depósito en estado REGISTRADO para completar su referencia después.", 4800);
       await clickEl("#bbBtn"); confirmarCierre(); await wait(END_MARGIN_MS); finishPrint();
     } else if (n === "7") {
       goView("depositos"); await wait(700);
-      await focusEl("#depTbody", "Paso 1/3", "Los depósitos creados en el cierre aparecen en estado REGISTRADO. Haz clic en una fila para editarla.", 3600);
+      await focusEl("#depTbody", "Paso 1/5 · Estados de depósitos", "En Depósitos verás tres estados: REGISTRADO significa creado en el cierre y pendiente de minuta; PENDIENTE ya tiene referencia enviada; APROBADO ya fue verificado por contabilidad.", 5400);
+      await focusEl("#depTbody tr", "Paso 2/5 · Abrir depósito REGISTRADO", "Haz clic sobre la fila del depósito en estado REGISTRADO para abrirlo y completar los datos de la minuta bancaria.", 4000);
       openDepEdit(0); await wait(900);
-      await focusEl("#deRef", "Paso 2/3", "Ingresa el número de referencia de la minuta bancaria y la fecha real del depósito.", 3800);
+      await focusEl("#view-dep-edit .note-amber", "Paso 3/5 · Aviso de bloqueo", "Lee con atención esta nota amarilla: una vez que guardes la referencia y la fecha, todos los campos quedan bloqueados y no podrás editarlos.", 4600);
+      await focusEl("#deRef", "Paso 4/5 · Referencia y fecha", "Escribe sin errores el número de referencia que aparece en la minuta del banco y selecciona la fecha real en que se efectuó el depósito.", 4600);
       document.getElementById("deRef").value="123456789"; document.getElementById("deFecha").value="2026-12-21"; await wait(1100);
-      await focusEl("#bbBtn", "Paso 3/3", "Pulsa Guardar: la referencia queda bloqueada y el estado cambia a PENDIENTE.", 3400);
+      await focusEl("#bbBtn", "Paso 5/5 · Guardar depósito", "Pulsa Guardar. El depósito quedará bloqueado y cambiará automáticamente al estado PENDIENTE.", 4000);
       await clickEl("#bbBtn"); guardarDeposito(); await wait(END_MARGIN_MS);
     } else if (n === "8") {
       goView("clientes"); await wait(600);
-      await focusEl("#btnNewCli", "Paso 1/3", "En Clientes puedes buscar o crear nuevos registros. Pulsa Nuevo.", 3200);
+      await focusEl("#view-clientes .head-actions input", "Paso 1/5 · Buscar antes de crear", "Antes de registrar un cliente nuevo, búscalo por nombre o código para asegurarte de que no esté duplicado en el sistema.", 4200);
+      await focusEl("#btnNewCli", "Paso 2/5 · Botón + Nuevo", "Si confirmas que no existe, pulsa + Nuevo en la esquina superior derecha para abrir el formulario.", 3800);
       await clickEl("#btnNewCli"); openCliForm(); await wait(900);
-      await focusEl("#cliNom", "Paso 2/3", "Completa los campos obligatorios: Nombre con mínimo tres caracteres, Tipo ID, ID y Vendedor asignado.", 4000);
+      await focusEl("#cliNom", "Paso 3/5 · Campos obligatorios", "Completa todos los campos marcados con asterisco: Nombre (mínimo tres caracteres), Vendedor asignado, Tipo de ID (Cédula o RUC) y número de ID.", 5000);
       document.getElementById("cliNom").value="CLIENTE DEMO"; document.getElementById("cliVend").value="NO APLICA"; document.getElementById("cliTipo").value="CEDULA"; document.getElementById("cliIdNum").value="0011202990001A"; document.getElementById("cliEmail").value="demo@correo.com"; await wait(1200);
-      await focusEl("#bbBtn", "Paso 3/3", "Pulsa Guardar para registrar al cliente en el sistema.", 3200);
+      await focusEl("#cliExento", "Paso 4/5 · Datos opcionales", "Si el cliente tiene correo, teléfono, contacto o está exento de impuestos, márcalo y complétalo aquí.", 4000);
+      await focusEl("#bbBtn", "Paso 5/5 · Guardar cliente", "Pulsa Guardar en la barra inferior. El cliente quedará disponible de inmediato para seleccionarlo en Caja.", 4000);
       await clickEl("#bbBtn"); guardarCliente(); await wait(END_MARGIN_MS);
     } else if (n === "9") {
       ccOpen=false; ccUsed=0; ccRows=[]; goView("cajachica"); await wait(700);
-      await focusEl("#ccCard", "Paso 1/4", "En Lista de cajas chicas selecciona CAJA CHICA para ver su balance y estado.", 3400);
+      await focusEl("#ccCard", "Paso 1/6 · Revisar estado y balance", "En Lista de cajas chicas ves el monto asignado, el balance disponible, el monto usado y el porcentaje de uso. Haz clic en la tarjeta CAJA CHICA.", 4800);
       await clickEl("#ccCard"); goView("cc-detail"); await wait(900);
-      await focusEl("#btnAbrirCC", "Paso 2/4", "Si está cerrada, pulsa Abrir Caja Chica para habilitar los egresos.", 3200);
+      await focusEl("#btnAbrirCC", "Paso 2/6 · Abrir Caja Chica", "Si está cerrada, no podrás registrar gastos. Pulsa Abrir Caja Chica para habilitar los egresos del período.", 4200);
       await clickEl("#btnAbrirCC"); abrirCajaChica(); await wait(900);
-      await focusEl("#btnAddCCOut", "Paso 3/4", "Pulsa Agregar Salida para registrar un gasto menor con factura, proveedor y categoría.", 3600);
+      await focusEl("#btnAddCCOut", "Paso 3/6 · Agregar salida", "Cada vez que pagues un gasto menor autorizado, pulsa + Agregar Salida en la esquina superior derecha.", 4000);
       await clickEl("#btnAddCCOut"); document.getElementById("modalCCOutBg").style.display="flex"; await wait(1000);
-      document.getElementById("ccFac").value="123"; document.getElementById("ccProv").value="Proveedor Demo"; document.getElementById("ccMonto").value=200; document.getElementById("ccMotivo").value="Artículos de aseo"; await wait(1100);
-      await focusEl("#btnSaveCCOut", "Paso 4/4", "Pulsa Guardar egreso: el porcentaje utilizado y el balance se actualizan al instante.", 3400);
+      await focusEl("#ccFac", "Paso 4/6 · Factura y proveedor", "Ingresa la fecha del documento, el número de factura o recibo físico y el nombre exacto del proveedor para respaldo contable.", 4400);
+      document.getElementById("ccFac").value="123"; document.getElementById("ccProv").value="Proveedor Demo"; await wait(800);
+      await focusEl("#ccMonto", "Paso 5/6 · Monto, categoría y motivo", "Escribe el monto en Córdobas dentro del balance disponible, elige la categoría de gasto y detalla el motivo de la compra.", 4600);
+      document.getElementById("ccMonto").value=200; document.getElementById("ccMotivo").value="Artículos de aseo"; await wait(1000);
+      await focusEl("#btnSaveCCOut", "Paso 6/6 · Guardar egreso", "Pulsa Guardar egreso. Se imprime el comprobante y el balance y la barra de uso se actualizan automáticamente.", 4200);
       await clickEl("#btnSaveCCOut"); guardarSalidaCC(); await wait(END_MARGIN_MS);
     } else if (n === "10") {
       goView("productos"); await wait(700);
-      await focusEl("#prodSearch", "Paso 1/2", "En Inventario Productos puedes consultar códigos de barra, precios, stock y si aplican IVA.", 3800);
+      await focusEl("#prodSearch", "Paso 1/4 · Buscar producto", "En Inventario Productos puedes consultar cualquier artículo escribiendo su código de barras o parte de su descripción.", 4200);
       document.getElementById("prodSearch").value="VT83"; renderProductos(); await wait(1600);
-      document.getElementById("prodSearch").value=""; renderProductos();
-      await focusEl("#prodTbody", "Paso 2/2", "Cada producto aparece con su departamento y disponibilidad en bodega para facturación.", 3400);
+      await focusEl("#prodTbody", "Paso 2/4 · Revisar precio y stock", "Antes de prometer un artículo al cliente, confirma aquí el precio vigente y la existencia disponible en Bodega 1.", 4200);
+      document.getElementById("prodSearch").value=""; renderProductos(); await wait(900);
+      await focusEl("#prodTbody", "Paso 3/4 · Verificar IVA", "La última columna te indica claramente si el producto aplica IVA o no, para resolver dudas rápidas al cliente.", 4000);
+      await focusEl("#prodTbody", "Paso 4/4 · Lista completa", "Al borrar el buscador vuelves a ver todo el catálogo con su departamento y disponibilidad para facturación.", 3800);
       await wait(END_MARGIN_MS);
     }
   } catch (e) {
