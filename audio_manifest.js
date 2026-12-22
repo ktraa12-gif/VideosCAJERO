@@ -368,45 +368,59 @@ window.POSML_AUDIO_MANIFEST = {
   "9": [
     {
       "index": 1,
-      "step": "Paso 1/6 · Revisar estado y balance",
-      "text": "En Lista de cajas chicas ves el monto asignado, el balance disponible, el monto usado y el porcentaje de uso. Haz clic en la tarjeta CAJA CHICA.",
+      "step": "Paso 1/8 · Estado y menú",
+      "text": "En Lista de cajas chicas ves el monto asignado de dos mil córdobas, el balance y el porcentaje de uso. Desde el menú de tres puntos puedes consultar Ver Arqueos y la opción CERRAR, que se activa únicamente cuando el uso supera el sesenta por ciento.",
       "url": "./audios/demo_09/step_01.mp3",
-      "durationMs": 10416
+      "durationMs": 15048
     },
     {
       "index": 2,
-      "step": "Paso 2/6 · Abrir Caja Chica",
-      "text": "Si está cerrada, no podrás registrar gastos. Pulsa Abrir Caja Chica para habilitar los egresos del período.",
+      "step": "Paso 2/8 · Abrir Caja Chica",
+      "text": "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar los egresos del período.",
       "url": "./audios/demo_09/step_02.mp3",
-      "durationMs": 8232
+      "durationMs": 6240
     },
     {
       "index": 3,
-      "step": "Paso 3/6 · Agregar salida",
-      "text": "Cada vez que pagues un gasto menor autorizado, pulsa + Agregar Salida en la esquina superior derecha.",
+      "step": "Paso 3/8 · Registrar egreso",
+      "text": "Pulsa + Agregar Salida para registrar un gasto menor. Vamos a ingresar mil quinientos córdobas, equivalente al setenta y cinco por ciento.",
       "url": "./audios/demo_09/step_03.mp3",
-      "durationMs": 6552
+      "durationMs": 9744
     },
     {
       "index": 4,
-      "step": "Paso 4/6 · Factura y proveedor",
-      "text": "Ingresa la fecha del documento, el número de factura o recibo físico y el nombre exacto del proveedor para respaldo contable.",
+      "step": "Paso 4/8 · Superar umbral del 60%",
+      "text": "Completa fecha, factura, proveedor, categoría de gasto y motivo. Al guardar mil quinientos córdobas sobre dos mil, se supera el sesenta por ciento y se habilita el cierre.",
       "url": "./audios/demo_09/step_04.mp3",
-      "durationMs": 7728
+      "durationMs": 11976
     },
     {
       "index": 5,
-      "step": "Paso 5/6 · Monto, categoría y motivo",
-      "text": "Escribe el monto en Córdobas dentro del balance disponible, elige la categoría de gasto y detalla el motivo de la compra.",
+      "step": "Paso 5/8 · Cerrar Caja Chica",
+      "text": "Como el uso ya llegó al setenta y cinco por ciento, el botón Cerrar Caja Chica está activo. Al confirmar, el sistema genera el cierre y el depósito de reembolso.",
       "url": "./audios/demo_09/step_05.mp3",
-      "durationMs": 7608
+      "durationMs": 10872
     },
     {
       "index": 6,
-      "step": "Paso 6/6 · Guardar egreso",
-      "text": "Pulsa Guardar egreso. Se imprime el comprobante y el balance y la barra de uso se actualizan automáticamente.",
+      "step": "Paso 6/8 · Excel para Contabilidad",
+      "text": "En Cierres de Caja Chica aparece el nuevo cierre con los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.",
       "url": "./audios/demo_09/step_06.mp3",
-      "durationMs": 7752
+      "durationMs": 12408
+    },
+    {
+      "index": 7,
+      "step": "Paso 7/8 · Vincular depósito al cierre",
+      "text": "Se creó automáticamente el depósito en estado REGISTRADO. Al abrirlo, completa Banco, Cuenta, Referencia, Fecha y en Depositado por elige Cierre de Caja para vincularlo a un cierre activo con suficiente efectivo.",
+      "url": "./audios/demo_09/step_07.mp3",
+      "durationMs": 14496
+    },
+    {
+      "index": 8,
+      "step": "Paso 8/8 · Aprobación de Control Financiero",
+      "text": "Al guardar, el depósito queda en PENDIENTE. Recuerda: quien aprueba el depósito en POS-ML es Control Financiero, no Contabilidad. Una vez aprobado, la caja chica vuelve automáticamente al cien por ciento de balance.",
+      "url": "./audios/demo_09/step_08.mp3",
+      "durationMs": 15120
     }
   ],
   "10": [
