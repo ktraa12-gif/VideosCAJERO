@@ -1,237 +1,442 @@
 {
   "1": [
     {
-      "url": "audios/t1_p1.mp3",
-      "durationMs": 6576,
-      "text": "Antes de facturar, entra a Arqueos. Si la caja está cerrada, pulsa Aperturar Caja."
+      "index": 1,
+      "step": "Paso 1/6 · Entrar a Arqueos",
+      "text": "Antes de poder facturar debes abrir tu caja. Entra al módulo Arqueos en el menú lateral y verifica si la caja está cerrada.",
+      "url": "./audios/demo_01/step_01.mp3",
+      "durationMs": 8520
     },
     {
-      "url": "audios/t1_p2.mp3",
-      "durationMs": 8136,
-      "text": "Cuenta el fondo inicial por denominación en Córdobas. Por ejemplo, dos billetes de mil córdobas equivalen a dos mil córdobas."
+      "index": 2,
+      "step": "Paso 2/6 · Abrir la caja",
+      "text": "Cuando la caja esté cerrada verás el botón Aperturar Caja en la esquina superior derecha. Haz clic ahí para iniciar.",
+      "url": "./audios/demo_01/step_02.mp3",
+      "durationMs": 7896
     },
     {
-      "url": "audios/t1_p3.mp3",
-      "durationMs": 5520,
-      "text": "Verifica que el Monto Total coincida exactamente con el efectivo físico que tienes en gaveta."
+      "index": 3,
+      "step": "Paso 3/6 · Fondo en Córdobas",
+      "text": "Ingrese su fondo de caja según corresponda a su sucursal, contando cada billete por denominación en Córdobas. Por ejemplo, si te entregan dos billetes de mil córdobas, escribe el número 2.",
+      "url": "./audios/demo_01/step_03.mp3",
+      "durationMs": 12936
     },
     {
-      "url": "audios/t1_p4.mp3",
-      "durationMs": 5448,
-      "text": "Pulsa Confirmar para emitir el boleto PDF de apertura y pasar automáticamente a Caja."
+      "index": 4,
+      "step": "Paso 4/6 · Fondo en Dólares",
+      "text": "Si tu sucursal también te entrega fondo inicial en dólares, regístralo aquí por denominación. Si no recibiste dólares, déjalo en cero.",
+      "url": "./audios/demo_01/step_04.mp3",
+      "durationMs": 9792
+    },
+    {
+      "index": 5,
+      "step": "Paso 5/6 · Verificar total",
+      "text": "Antes de guardar, comprueba que el Monto Total en pantalla coincida exactamente con el dinero físico que tienes contado en tu gaveta.",
+      "url": "./audios/demo_01/step_05.mp3",
+      "durationMs": 7632
+    },
+    {
+      "index": 6,
+      "step": "Paso 6/6 · Confirmar apertura",
+      "text": "Pulsa Confirmar. El sistema registra tu apertura, se imprime la apertura en tu impresora y te lleva automáticamente a Caja para empezar a facturar.",
+      "url": "./audios/demo_01/step_06.mp3",
+      "durationMs": 9552
     }
   ],
   "2": [
     {
-      "url": "audios/t2_p1.mp3",
-      "durationMs": 6624,
-      "text": "Por defecto aparece Cliente Contado. Si el cliente requiere factura a su nombre, cámbialo aquí."
+      "index": 1,
+      "step": "1/14 · Cliente",
+      "text": "Por defecto aparece Cliente Contado para ventas rápidas. Si el cliente te pide factura a su nombre, selecciónalo aquí antes de cobrar.",
+      "url": "./audios/demo_02/step_01.mp3",
+      "durationMs": 9336
     },
     {
-      "url": "audios/t2_p2.mp3",
-      "durationMs": 7176,
-      "text": "El Vendedor es obligatorio para poder cobrar. Si la venta no tiene vendedor asignado, elige NO APLICA."
+      "index": 2,
+      "step": "2/14 · Vendedor obligatorio",
+      "text": "El Vendedor es obligatorio; el sistema no te dejará cobrar si lo dejas vacío. Selecciona al vendedor que atendió o elige NO APLICA si no aplica.",
+      "url": "./audios/demo_02/step_02.mp3",
+      "durationMs": 10008
     },
     {
-      "url": "audios/t2_p3.mp3",
-      "durationMs": 5856,
-      "text": "Confirma que la Bodega seleccionada sea de donde sale la mercancía, por ejemplo Bodega 1."
+      "index": 3,
+      "step": "3/14 · Bodega de salida",
+      "text": "Verifica que la Bodega corresponda al lugar físico de donde estás entregando el producto, por ejemplo Bodega 1.",
+      "url": "./audios/demo_02/step_03.mp3",
+      "durationMs": 6984
     },
     {
-      "url": "audios/t2_p4.mp3",
-      "durationMs": 5544,
-      "text": "Aquí ves el tipo de cambio oficial del día, usado automáticamente si cobras en dólares."
+      "index": 4,
+      "step": "4/14 · Tipo de cambio",
+      "text": "Aquí ves el tipo de cambio oficial del día. Se aplica automáticamente cuando un cliente te paga en dólares.",
+      "url": "./audios/demo_02/step_04.mp3",
+      "durationMs": 7608
     },
     {
-      "url": "audios/t2_p5.mp3",
-      "durationMs": 5544,
-      "text": "Puedes abrir la lista de Productos de la bodega para buscar manualmente si no tienes el lector a mano."
+      "index": 5,
+      "step": "5/14 · Buscar en Productos",
+      "text": "Si no tienes el lector de código de barras a mano o el producto no lee, pulsa Productos para buscarlo manualmente y hacer clic sobre él.",
+      "url": "./audios/demo_02/step_05.mp3",
+      "durationMs": 8208
     },
     {
-      "url": "audios/t2_p6.mp3",
-      "durationMs": 7824,
-      "text": "O escanea o escribe el código directamente en Código de Barras y presiona Enter. Agregaremos VT83."
+      "index": 6,
+      "step": "6/14 · Código de Barras",
+      "text": "La forma más rápida es escanear o escribir el código en Código de Barras y presionar Enter. En este ejemplo agregaremos VT83.",
+      "url": "./audios/demo_02/step_06.mp3",
+      "durationMs": 9384
     },
     {
-      "url": "audios/t2_p7.mp3",
-      "durationMs": 7320,
-      "text": "Aquí aparece cada línea con Departamento, Código, Descripción, U M, Cantidad, Precio y Total."
+      "index": 7,
+      "step": "7/14 · Revisar líneas",
+      "text": "Cada producto agregado aparece aquí con su Departamento, Código, Descripción, Unidad de medida, Cantidad, Precio y Total. Revisa que no falte ni sobre ningún artículo.",
+      "url": "./audios/demo_02/step_07.mp3",
+      "durationMs": 12504
     },
     {
-      "url": "audios/t2_p8.mp3",
-      "durationMs": 4560,
-      "text": "La tarjeta Items lleva el conteo total de artículos agregados a la factura."
+      "index": 8,
+      "step": "8/14 · Conteo de Items",
+      "text": "La tarjeta Items muestra cuántos artículos llevas registrados en la factura para confirmar rápido con el cliente.",
+      "url": "./audios/demo_02/step_08.mp3",
+      "durationMs": 6816
     },
     {
-      "url": "audios/t2_p9.mp3",
-      "durationMs": 5976,
-      "text": "En este panel revisas Subtotal, Impuestos, Total en Córdobas y su equivalente en Dólares."
+      "index": 9,
+      "step": "9/14 · Subtotal y Total",
+      "text": "Aquí revisas Subtotal, Impuestos, el Total en Córdobas y su equivalente en Dólares para informarle el monto exacto al cliente.",
+      "url": "./audios/demo_02/step_09.mp3",
+      "durationMs": 7944
     },
     {
-      "url": "audios/t2_p10.mp3",
-      "durationMs": 5328,
-      "text": "Cuando todo esté listo, pulsa Confirmar Compra para abrir la ventana Generar factura."
+      "index": 10,
+      "step": "10/14 · Pasar a cobrar",
+      "text": "Cuando ya verificaste productos y vendedor, pulsa Confirmar Compra para entrar a la pantalla para generar cobro o pasar a cobrar.",
+      "url": "./audios/demo_02/step_10.mp3",
+      "durationMs": 7824
     },
     {
-      "url": "audios/t2_p11.mp3",
-      "durationMs": 5736,
-      "text": "Observa Monto Factura, Faltante en rojo mientras falte dinero y Cambio en verde si hay vuelto."
+      "index": 11,
+      "step": "11/14 · Resumen de cobro",
+      "text": "Observa estos tres recuadros: Monto Factura es lo que debes cobrar, Faltante se pone rojo mientras falte dinero y Cambio se pone verde si debes dar vuelto.",
+      "url": "./audios/demo_02/step_11.mp3",
+      "durationMs": 9504
     },
     {
-      "url": "audios/t2_p12.mp3",
-      "durationMs": 6912,
-      "text": "Puedes pagar en EFECTIVO Córdobas, EFECTIVO Dólares, POS MANUAL o COMPRA CLICK, e incluso combinarlos."
+      "index": 12,
+      "step": "12/14 · Métodos de pago",
+      "text": "Puedes cobrar en EFECTIVO Córdobas, EFECTIVO Dólares o POS MANUAL. Incluso puedes combinar dos métodos en la misma venta si el cliente lo pide.",
+      "url": "./audios/demo_02/step_12.mp3",
+      "durationMs": 9768
     },
     {
-      "url": "audios/t2_p13.mp3",
-      "durationMs": 7152,
-      "text": "Si eliges POS MANUAL o COMPRA CLICK, es obligatorio escribir el número de referencia y los últimos cuatro dígitos de la tarjeta."
+      "index": 13,
+      "step": "13/14 · Ejemplo POS MANUAL",
+      "text": "Como ejemplo usamos POS MANUAL, pero igual puedes cobrar en efectivo córdobas o dólares. En POS MANUAL siempre es obligatorio escribir el número de referencia del voucher y los últimos cuatro dígitos de la tarjeta.",
+      "url": "./audios/demo_02/step_13.mp3",
+      "durationMs": 13584
     },
     {
-      "url": "audios/t2_p14.mp3",
-      "durationMs": 5424,
-      "text": "Cuando Faltante esté en cero, pulsa Cobrar e imprimir para generar la factura PDF."
+      "index": 14,
+      "step": "14/14 · Cobrar e imprimir",
+      "text": "Solo cuando Faltante esté en cero, pulsa Cobrar e imprimir. La venta queda registrada y se imprime la factura para entregar al cliente.",
+      "url": "./audios/demo_02/step_14.mp3",
+      "durationMs": 9096
     }
   ],
   "3": [
     {
-      "url": "audios/t3_p1.mp3",
-      "durationMs": 7080,
-      "text": "El Pre Cierre se usa en relevos de turno, por ejemplo almuerzo. Pulsa Pre Cierre en la parte superior."
+      "index": 1,
+      "step": "Paso 1/5 · Cuándo hacer Pre Cierre",
+      "text": "El Pre Cierre se usa cuando hay cambio de cajero durante el día, por ejemplo en relevo de turno o a la hora de almuerzo. Haz clic en Pre Cierre arriba a la derecha.",
+      "url": "./audios/demo_03/step_01.mp3",
+      "durationMs": 10248
     },
     {
-      "url": "audios/t3_p2.mp3",
-      "durationMs": 4944,
-      "text": "Revisa los pagos digitales y cuenta todo el efectivo físico que tienes en caja."
+      "index": 2,
+      "step": "Paso 2/5 · Revisar pagos digitales",
+      "text": "Primero revisa los pagos realizados con tarjeta o POS MANUAL y confirma que coincidan con tus vouchers físicos.",
+      "url": "./audios/demo_03/step_02.mp3",
+      "durationMs": 7344
     },
     {
-      "url": "audios/t3_p3.mp3",
-      "durationMs": 6120,
-      "text": "Pulsa Confirmar Pre Cierre. Recuerda que el precierre no genera depósitos bancarios."
+      "index": 3,
+      "step": "Paso 3/5 · Ingresar todo el efectivo",
+      "text": "En el precierre debes contar e ingresar TODO el efectivo físico que tienes en caja, billete por billete. En este ejemplo ingresamos dos billetes de mil, es decir, dos mil córdobas.",
+      "url": "./audios/demo_03/step_03.mp3",
+      "durationMs": 11832
+    },
+    {
+      "index": 4,
+      "step": "Paso 4/5 · Confirmar monto exacto",
+      "text": "Verifica que el total mostrado sea exactamente lo que entregas al siguiente cajero. Recuerda ese valor porque en la reapertura deberá ingresarse el mismo monto.",
+      "url": "./audios/demo_03/step_04.mp3",
+      "durationMs": 10296
+    },
+    {
+      "index": 5,
+      "step": "Paso 5/5 · Confirmar Pre Cierre",
+      "text": "Pulsa Confirmar Pre Cierre para que se imprima el comprobante. Recuerda: el precierre no genera depósitos bancarios.",
+      "url": "./audios/demo_03/step_05.mp3",
+      "durationMs": 8400
     }
   ],
   "4": [
     {
-      "url": "audios/t4_p1.mp3",
-      "durationMs": 5568,
-      "text": "Al regresar del precierre, el cajero entrante pulsa Aperturar Caja para hacer la reapertura."
+      "index": 1,
+      "step": "Paso 1/4 · Inicio del relevo",
+      "text": "Después del precierre, cuando hay cambio de cajero, el cajero que recibe la caja pulsa Aperturar Caja para hacer la reapertura.",
+      "url": "./audios/demo_04/step_01.mp3",
+      "durationMs": 7752
     },
     {
-      "url": "audios/t4_p2.mp3",
-      "durationMs": 5544,
-      "text": "Ingresa exactamente el efectivo recibido en el relevo, por ejemplo dos mil córdobas."
+      "index": 2,
+      "step": "Paso 2/4 · Mismo efectivo del precierre",
+      "text": "Cuenta el efectivo físico que recibiste e ingresa exactamente el mismo monto que se declaró en el precierre. Como pusimos dos mil córdobas, en reapertura también ingresamos dos mil córdobas.",
+      "url": "./audios/demo_04/step_02.mp3",
+      "durationMs": 12264
     },
     {
-      "url": "audios/t4_p3.mp3",
-      "durationMs": 3216,
-      "text": "Pulsa Confirmar para retomar la facturación."
+      "index": 3,
+      "step": "Paso 3/4 · Verificar que cuadre",
+      "text": "Antes de confirmar, revisa que el total coincida con el comprobante del precierre para evitar diferencias entre turnos.",
+      "url": "./audios/demo_04/step_03.mp3",
+      "durationMs": 7200
+    },
+    {
+      "index": 4,
+      "step": "Paso 4/4 · Confirmar reapertura",
+      "text": "Pulsa Confirmar para que se imprima la apertura y puedas continuar facturando normalmente.",
+      "url": "./audios/demo_04/step_04.mp3",
+      "durationMs": 5568
     }
   ],
   "5": [
     {
-      "url": "audios/t5_p1.mp3",
-      "durationMs": 5136,
-      "text": "Para retirar efectivo antes del cierre, pulsa Salida Efectivo dentro de Arqueos."
+      "index": 1,
+      "step": "Paso 1/5 · Abrir Salida Efectivo",
+      "text": "Dentro de Arqueos encontrarás el botón Salida Efectivo. Úsalo únicamente para retiros autorizados antes del cierre final.",
+      "url": "./audios/demo_05/step_01.mp3",
+      "durationMs": 8544
     },
     {
-      "url": "audios/t5_p2.mp3",
-      "durationMs": 6000,
-      "text": "Elige Depósito u Otros Cobros, selecciona Banco y Cuenta, y escribe el monto a retirar."
+      "index": 2,
+      "step": "Paso 2/5 · Elegir el motivo correcto",
+      "text": "Usa Depósito cuando tengas mucho efectivo acumulado en caja y necesites enviarlo al banco. Usa Otros Cobros cuando el cliente pague envíos y debas retirar ese dinero para pagar el acarreo.",
+      "url": "./audios/demo_05/step_02.mp3",
+      "durationMs": 11736
     },
     {
-      "url": "audios/t5_p3.mp3",
-      "durationMs": 4200,
-      "text": "Pulsa Guardar para registrar la salida y descontarla del arqueo."
+      "index": 3,
+      "step": "Paso 3/5 · Banco y Cuenta",
+      "text": "Selecciona el Banco y la Cuenta bancaria correspondiente al retiro para que quede bien clasificado en el reporte.",
+      "url": "./audios/demo_05/step_03.mp3",
+      "durationMs": 6648
+    },
+    {
+      "index": 4,
+      "step": "Paso 4/5 · Monto exacto a retirar",
+      "text": "Escribe exactamente la cantidad de dinero que estás sacando de la caja y verifícala físicamente antes de guardar.",
+      "url": "./audios/demo_05/step_04.mp3",
+      "durationMs": 6840
+    },
+    {
+      "index": 5,
+      "step": "Paso 5/5 · Guardar salida",
+      "text": "Pulsa Guardar para registrar la salida. Ese dinero se descuenta automáticamente del arqueo al momento de tu cierre.",
+      "url": "./audios/demo_05/step_05.mp3",
+      "durationMs": 7992
     }
   ],
   "6": [
     {
-      "url": "audios/t6_p1.mp3",
-      "durationMs": 4344,
-      "text": "Al finalizar el día, pulsa Cierre en la barra inferior de Arqueos."
+      "index": 1,
+      "step": "Paso 1/6 · Botón Cierre",
+      "text": "Al terminar tu jornada, entra a Arqueos y pulsa el botón Cierre en la barra inferior para hacer el cierre total del día.",
+      "url": "./audios/demo_06/step_01.mp3",
+      "durationMs": 7032
     },
     {
-      "url": "audios/t6_p2.mp3",
-      "durationMs": 5136,
-      "text": "Aparta el fondo inicial e ingresa únicamente el efectivo que vas a depositar al banco."
+      "index": 2,
+      "step": "Paso 2/6 · Validar pagos digitales",
+      "text": "Primero confirma los totales de POS MANUAL y pagos digitales contra tus vouchers antes de contar el efectivo.",
+      "url": "./audios/demo_06/step_02.mp3",
+      "durationMs": 6936
     },
     {
-      "url": "audios/t6_p3.mp3",
-      "durationMs": 6936,
-      "text": "En la sección Depósitos elige quién depositó, entre ULTRAVAL, MOTORIZADO o SUCURSAL, y la cuenta bancaria."
+      "index": 3,
+      "step": "Paso 3/6 · Contar solo efectivo a depositar",
+      "text": "Aparta primero tu fondo de caja para el día siguiente. Luego ingresa aquí únicamente el efectivo de las ventas que vas a depositar al banco.",
+      "url": "./audios/demo_06/step_03.mp3",
+      "durationMs": 9096
     },
     {
-      "url": "audios/t6_p4.mp3",
-      "durationMs": 6696,
-      "text": "Pulsa Confirmar Cierre. El sistema genera los documentos y crea el depósito en estado REGISTRADO."
+      "index": 4,
+      "step": "Paso 4/6 · Dólares si aplica",
+      "text": "Si cobraste en dólares durante el día, cuenta cada billete e ingrésalo en la columna de Arqueo en Dólares.",
+      "url": "./audios/demo_06/step_04.mp3",
+      "durationMs": 6864
+    },
+    {
+      "index": 5,
+      "step": "Paso 5/6 · Datos del depósito",
+      "text": "En la tarjeta Depósitos es obligatorio elegir quién realiza el depósito (ULTRAVAL, MOTORIZADO o SUCURSAL) y seleccionar la cuenta bancaria destino.",
+      "url": "./audios/demo_06/step_05.mp3",
+      "durationMs": 9576
+    },
+    {
+      "index": 6,
+      "step": "Paso 6/6 · Confirmar Cierre",
+      "text": "Pulsa Confirmar Cierre. El sistema imprime el comprobante de cierre y deja creado el depósito en estado REGISTRADO para completar su referencia después.",
+      "url": "./audios/demo_06/step_06.mp3",
+      "durationMs": 9912
     }
   ],
   "7": [
     {
-      "url": "audios/t7_p1.mp3",
-      "durationMs": 6984,
-      "text": "Los depósitos creados en el cierre aparecen en estado REGISTRADO. Haz clic en una fila para editarla."
+      "index": 1,
+      "step": "Paso 1/5 · Estados de depósitos",
+      "text": "En Depósitos verás tres estados: REGISTRADO significa creado en el cierre y pendiente de minuta; PENDIENTE ya tiene referencia enviada; APROBADO ya fue verificado por contabilidad.",
+      "url": "./audios/demo_07/step_01.mp3",
+      "durationMs": 11616
     },
     {
-      "url": "audios/t7_p2.mp3",
-      "durationMs": 4968,
-      "text": "Ingresa el número de referencia de la minuta bancaria y la fecha real del depósito."
+      "index": 2,
+      "step": "Paso 2/5 · Abrir depósito REGISTRADO",
+      "text": "Haz clic sobre la fila del depósito en estado REGISTRADO para abrirlo y completar los datos de la minuta bancaria.",
+      "url": "./audios/demo_07/step_02.mp3",
+      "durationMs": 6864
     },
     {
-      "url": "audios/t7_p3.mp3",
-      "durationMs": 4848,
-      "text": "Pulsa Guardar: la referencia queda bloqueada y el estado cambia a PENDIENTE."
+      "index": 3,
+      "step": "Paso 3/5 · Aviso de bloqueo",
+      "text": "Lee con atención esta nota amarilla: una vez que guardes la referencia y la fecha, todos los campos quedan bloqueados y no podrás editarlos.",
+      "url": "./audios/demo_07/step_03.mp3",
+      "durationMs": 8712
+    },
+    {
+      "index": 4,
+      "step": "Paso 4/5 · Referencia y fecha",
+      "text": "Escribe sin errores el número de referencia que aparece en la minuta del banco y selecciona la fecha real en que se efectuó el depósito.",
+      "url": "./audios/demo_07/step_04.mp3",
+      "durationMs": 7824
+    },
+    {
+      "index": 5,
+      "step": "Paso 5/5 · Guardar depósito",
+      "text": "Pulsa Guardar. El depósito quedará bloqueado y cambiará automáticamente al estado PENDIENTE.",
+      "url": "./audios/demo_07/step_05.mp3",
+      "durationMs": 6960
     }
   ],
   "8": [
     {
-      "url": "audios/t8_p1.mp3",
-      "durationMs": 5232,
-      "text": "En Clientes puedes buscar o crear nuevos registros. Pulsa Nuevo."
+      "index": 1,
+      "step": "Paso 1/5 · Buscar antes de crear",
+      "text": "Antes de registrar un cliente nuevo, búscalo por nombre o código para asegurarte de que no esté duplicado en el sistema.",
+      "url": "./audios/demo_08/step_01.mp3",
+      "durationMs": 7296
     },
     {
-      "url": "audios/t8_p2.mp3",
-      "durationMs": 7296,
-      "text": "Completa los campos obligatorios: Nombre con mínimo tres caracteres, Tipo ID, ID y Vendedor asignado."
+      "index": 2,
+      "step": "Paso 2/5 · Botón + Nuevo",
+      "text": "Si confirmas que no existe, pulsa + Nuevo en la esquina superior derecha para abrir el formulario.",
+      "url": "./audios/demo_08/step_02.mp3",
+      "durationMs": 6120
     },
     {
-      "url": "audios/t8_p3.mp3",
-      "durationMs": 3600,
-      "text": "Pulsa Guardar para registrar al cliente en el sistema."
+      "index": 3,
+      "step": "Paso 3/5 · Campos obligatorios",
+      "text": "Completa todos los campos marcados con asterisco: Nombre (mínimo tres caracteres), Vendedor asignado, Tipo de ID (Cédula o RUC) y número de ID.",
+      "url": "./audios/demo_08/step_03.mp3",
+      "durationMs": 10728
+    },
+    {
+      "index": 4,
+      "step": "Paso 4/5 · Datos opcionales",
+      "text": "Si el cliente tiene correo, teléfono, contacto o está exento de impuestos, márcalo y complétalo aquí.",
+      "url": "./audios/demo_08/step_04.mp3",
+      "durationMs": 7320
+    },
+    {
+      "index": 5,
+      "step": "Paso 5/5 · Guardar cliente",
+      "text": "Pulsa Guardar en la barra inferior. El cliente quedará disponible de inmediato para seleccionarlo en Caja.",
+      "url": "./audios/demo_08/step_05.mp3",
+      "durationMs": 7296
     }
   ],
   "9": [
     {
-      "url": "audios/t9_p1.mp3",
-      "durationMs": 4656,
-      "text": "En Lista de cajas chicas selecciona CAJA CHICA para ver su balance y estado."
+      "index": 1,
+      "step": "Paso 1/6 · Revisar estado y balance",
+      "text": "En Lista de cajas chicas ves el monto asignado, el balance disponible, el monto usado y el porcentaje de uso. Haz clic en la tarjeta CAJA CHICA.",
+      "url": "./audios/demo_09/step_01.mp3",
+      "durationMs": 10416
     },
     {
-      "url": "audios/t9_p2.mp3",
-      "durationMs": 4776,
-      "text": "Si está cerrada, pulsa Abrir Caja Chica para habilitar los egresos."
+      "index": 2,
+      "step": "Paso 2/6 · Abrir Caja Chica",
+      "text": "Si está cerrada, no podrás registrar gastos. Pulsa Abrir Caja Chica para habilitar los egresos del período.",
+      "url": "./audios/demo_09/step_02.mp3",
+      "durationMs": 8232
     },
     {
-      "url": "audios/t9_p3.mp3",
-      "durationMs": 5400,
-      "text": "Pulsa Agregar Salida para registrar un gasto menor con factura, proveedor y categoría."
+      "index": 3,
+      "step": "Paso 3/6 · Agregar salida",
+      "text": "Cada vez que pagues un gasto menor autorizado, pulsa + Agregar Salida en la esquina superior derecha.",
+      "url": "./audios/demo_09/step_03.mp3",
+      "durationMs": 6552
     },
     {
-      "url": "audios/t9_p4.mp3",
-      "durationMs": 5424,
-      "text": "Pulsa Guardar egreso: el porcentaje utilizado y el balance se actualizan al instante."
+      "index": 4,
+      "step": "Paso 4/6 · Factura y proveedor",
+      "text": "Ingresa la fecha del documento, el número de factura o recibo físico y el nombre exacto del proveedor para respaldo contable.",
+      "url": "./audios/demo_09/step_04.mp3",
+      "durationMs": 7728
+    },
+    {
+      "index": 5,
+      "step": "Paso 5/6 · Monto, categoría y motivo",
+      "text": "Escribe el monto en Córdobas dentro del balance disponible, elige la categoría de gasto y detalla el motivo de la compra.",
+      "url": "./audios/demo_09/step_05.mp3",
+      "durationMs": 7608
+    },
+    {
+      "index": 6,
+      "step": "Paso 6/6 · Guardar egreso",
+      "text": "Pulsa Guardar egreso. Se imprime el comprobante y el balance y la barra de uso se actualizan automáticamente.",
+      "url": "./audios/demo_09/step_06.mp3",
+      "durationMs": 7752
     }
   ],
   "10": [
     {
-      "url": "audios/t10_p1.mp3",
-      "durationMs": 5808,
-      "text": "En Inventario Productos puedes consultar códigos de barra, precios, stock y si aplican IVA."
+      "index": 1,
+      "step": "Paso 1/4 · Buscar producto",
+      "text": "En Inventario Productos puedes consultar cualquier artículo escribiendo su código de barras o parte de su descripción.",
+      "url": "./audios/demo_10/step_01.mp3",
+      "durationMs": 6744
     },
     {
-      "url": "audios/t10_p2.mp3",
-      "durationMs": 4992,
-      "text": "Cada producto aparece con su departamento y disponibilidad en bodega para facturación."
+      "index": 2,
+      "step": "Paso 2/4 · Revisar precio y stock",
+      "text": "Antes de prometer un artículo al cliente, confirma aquí el precio vigente y la existencia disponible en Bodega 1.",
+      "url": "./audios/demo_10/step_02.mp3",
+      "durationMs": 7032
+    },
+    {
+      "index": 3,
+      "step": "Paso 3/4 · Verificar IVA",
+      "text": "La última columna te indica claramente si el producto aplica IVA o no, para resolver dudas rápidas al cliente.",
+      "url": "./audios/demo_10/step_03.mp3",
+      "durationMs": 7032
+    },
+    {
+      "index": 4,
+      "step": "Paso 4/4 · Lista completa",
+      "text": "Al borrar el buscador vuelves a ver todo el catálogo con su departamento y disponibilidad para facturación.",
+      "url": "./audios/demo_10/step_04.mp3",
+      "durationMs": 6360
     }
   ]
 }
