@@ -3,34 +3,34 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>POS-ML · v1.9.44 (Completo + Caja Chica Cierre y Reembolso)</title>
+<title>POS-ML · v1.9.46 (Completo + Caja Chica Cierre y Reembolso)</title>
 <style>
   :root {
-    --bg: oklch(98% 0 0);
-    --sidebar: oklch(97% 0 0);
-    --surface: oklch(99% 0 0);
-    --surface-alt: oklch(95% 0 0);
-    --surface-hover: oklch(93% 0 0);
-    --canvas: oklch(93.5% 0 0);
-    --border: oklch(88% 0 0);
-    --border-strong: oklch(80% 0 0);
-    --text: oklch(25% 0 0);
-    --muted: oklch(50% 0 0);
-    --subtle: oklch(62% 0 0);
-    --primary: oklch(20.5% 0 0);
-    --primary-hover: oklch(28% 0 0);
-    --primary-text: oklch(98.5% 0 0);
+    --bg: #fafafa;
+    --sidebar: #f7f7f7;
+    --surface: #ffffff;
+    --surface-alt: #ececec;
+    --surface-hover: #f1f1f1;
+    --canvas: #efefef;
+    --border: #e5e5e5;
+    --border-strong: #d4d4d4;
+    --text: #171717;
+    --muted: #737373;
+    --subtle: #8f8f8f;
+    --primary: #171717;
+    --primary-hover: #2a2a2a;
+    --primary-text: #fafafa;
     --radius: 0.625rem;
-    --green: oklch(52.7% .154 150.069);
-    --green-bg: oklch(96.2% .044 156.743);
-    --green-bd: oklch(87.1% .15 154.449);
-    --amber: oklch(55.5% .163 48.998);
-    --amber-bg: oklch(98.7% .022 95.277);
-    --amber-bd: oklch(87.9% .169 91.605);
-    --orange: oklch(62% .18 50);
-    --danger: oklch(57.7% .245 27.325);
-    --danger-bg: oklch(97.1% .013 17.38);
-    --danger-bd: oklch(88.5% .062 18.334);
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --green-bd: #bbf7d0;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --amber-bd: #fde68a;
+    --orange: #ea580c;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-bd: #fecaca;
     --blue: oklch(54.6% .245 262.881);
     --sidebar-w: 248px;
     --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
@@ -120,8 +120,20 @@
   .view.active { display: block; }
   .page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .page-title-row { display: flex; align-items: center; gap: 8px; }
-  .back-btn { width: 28px; height: 28px; border: none; background: transparent; color: var(--text); border-radius: 6px; display: grid; place-items: center; cursor: pointer; }
+  .back-btn { width: 32px; height: 32px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 7px; display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-sm); flex-shrink: 0; }
   .back-btn:hover { background: var(--surface-alt); }
+  .btn-primary:disabled { background: #8f8f8f; border-color: #8f8f8f; color: #ffffff; cursor: not-allowed; opacity: .78; }
+  .btn-primary:disabled:hover { background: #8f8f8f; }
+  .table-flat-wrap { background: transparent; border: none; box-shadow: none; padding: 0; overflow-x: auto; }
+  .table-flat-wrap table.dt th { background: transparent; border-bottom: 1px solid var(--border); padding: 11px 12px; color: var(--subtle); font-weight: 500; font-size: 12px; }
+  .table-flat-wrap table.dt td { background: transparent; border-bottom: 1px solid var(--border); padding: 11px 12px; }
+  .search-wrap { position: relative; display: flex; align-items: center; }
+  .search-wrap svg { position: absolute; left: 10px; width: 15px; height: 15px; color: var(--subtle); pointer-events: none; }
+  .search-wrap .input { padding-left: 32px; }
+  .modal-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .modal-close { width: 28px; height: 28px; border: none; background: transparent; color: var(--muted); border-radius: 6px; display: grid; place-items: center; cursor: pointer; font-size: 18px; line-height: 1; padding: 0; }
+  .modal-close:hover { background: var(--surface-alt); color: var(--text); }
+  .cc-closed-pill { background: var(--danger-bg); color: var(--danger); border: none; text-transform: none; font-size: 11px; font-weight: 500; padding: 2px 9px; border-radius: 999px; }
   .page-title { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
   .page-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--subtle); }
   .head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -378,7 +390,7 @@
   .sub-meta.pause::before{content:"";width:7px;height:7px;border-radius:50%;background:#f59e0b;display:inline-block}
   @keyframes subPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
   /* ===== NUEVOS COMPONENTES: CAJA CHICA CIERRE, FACTURAS, CIERRES, MENU ... ===== */
-  .prog-fill.threshold { background: linear-gradient(90deg, var(--orange), var(--danger)); }
+  .prog-fill.threshold { background: #ea580c; }
   .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
   .btn-danger:hover { filter: brightness(0.92); background: var(--danger); }
   .btn-auto { height: 28px; padding: 0 8px; font-size: 11px; font-weight: 600; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--text); cursor: pointer; }
@@ -412,7 +424,7 @@
       <div class="brand-logo">ML</div>
       <div>
         <div class="brand-name">POS-ML</div>
-        <div class="brand-ver">v1.9.44+20261220.1555</div>
+        <div class="brand-ver">v1.9.46+20261222.0502</div>
       </div>
     </div>
     <nav class="nav">
@@ -424,13 +436,13 @@
         <div class="nav-group-items">
           <div class="nav-item active" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Dashboard</span></div>
           <div class="nav-item" data-nav="arqueos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 8v8M12 10v6M15 7v9"/></svg><span>Arqueos</span></div>
-          <div class="nav-item" data-nav="cierres-caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="6" height="4" x="9" y="3" rx="1"/><path d="m9 14 2 2 4-4"/></svg><span>Cierres de Caja</span></div>
-          <div class="nav-item" data-nav="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1M12 6v2m0 8v2"/></svg><span>Caja</span></div>
-          <div class="nav-item" data-nav="facturas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Facturas</span></div>
+          <div class="nav-item" data-nav="cierres-caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="16" height="11" x="4" y="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Cierres de Caja</span></div>
+          <div class="nav-item" data-nav="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2.5 14.5 4l2.9-.3 1.4 2.6 2.6 1.4-.3 2.9L22.5 12l-1.4 2.5.3 2.9-2.6 1.4-1.4 2.6-2.9-.3L12 22.5 9.5 21l-2.9.3-1.4-2.6-2.6-1.4.3-2.9L1.5 12l1.4-2.5-.3-2.9 2.6-1.4 1.4-2.6 2.9.3Z"/><path d="M14.2 9.2c-.3-.6-1.1-1-2.2-1-1.2 0-2 .6-2 1.5s.7 1.3 2 1.6c1.4.3 2.2.8 2.2 1.9 0 1-.9 1.6-2.2 1.6-1.1 0-1.9-.4-2.3-1.1M12 7v1.2m0 6.6V16"/></svg><span>Caja</span></div>
+          <div class="nav-item" data-nav="facturas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v18l2.5-1.5L10 21l2-1.5L14 21l2.5-1.5L19 21V3l-2.5 1.5L14 3l-2 1.5L10 3 7.5 4.5Z"/><path d="M14 9.5c-.3-.5-.9-.8-1.9-.8-1.1 0-1.8.5-1.8 1.2s.6 1.1 1.8 1.4c1.2.3 1.9.7 1.9 1.6 0 .8-.8 1.4-1.9 1.4-1 0-1.7-.3-2-.9M12 7.5v1.2m0 5.6v1.2"/></svg><span>Facturas</span></div>
           <div class="nav-item" data-nav="depositos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Depósitos</span></div>
           <div class="nav-item" data-nav="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clientes</span></div>
-          <div class="nav-item" data-nav="cajachica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5Z"/></svg><span>Caja Chica</span></div>
-          <div class="nav-item" data-nav="cierres-cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3h18v4H3zM5 7v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7"/><path d="M10 12h4"/></svg><span>Cierres de Caja Chica</span></div>
+          <div class="nav-item" data-nav="cajachica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="2.4"/></svg><span>Caja Chica</span></div>
+          <div class="nav-item" data-nav="cierres-cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="15" r="5"/><circle cx="16" cy="9" r="5"/><path d="M16 7v4m-1-3h1"/></svg><span>Cierres de Caja Chica</span></div>
         </div>
       </div>
       <div class="nav-group" id="grpInv">
@@ -587,15 +599,12 @@
           <div class="head-actions"><span class="pill pill-reg" id="depEditBadge">REGISTRADO</span><button class="btn" onclick="document.getElementById('histDrawer').classList.add('open')">Historial</button></div>
         </div>
         <div class="note-amber">Nota: Una vez guardada la referencia, todos los campos quedan bloqueados para edición.</div>
-        <div class="sim-banner" id="depSimCFBox" style="display:none">
-          <span><strong>Simulación aislada · Control Financiero:</strong> Este depósito está en estado <strong>PENDIENTE</strong> esperando aprobación de Control Financiero (no Contabilidad) para reembolsar la Caja Chica.</span>
-          <button class="btn btn-sm btn-primary" id="btnSimApproveCF" onclick="simularAprobacionCF()">Simular aprobación</button>
-        </div>
+
         <div class="grid-2">
           <div class="card">
             <h2 class="card-title">Datos del depósito</h2><p class="card-sub">Datos generales del depósito</p>
             <div class="grid-2" style="gap:10px;margin-bottom:10px">
-              <div><label style="font-size:12px;color:var(--muted)">Banco*</label><select class="select" id="deBanco" onchange="onDepBancoChange()" style="width:100%"><option value="">Seleccionar banco</option><option value="BAC">BAC</option><option value="BANPRO">BANPRO</option></select></div>
+              <div><label style="font-size:12px;color:var(--muted)">Banco*</label><select class="select" id="deBanco" onchange="onDepBancoChange()" style="width:100%"><option value="">Seleccionar banco</option><option value="ATLANTIDA">ATLANTIDA</option><option value="BAC">BAC</option><option value="BANPRO">BANPRO</option><option value="FICOHSA">FICOHSA</option><option value="LAFISE">LAFISE</option></select></div>
               <div><label style="font-size:12px;color:var(--muted)">Cuenta*</label><select class="select" id="deCuenta" style="width:100%"><option value="">Seleccionar cuenta</option><option value="Córdobas - 000146514">Córdobas - 000146514</option><option value="Córdobas - 000192092">Córdobas - 000192092</option><option value="Córdobas - 100229110">Córdobas - 100229110</option></select></div>
               <div><label style="font-size:12px;color:var(--muted)">Referencia*</label><input class="input" id="deRef" placeholder="Referencia del depósito" style="width:100%" /></div>
               <div><label style="font-size:12px;color:var(--muted)">Referencia alternativa</label><input class="input" id="deRefAlt" placeholder="Referencia alternativa (opcional)" style="width:100%" /></div>
@@ -605,7 +614,7 @@
             <div id="deCierreWrap" style="display:none;margin-bottom:10px">
               <label style="font-size:12px;color:var(--muted)">Cierre de Caja vinculado*</label>
               <select class="select" id="deCierreLink" style="width:100%"><option value="">Seleccionar cierre de caja...</option></select>
-              <div style="font-size:11px;color:var(--muted);margin-top:3px">Selecciona el cierre activo con suficientes ventas en efectivo (no necesariamente el mismo día).</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px">Selecciona el cierre de día que esté abierto.</div>
             </div>
             <div><label style="font-size:12px;color:var(--muted)">Descripción</label><textarea class="input" id="deDesc" placeholder="Descripción del depósito"></textarea></div>
           </div>
@@ -654,49 +663,48 @@
       <!-- CAJA CHICA -->
       <section class="view" id="view-cajachica">
         <div class="page-head">
-          <div><h1 class="page-title">Lista de cajas chicas</h1><p class="page-sub">Seleccione una caja chica para gestionar. El cierre se habilita al superar el 60% de uso.</p></div>
-          <div class="head-actions"><button class="btn" onclick="goView('cierres-cc')">Cierres de Caja Chica</button></div>
-        </div>
-        <div class="card" id="ccCard" style="max-width:370px;cursor:pointer" onclick="goView('cc-detail')">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
-            <div style="display:flex;align-items:center;gap:8px">
-              <strong style="font-size:15px">CAJA CHICA</strong>
-              <span class="pill pill-err" id="ccBadge">Cerrada</span>
-            </div>
-            <div class="dropdown-wrap" onclick="event.stopPropagation()">
-              <button class="menu-dots-btn" id="btnCCCardMenu" onclick="toggleCCMenu('ccCardMenu')" title="Más opciones">⋯</button>
-              <div class="dropdown-menu" id="ccCardMenu">
-                <button class="dropdown-item" onclick="closeCCMenus();goView('cc-arqueos')"><span>Ver Arqueos</span></button>
-                <button class="dropdown-item danger" id="btnCerrarCCMenu" onclick="closeCCMenus();openCerrarCCModal()" disabled><span>CERRAR</span><small id="ccCerrarHint" style="font-size:10px">&gt;60%</small></button>
-              </div>
-            </div>
+          <div class="page-title-row">
+            <button class="back-btn" onclick="goView('dashboard')" title="Volver"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m15 18-6-6 6-6"/></svg></button>
+            <div><h1 class="page-title">Lista de cajas chicas</h1><p class="page-sub">Seleccione una caja chica para gestionar.</p></div>
           </div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Sucursal De Pruebas</div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Monto asignado</span><strong id="ccCardAssigned">C$ 2,000.00</strong></div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Balance</span><strong id="ccCardBal">C$ 2,000.00</strong></div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Monto usado</span><strong id="ccCardUsed">C$ 0.00</strong></div>
-          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:8px"><span>Uso</span><span id="ccCardPct">0.0%</span></div>
+        </div>
+        <div class="card" id="ccCard" style="max-width:340px;cursor:pointer;border-radius:14px" onclick="goView('cc-detail')">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:4px">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <strong style="font-size:15px;font-weight:600">CAJA CHICA</strong>
+                <span class="pill cc-closed-pill" id="ccBadge">Cerrada</span>
+              </div>
+              <div style="font-size:12px;color:var(--subtle);margin-top:3px">Sucursal De Pruebas</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--subtle)" stroke-width="1.6" style="flex-shrink:0;margin-top:2px"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="2.4"/></svg>
+          </div>
+          <div style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--subtle)">Monto designado</span><strong id="ccCardAssigned" style="font-weight:500">C$ 2,000.00</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--subtle)">Balance</span><strong id="ccCardBal" style="font-weight:500;color:var(--green)">C$ 2,000.00</strong></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--subtle)">Monto usado</span><strong id="ccCardUsed" style="font-weight:500">C$ 0.00</strong></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--subtle);margin-top:10px"><span>Uso</span><span id="ccCardPct" style="font-weight:600;color:var(--green)">0.0%</span></div>
           <div class="prog-track"><div class="prog-fill" id="ccCardFill" style="width:0%"></div></div>
-          <div id="ccThresholdMsg" style="display:none;margin-top:8px;font-size:11.5px;color:var(--danger);font-weight:600">Uso superior al 60%: ya puedes cerrar y solicitar reembolso.</div>
         </div>
       </section>
 
       <!-- SALIDAS DE CAJA CHICA -->
       <section class="view" id="view-cc-detail">
         <div class="page-head">
-          <div class="page-title-row"><button class="back-btn" onclick="goView('cajachica')">←</button><div><h1 class="page-title">Salidas de caja chica "CAJA CHICA"</h1><p class="page-sub">Registros de egresos vinculados a la caja chica</p></div></div>
+          <div class="page-title-row"><button class="back-btn" onclick="goView('cajachica')" title="Volver"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m15 18-6-6 6-6"/></svg></button><div><h1 class="page-title">Salidas de caja chica "CAJA CHICA"</h1><p class="page-sub">Registros de egresos vinculados a la caja chica.</p></div></div>
           <div class="head-actions" id="ccActions"></div>
         </div>
         <div class="card" id="ccClosedBox">
           <div class="empty-box"><strong>La caja chica está cerrada.</strong><span id="ccClosedSub" style="font-size:12.5px">Abre la caja chica para comenzar a registrar egresos.</span><button class="btn btn-primary" id="btnAbrirCC" onclick="abrirCajaChica()" style="margin-top:8px">Abrir Caja Chica</button></div>
         </div>
         <div id="ccOpenArea" style="display:none">
-          <div class="grid-3" style="margin-bottom:14px">
-            <div class="card" style="margin:0"><div style="font-size:12px;color:var(--muted)">Monto usado</div><strong style="font-size:20px" id="ccKpiUsed">C$ 0.00</strong></div>
-            <div class="card" style="margin:0"><div style="font-size:12px;color:var(--muted)">Balance</div><strong style="font-size:20px" id="ccKpiBal">C$ 2,000.00 / C$ 2,000.00</strong></div>
-            <div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Dinero utilizado</span><span id="ccKpiPct">0.0%</span></div><div class="prog-track"><div class="prog-fill" id="ccKpiFill" style="width:0%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:4px">de C$ 2,000.00 (cierre &gt; 60%)</div></div>
+          <div class="grid-3" style="margin-bottom:14px;grid-template-columns:1fr 1fr 1.8fr">
+            <div class="card" style="margin:0;text-align:center;padding:16px 18px"><div style="font-size:12px;color:var(--muted);margin-bottom:8px">Monto usado</div><strong style="font-size:19px;font-weight:600" id="ccKpiUsed">C$ 0.00</strong></div>
+            <div class="card" style="margin:0;text-align:center;padding:16px 18px"><div style="font-size:12px;color:var(--muted);margin-bottom:8px">Balance</div><strong style="font-size:19px;font-weight:600;color:var(--green)" id="ccKpiBal">C$ 2,000.00 <span style="font-size:13px;font-weight:400;color:var(--muted)">/ C$ 2,000.00</span></strong></div>
+            <div class="card" style="margin:0;padding:16px 18px"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Dinero utilizado</span><span id="ccKpiPct" style="font-weight:600;color:var(--text)">0.0%</span></div><div class="prog-track" style="margin-top:8px"><div class="prog-fill" id="ccKpiFill" style="width:0%"></div></div><div style="font-size:11.5px;color:var(--muted);margin-top:6px">de C$ 2,000.00</div></div>
           </div>
-          <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Gasto</th><th>Motivo</th><th>Factura</th><th>Proveedor</th><th>Fecha Documento</th><th>Moneda</th><th class="num">Monto</th><th>Creado por</th></tr></thead><tbody id="ccTbody"><tr><td colspan="8" style="text-align:center;color:var(--muted);padding:34px">No hay registros</td></tr></tbody></table></div>
+          <div class="table-flat-wrap"><table class="dt"><thead><tr><th>Gasto</th><th>Motivo</th><th>Factura</th><th>Proveedor</th><th>Fecha Documento</th><th>Moneda</th><th class="num">Monto</th><th>Creado por</th><th>Creado en</th></tr></thead><tbody id="ccTbody"></tbody></table></div>
         </div>
       </section>
 
@@ -711,10 +719,10 @@
       <!-- CIERRES DE CAJA CHICA -->
       <section class="view" id="view-cierres-cc">
         <div class="page-head">
-          <div><h1 class="page-title">Cierres de Caja Chica</h1><p class="page-sub">Reportes de cierres generados para reembolso con Contabilidad</p></div>
-          <div class="head-actions"><button class="btn" onclick="goView('cajachica')">Ir a Caja Chica</button></div>
+          <div><h1 class="page-title">Cierres de Caja Chica</h1><p class="page-sub">Historial de cierres de caja chica de la sucursal MANAGUA,Sucursal De Pruebas</p></div>
+          <div class="head-actions"><div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="cccSearch" placeholder="Buscar por caja o número..." oninput="renderCierresCC()" style="width:240px;height:36px;border-radius:8px" /></div></div>
         </div>
-        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Número</th><th>Fecha</th><th>Creado por</th><th>Moneda</th><th class="num">Monto Cerrado</th><th>Depósito</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="cierresCCTbody"></tbody></table></div>
+        <div class="table-flat-wrap"><table class="dt"><thead><tr><th>Número</th><th>Apertura</th><th>Cierre</th><th>Acciones</th></tr></thead><tbody id="cierresCCTbody"></tbody></table></div>
       </section>
 
       <!-- CIERRES DE CAJA -->
@@ -881,22 +889,27 @@
 </div>
 
 <div class="modal-bg" id="modalCCOutBg">
-  <div class="modal">
-    <h3>Agregar salida de caja</h3>
-    <p class="msub">Registra una salida vinculada a la caja actual.</p>
-    <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px">
-      <div><label style="font-size:12px">Fecha Documento</label><input class="input" id="ccFechaDoc" type="date" value="2026-12-22" style="width:100%" /></div>
-      <div class="grid-2" style="gap:10px">
-        <div><label style="font-size:12px"># Factura / Recibo</label><input class="input" id="ccFac" placeholder="Factura o recibo" style="width:100%" /></div>
-        <div><label style="font-size:12px">Proveedor</label><input class="input" id="ccProv" placeholder="Nombre del proveedor" style="width:100%" /></div>
+  <div class="modal" style="width:470px;border-radius:14px">
+    <div class="modal-head-row">
+      <div>
+        <h3 style="margin:0">Agregar salida de caja</h3>
+        <p class="msub" style="margin:4px 0 14px">Registra una salida vinculada a la caja actual.</p>
       </div>
-      <div class="grid-2" style="gap:10px">
-        <div><label style="font-size:12px">Retiro en C$</label><input class="input" id="ccMonto" type="number" placeholder="0.00" style="width:100%" /></div>
-        <div><label style="font-size:12px">Gasto</label><select class="select" id="ccGasto" style="width:100%"><option>Agua potable</option><option>Combustible y lubricantes</option><option>Servicios de procesamiento de datos</option><option>Descarga de mercadería y peaje</option><option>Botiquín primeros auxilios</option><option>Alimentación</option><option>Energía eléctrica</option><option>Peajes y traslados</option><option>Empaque</option><option>Papelería</option><option>Artículos de Aseo y Cafetería</option><option>Transporte</option></select></div>
-      </div>
-      <div><label style="font-size:12px">Motivo</label><textarea class="input" id="ccMotivo" placeholder="Detalle del egreso"></textarea></div>
+      <button class="modal-close" type="button" onclick="document.getElementById('modalCCOutBg').style.display='none'" title="Cerrar">×</button>
     </div>
-    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="document.getElementById('modalCCOutBg').style.display='none'">Cancelar</button><button class="btn btn-primary" id="btnSaveCCOut" onclick="guardarSalidaCC()">Guardar egreso</button></div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+      <div><label style="font-size:12px;font-weight:500">Fecha Documento</label><input class="input" id="ccFechaDoc" type="date" value="2026-12-22" style="width:100%;margin-top:4px;border-color:var(--text)" oninput="validateCCOutModal()" /></div>
+      <div class="grid-2" style="gap:10px">
+        <div><label style="font-size:12px;font-weight:500"># Factura / Recibo</label><input class="input" id="ccFac" placeholder="Factura o recibo" style="width:100%;margin-top:4px" oninput="validateCCOutModal()" /></div>
+        <div><label style="font-size:12px;font-weight:500">Proveedor</label><input class="input" id="ccProv" placeholder="Nombre del proveedor" style="width:100%;margin-top:4px" oninput="validateCCOutModal()" /></div>
+      </div>
+      <div class="grid-2" style="gap:10px">
+        <div><label style="font-size:12px;font-weight:500">Retiro en C$</label><input class="input" id="ccMonto" type="number" placeholder="0.00" style="width:100%;margin-top:4px" oninput="validateCCOutModal()" /></div>
+        <div><label style="font-size:12px;font-weight:500">Gasto</label><select class="select" id="ccGasto" style="width:100%;margin-top:4px" onchange="validateCCOutModal()"><option value="">Seleccione un gasto</option><option>Agua potable</option><option>Combustible y lubricantes</option><option>Servicios de procesamiento de datos</option><option>Descarga de mercadería y peaje</option><option>Botiquín primeros auxilios</option><option>Alimentación</option><option>Energía eléctrica</option><option>Peajes y traslados</option><option>Empaque</option><option>Papelería</option><option>Artículos de Aseo y Cafetería</option><option>Transporte</option></select></div>
+      </div>
+      <div><label style="font-size:12px;font-weight:500">Motivo</label><textarea class="input" id="ccMotivo" placeholder="Detalle del egreso" style="width:100%;margin-top:4px" oninput="validateCCOutModal()"></textarea></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="document.getElementById('modalCCOutBg').style.display='none'">Cancelar</button><button class="btn btn-primary" id="btnSaveCCOut" onclick="guardarSalidaCC()" disabled>Guardar egreso</button></div>
   </div>
 </div>
 
@@ -931,6 +944,10 @@
 <div class="drawer" id="histDrawer">
   <div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:15px">Historial de depósito</strong><div style="font-size:12px;color:var(--muted)">Cambios realizados en este depósito</div></div><button class="btn btn-sm" onclick="document.getElementById('histDrawer').classList.remove('open')">×</button></div>
   <div class="empty-box" style="flex:1"><span>No hay registros de historial para este depósito.</span></div>
+  <div class="sim-banner" id="depSimCFBox" style="display:none;flex-direction:column;align-items:stretch;margin-bottom:0">
+    <span><strong>Simulación aislada · Control Financiero:</strong> Aprueba este depósito <code>PENDIENTE</code> para restablecer Caja Chica a <code>C$ 2,000.00</code> (<code>0.0%</code> usado).</span>
+    <button class="btn btn-sm btn-primary" id="btnSimApproveCF" onclick="simularAprobacionCF()">Simular aprobación</button>
+  </div>
 </div>
 
 <script src="audio_manifest.js"></script>
@@ -945,7 +962,7 @@ const CC_LIMIT = 2000;
 let boxOpen = false, boxMode = "pre", ccOpen = false, ccUsed = 0;
 let arqueos = [], ccRows = [], factItems = 0, factTotal = 0, currentDepIdx = 0, currentFacIdx = 0;
 let currentCartLines = [];
-let nextFacSeq = 85, nextCRCSeq = 4, nextDPSeq = 39;
+let nextFacSeq = 85, nextCRCSeq = 5, nextDPSeq = 39;
 
 const facturasList = [
   { num:"PRU84", tipo:"Contado", estado:"Pagada", cliente:"Cliente Contado", vendedor:"NO APLICA", fecha:"2026-12-22", metodo:"EFECTIVO Córdobas", total:1737.00, items:[{code:"FK35",desc:"BLUSA NANCY",qty:18,price:96.5}] }
@@ -955,9 +972,10 @@ const ccArqueos = [
   { arq:1850, caja:2000, diff:-150, moneda:"Córdobas", user:"SUPERVISORA", fecha:"15/12/2026 04:12 PM" }
 ];
 const cierresCC = [
-  { num:"CRC3", fecha:"18/12/2026 05:10 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1420.00, estado:"Reembolsado", dpId:"DP24", rows:[{gasto:"Energía eléctrica",motivo:"Pago recibo mensual",fac:"99811",prov:"DISNORTE",monto:1420.00}] },
-  { num:"CRC2", fecha:"04/12/2026 04:45 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1350.00, estado:"Reembolsado", dpId:"DP19", rows:[{gasto:"Agua potable",motivo:"Botellones sucursal",fac:"44120",prov:"ENACAL",monto:1350.00}] },
-  { num:"CRC1", fecha:"20/11/2026 03:20 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1280.00, estado:"Reembolsado", dpId:"", rows:[{gasto:"Papelería",motivo:"Rollos térmicos",fac:"31002",prov:"Librería Central",monto:1280.00}] }
+  { num:"CRC4", apertura:"22/12/2026 02:56 PM", cierre:"22/12/2026 03:24 PM", fecha:"22/12/2026 03:24 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1500.00, estado:"Reembolsado", dpId:"DP31", rows:[{gasto:"Agua potable",motivo:"Reembolso caja chica",fac:"123456",prov:"ENACAL",monto:1500.00}] },
+  { num:"CRC3", apertura:"21/12/2026 11:31 AM", cierre:"22/12/2026 02:48 PM", fecha:"22/12/2026 02:48 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1420.00, estado:"Reembolsado", dpId:"DP24", rows:[{gasto:"Energía eléctrica",motivo:"Pago recibo mensual",fac:"99811",prov:"DISNORTE",monto:1420.00}] },
+  { num:"CRC2", apertura:"17/12/2026 02:42 PM", cierre:"17/12/2026 02:45 PM", fecha:"17/12/2026 02:45 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1350.00, estado:"Reembolsado", dpId:"DP19", rows:[{gasto:"Agua potable",motivo:"Botellones sucursal",fac:"44120",prov:"ENACAL",monto:1350.00}] },
+  { num:"CRC1", apertura:"01/09/2026 01:26 PM", cierre:"01/09/2026 02:14 PM", fecha:"01/09/2026 02:14 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1280.00, estado:"Reembolsado", dpId:"", rows:[{gasto:"Papelería",motivo:"Rollos térmicos",fac:"31002",prov:"Librería Central",monto:1280.00}] }
 ];
 const cierresCaja = [
   { num:"CR30", caja:"Caja 1", apertura:"22/12/2026 08:00 AM", cierre:"-", fecha:"2026-12-22", depositosVinculados:[] },
@@ -1061,38 +1079,43 @@ function renderCajaChica() {
   const pct = Math.min(100, (ccUsed / CC_LIMIT) * 100);
   const canClose = ccOpen && pct > 60;
   document.getElementById("ccBadge").textContent = ccOpen ? "Abierta" : "Cerrada";
-  document.getElementById("ccBadge").className = "pill " + (ccOpen ? "pill-open" : "pill-err");
+  document.getElementById("ccBadge").className = "pill " + (ccOpen ? "pill-open" : "cc-closed-pill");
   document.getElementById("ccCardAssigned").textContent = fmt(CC_LIMIT);
   document.getElementById("ccCardBal").textContent = fmt(bal);
   document.getElementById("ccCardUsed").textContent = fmt(ccUsed);
-  document.getElementById("ccCardPct").textContent = pct.toFixed(1) + "%";
+  const ccPctEl = document.getElementById("ccCardPct");
+  ccPctEl.textContent = pct.toFixed(1) + "%";
+  ccPctEl.style.color = pct > 60 ? "#ea580c" : "var(--green)";
   const cardFill = document.getElementById("ccCardFill");
   cardFill.style.width = pct + "%";
   cardFill.classList.toggle("threshold", pct > 60);
-  document.getElementById("ccThresholdMsg").style.display = canClose ? "block" : "none";
-  const btnMenuClose = document.getElementById("btnCerrarCCMenu");
-  if (btnMenuClose) {
-    btnMenuClose.disabled = !canClose;
-    btnMenuClose.title = canClose ? "Cerrar caja chica y generar reporte de reembolso" : "Disponible cuando el uso supere el 60%";
-  }
-  const hint = document.getElementById("ccCerrarHint");
-  if (hint) hint.textContent = canClose ? "Listo" : ">60%";
 
   document.getElementById("ccClosedBox").style.display = ccOpen ? "none" : "block";
   document.getElementById("ccOpenArea").style.display = ccOpen ? "block" : "none";
   document.getElementById("ccActions").innerHTML = ccOpen
-    ? `<button class="btn" onclick="goView('cc-arqueos')">Ver Arqueos</button><button class="btn ${canClose ? 'btn-danger' : ''}" id="btnCerrarCCTop" ${canClose ? '' : 'disabled title="Disponible cuando el uso supere el 60%"'} onclick="openCerrarCCModal()">Cerrar Caja Chica</button><button class="btn btn-primary" id="btnAddCCOut" onclick="document.getElementById('modalCCOutBg').style.display='flex'">+ Agregar Salida</button>`
-    : `<button class="btn" onclick="goView('cierres-cc')">Ver Cierres</button>`;
+    ? `<div class="dropdown-wrap" onclick="event.stopPropagation()">
+        <button class="menu-dots-btn" id="btnCCDetailMenu" onclick="toggleCCMenu('ccDetailMenu')" title="Más opciones">⋯</button>
+        <div class="dropdown-menu" id="ccDetailMenu">
+          <button class="dropdown-item" id="btnCCDetailVerArq" onclick="closeCCMenus();goView('cc-arqueos')"><span>Ver Arqueos</span></button>
+          <button class="dropdown-item danger" id="btnCCDetailCerrar" onclick="closeCCMenus();openCerrarCCModal()" ${canClose ? '' : 'disabled title="Disponible cuando el uso supere el 60%"'}><span>CERRAR</span></button>
+        </div>
+      </div>
+      <button class="btn" id="btnAddCCOut" onclick="openCCOutModal()">+ Agregar Salida</button>`
+    : ``;
   document.getElementById("ccKpiUsed").textContent = fmt(ccUsed);
-  document.getElementById("ccKpiBal").textContent = `${fmt(bal)} / ${fmt(CC_LIMIT)}`;
-  document.getElementById("ccKpiPct").textContent = pct.toFixed(1) + "%";
+  document.getElementById("ccKpiBal").textContent = `${fmt(bal)} <span style="font-size:14px;font-weight:400;color:var(--muted)">/ ${fmt(CC_LIMIT)}</span>`;
+  document.getElementById("ccKpiBal").innerHTML = `${fmt(bal)} <span style="font-size:14px;font-weight:400;color:var(--muted)">/ ${fmt(CC_LIMIT)}</span>`;
+  const kpiPctEl = document.getElementById("ccKpiPct");
+  kpiPctEl.textContent = pct.toFixed(1) + "%";
+  kpiPctEl.style.color = pct > 60 ? "#ea580c" : "var(--muted)";
+  kpiPctEl.style.fontWeight = pct > 60 ? "600" : "500";
   const kpiFill = document.getElementById("ccKpiFill");
   kpiFill.style.width = pct + "%";
   kpiFill.classList.toggle("threshold", pct > 60);
   if (ccRows.length > 0) {
-    document.getElementById("ccTbody").innerHTML = ccRows.map(r => `<tr><td>${r.gasto}</td><td>${r.motivo}</td><td>${r.fac}</td><td>${r.prov}</td><td>${r.fecha || "22/12/2026"}</td><td>Córdobas</td><td class="num">${fmt(r.monto)}</td><td>CAJAPRUEBA</td></tr>`).join("");
+    document.getElementById("ccTbody").innerHTML = ccRows.map(r => `<tr><td>${r.gasto}</td><td>${r.motivo}</td><td>${r.fac}</td><td>${r.prov}</td><td>${r.fecha || "22/12/2026"}</td><td>Córdobas</td><td class="num">${fmt(r.monto)}</td><td>CAJAPRUEBA</td><td>${r.creadoEn || "22/12/2026 03:24 PM"}</td></tr>`).join("");
   } else {
-    document.getElementById("ccTbody").innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:34px">No hay registros</td></tr>`;
+    document.getElementById("ccTbody").innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--subtle);padding:56px 16px;border-bottom:none"><div style="display:flex;flex-direction:column;align-items:center;gap:8px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--subtle)" stroke-width="1.6"><path d="M12 3v7M8 10h8l1.5 6H6.5L8 10ZM6 16l-1 5h14l-1-5"/></svg><span style="font-size:13px">No hay registros</span></div></td></tr>`;
   }
 }
 
@@ -1108,10 +1131,14 @@ function openDepById(dpId) {
   else goView("depositos");
 }
 function renderCierresCC() {
-  document.getElementById("cierresCCTbody").innerHTML = cierresCC.map((c, i) => {
-    const dpBtn = c.dpId ? `<button class="btn btn-sm" onclick="openDepById('${c.dpId}')">#${c.dpId}</button>` : '<span style="color:var(--muted)">—</span>';
-    return `<tr><td><strong>${c.num}</strong></td><td>${c.fecha}</td><td>${c.user}</td><td>${c.moneda}</td><td class="num">${fmt(c.monto)}</td><td>${dpBtn}</td><td><span class="pill ${c.estado === 'Reembolsado' ? 'pill-apr' : 'pill-pen'}">${c.estado}</span></td><td style="display:flex;gap:6px"><button class="btn btn-sm" onclick="showToast('Reimprimiendo ${c.num}','Comprobante de cierre enviado a impresora térmica.','ok')">Reimprimir</button><button class="btn btn-sm" onclick="descargarCierreCCExcel(${i}, false)">Descargar</button><button class="btn btn-sm btn-primary" onclick="descargarCierreCCExcel(${i}, true)">Excel</button></td></tr>`;
-  }).join("");
+  const q = (document.getElementById("cccSearch")?.value || "").toLowerCase();
+  const rows = cierresCC.map((c, i) => ({ c, i })).filter(({ c }) => !q || c.num.toLowerCase().includes(q));
+  const icPrint = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>`;
+  const icDown = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`;
+  const icSheet = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8M12 13v4"/></svg>`;
+  document.getElementById("cierresCCTbody").innerHTML = rows.map(({ c, i }) =>
+    `<tr><td style="font-weight:500">${c.num}</td><td>${c.apertura || c.fecha}</td><td>${c.cierre || c.fecha}</td><td><div style="display:flex;gap:8px"><button class="btn btn-sm" style="height:32px;padding:0 12px" onclick="showToast('Reimprimiendo ${c.num}','Comprobante de cierre enviado a impresora térmica.','ok')">${icPrint}<span>Reimprimir</span></button><button class="btn btn-sm" style="height:32px;padding:0 12px" onclick="descargarCierreCCExcel(${i}, false)">${icDown}<span>Descargar</span></button><button class="btn btn-sm" style="height:32px;padding:0 12px" onclick="descargarCierreCCExcel(${i}, true)">${icSheet}<span>Excel</span></button></div></td></tr>`
+  ).join("") || `<tr><td colspan="4" style="text-align:center;color:var(--subtle);padding:34px;border-bottom:none">No hay registros</td></tr>`;
 }
 
 function descargarCierreCCExcel(idx, isExcel) {
@@ -1303,9 +1330,10 @@ function guardarSalida() { const m=+document.getElementById("salMonto").value||0
 function onDepBancoChange() {
   const b = document.getElementById("deBanco").value;
   const cta = document.getElementById("deCuenta");
-  if (b === "BAC") cta.innerHTML = `<option value="Córdobas - 000146514">Córdobas - 000146514</option><option value="Córdobas - 000192092">Córdobas - 000192092</option>`;
+  if (b === "BAC") cta.innerHTML = `<option value="Córdobas - 000146514">Córdobas - 000146514</option><option value="Dólares - 371021227">Dólares - 371021227</option><option value="Córdobas - 000192092">Córdobas - 000192092</option>`;
   else if (b === "BANPRO") cta.innerHTML = `<option value="Córdobas - 100229110">Córdobas - 100229110</option>`;
-  else cta.innerHTML = `<option value="">Seleccionar cuenta</option>`;
+  else if (b) cta.innerHTML = `<option value="Córdobas - 000100001">Córdobas - 000100001</option>`;
+  else cta.innerHTML = `<option value="">Seleccionar banco primero</option>`;
 }
 function onDepPorChange() {
   const por = document.getElementById("dePor").value;
@@ -1378,9 +1406,9 @@ function simularAprobacionCF() {
   if (d.crcNum) {
     const crc = cierresCC.find(c => c.num === d.crcNum);
     if (crc) crc.estado = "Reembolsado";
-    ccUsed = 0; ccRows = []; ccOpen = true;
+    ccUsed = 0; ccRows = []; ccOpen = false;
     renderCajaChica();
-    extra = `Reembolso de ${d.crcNum} completado: Caja Chica restablecida al 100% (${fmt(CC_LIMIT)}).`;
+    extra = `Reembolso de ${d.crcNum} completado: balance restablecido a ${fmt(CC_LIMIT)} (0.0% usado, lista para volver a abrir).`;
   }
   openDepEdit(currentDepIdx);
   showToast("Simulación · Control Financiero", extra, "ok");
@@ -1398,6 +1426,16 @@ function guardarCliente() {
   showToast("Cliente Creado","El cliente ha sido guardado exitosamente.","ok"); goView("clientes");
 }
 function abrirCajaChica() { ccOpen=true; renderCajaChica(); showToast("Éxito","La caja chica ha sido abierta exitosamente.","ok"); }
+function openCCOutModal() {
+  document.getElementById("modalCCOutBg").style.display = "flex";
+  validateCCOutModal();
+}
+function validateCCOutModal() {
+  const m = +document.getElementById("ccMonto").value || 0;
+  const g = document.getElementById("ccGasto").value || "";
+  const btn = document.getElementById("btnSaveCCOut");
+  if (btn) btn.disabled = !(m > 0 && g.length > 0);
+}
 function guardarSalidaCC() {
   const m = +document.getElementById("ccMonto").value || 0;
   if (m <= 0 || m > (CC_LIMIT - ccUsed)) { showToast("Monto inválido", "Ingresa un monto dentro del balance disponible.", "err"); return; }
@@ -1429,7 +1467,7 @@ function confirmarCerrarCC() {
   const dpId = "DP" + (nextDPSeq++);
   const closedAmt = ccUsed;
   cierresCC.unshift({
-    num: crcNum, fecha: "22/12/2026 04:05 PM", user: "SUPERVISORA", moneda: "Córdobas",
+    num: crcNum, apertura: "22/10/2026 02:56 PM", cierre: "22/12/2026 03:24 PM", fecha: "22/12/2026 03:24 PM", user: "SUPERVISORA", moneda: "Córdobas",
     monto: closedAmt, estado: "Pendiente reembolso", dpId, rows: ccRows.slice()
   });
   depositos.unshift({
@@ -1894,25 +1932,26 @@ async function playDemo(n, opts = {}) {
       await clickEl("#bbBtn"); guardarCliente(); await wait(END_MARGIN_MS);
     } else if (n === "9") {
       ccOpen=false; ccUsed=0; ccRows=[]; goView("cajachica"); await wait(700);
-      await focusEl("#ccCard", "Paso 1/14 · Tarjeta Caja Chica", "En Lista de cajas chicas ves el monto asignado de dos mil córdobas, el balance disponible, el monto usado y el porcentaje de uso.", 4800);
-      toggleCCMenu("ccCardMenu"); await wait(400);
-      await focusEl("#ccCardMenu", "Paso 2/14 · Menú de opciones y Ver Arqueos", "Desde el menú de tres puntos puedes entrar a Ver Arqueos. Observa que la opción CERRAR aparece bloqueada mientras el uso no supere el sesenta por ciento.", 5400);
-      closeCCMenus(); goView("cc-arqueos"); await wait(700);
-      await focusEl("#ccArqTbody", "Paso 3/14 · Historial de Arqueos", "Aquí se consultan los arqueos previos de la caja chica con monto arqueo, monto caja, diferencia, moneda, usuario y fecha.", 4600);
-      goView("cajachica"); await wait(600);
+      await focusEl("#ccCard", "Paso 1/14 · Tarjeta Caja Chica", "En Lista de cajas chicas ves el monto designado de dos mil córdobas, el balance disponible, el monto usado y el porcentaje de uso. Haz clic en la tarjeta para entrar.", 4800);
       await clickEl("#ccCard"); goView("cc-detail"); await wait(800);
-      await focusEl("#btnAbrirCC", "Paso 4/14 · Abrir Caja Chica", "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar el registro de egresos del período.", 4200);
+      await focusEl("#btnAbrirCC", "Paso 2/14 · Abrir Caja Chica", "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar el registro de egresos del período.", 4200);
       await clickEl("#btnAbrirCC"); abrirCajaChica(); await wait(800);
+      toggleCCMenu("ccDetailMenu"); await wait(400);
+      await focusEl("#ccDetailMenu", "Paso 3/14 · Menú de tres puntos", "Dentro de Salidas de caja chica, el botón de tres puntos arriba a la derecha muestra Ver Arqueos y la opción CERRAR, que permanece bloqueada hasta superar el sesenta por ciento.", 5400);
+      closeCCMenus(); goView("cc-arqueos"); await wait(700);
+      await focusEl("#ccArqTbody", "Paso 4/14 · Historial de Arqueos", "Aquí se consultan los arqueos previos de la caja chica con monto arqueo, monto caja, diferencia, moneda, usuario y fecha.", 4600);
+      goView("cc-detail"); await wait(700);
       await focusEl("#btnAddCCOut", "Paso 5/14 · Agregar salida de caja", "Pulsa + Agregar Salida para registrar un gasto menor. Vamos a registrar mil quinientos córdobas, equivalente al setenta y cinco por ciento del fondo.", 4800);
       await clickEl("#btnAddCCOut"); document.getElementById("modalCCOutBg").style.display="flex"; await wait(800);
-      document.getElementById("ccFac").value="123456789"; document.getElementById("ccProv").value="DEMO"; document.getElementById("ccMonto").value=1500; document.getElementById("ccGasto").value="Agua potable"; document.getElementById("ccMotivo").value="DEMO PRUEBA";
+      document.getElementById("ccFac").value="123456789"; document.getElementById("ccProv").value="DEMO"; document.getElementById("ccMonto").value=1500; document.getElementById("ccGasto").value="Agua potable"; document.getElementById("ccMotivo").value="DEMO PRUEBA"; validateCCOutModal();
       await focusEl("#ccMonto", "Paso 6/14 · Completar datos del egreso", "Ingresa fecha del documento, número de factura o recibo, proveedor, monto en córdobas, categoría de gasto y motivo. Al guardar, se imprime el comprobante.", 5200);
       await clickEl("#btnSaveCCOut"); guardarSalidaCC(); await wait(1000);
-      await focusEl("#ccKpiPct", "Paso 7/14 · Umbral del 60% superado", "La barra cambia de color al llegar al setenta y cinco por ciento de uso y ahora sí se habilita el botón Cerrar Caja Chica.", 4600);
-      await focusEl("#btnCerrarCCTop", "Paso 8/14 · Confirmar cierre", "Pulsa Cerrar Caja Chica. El sistema muestra un aviso indicando que se generará el reporte y se enviará un correo. Confirma en el botón rojo Cerrar.", 5200);
-      await clickEl("#btnCerrarCCTop"); openCerrarCCModal(); await wait(1000);
+      await focusEl("#ccKpiPct", "Paso 7/14 · Umbral del 60% superado", "La barra cambia de color al llegar al setenta y cinco por ciento de uso y ahora sí se habilita la opción CERRAR en el menú de tres puntos.", 4800);
+      toggleCCMenu("ccDetailMenu"); await wait(500);
+      await focusEl("#btnCCDetailCerrar", "Paso 8/14 · Confirmar cierre", "Abre el menú de tres puntos y pulsa CERRAR. El sistema muestra un aviso indicando que se generará el reporte y se enviará un correo. Confirma en el botón rojo Cerrar.", 5200);
+      closeCCMenus(); openCerrarCCModal(); await wait(1000);
       await clickEl("#btnConfirmCerrarCC"); confirmarCerrarCC(); await wait(1100);
-      await focusEl("#cierresCCTbody", "Paso 9/14 · Excel para Contabilidad", "En Cierres de Caja Chica aparece el nuevo cierre con enlace directo al depósito y los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.", 6000);
+      await focusEl("#cierresCCTbody", "Paso 9/14 · Excel para Contabilidad", "En Cierres de Caja Chica aparece el nuevo cierre con su apertura, cierre y los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.", 6000);
       goView("depositos"); await wait(900);
       await focusEl("#depTbody tr", "Paso 10/14 · Depósito REGISTRADO automático", "El sistema creó automáticamente el depósito en estado REGISTRADO con la referencia del cierre de caja chica. Haz clic en él para completar la minuta bancaria.", 5200);
       openDepEdit(0); await wait(900);
@@ -1921,7 +1960,7 @@ async function playDemo(n, opts = {}) {
       await focusEl("#deBanco", "Paso 11/14 · Banco, cuenta y referencia", "Cuando Contabilidad envíe la transferencia o minuta, selecciona el Banco, verifica la Cuenta bancaria, escribe la Referencia y la Fecha del depósito.", 5200);
       document.getElementById("dePor").value="Cierre de Caja"; onDepPorChange();
       document.getElementById("deCierreLink").value="CR30"; await wait(900);
-      await focusEl("#deCierreWrap", "Paso 12/14 · Vincular a Cierre de Caja", "En Depositado por elige Cierre de Caja. Se abrirá un segundo selector para vincular el depósito al cierre activo con suficiente efectivo, aunque no sea el mismo día.", 5600);
+      await focusEl("#deCierreWrap", "Paso 12/14 · Vincular a Cierre de Caja", "En Depositado por elige Cierre de Caja. Se abrirá un segundo selector para vincular el depósito al cierre de día que esté abierto.", 5600);
       await clickEl("#bbBtn"); guardarDeposito(true); await wait(1000);
       openCierre("final"); await wait(900);
       await focusEl("#ciePagosList", "Paso 13/14 · Reflejo en Cierre de Caja", "En el Cierre de Caja aparece automáticamente el Depósito Córdobas vinculado dentro de Pagos realizados y Totales de pago. Así el cajero solo deposita el efectivo restante.", 5600);
