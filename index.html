@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>POS-ML · v1.9.44 (Copia Completa con Tutoriales)</title>
+<title>POS-ML · v1.9.44 (Completo + Caja Chica Cierre y Reembolso)</title>
 <style>
   :root {
     --bg: oklch(98% 0 0);
@@ -377,6 +377,31 @@
   .sub-meta.speaking::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;animation:subPulse 1s infinite}
   .sub-meta.pause::before{content:"";width:7px;height:7px;border-radius:50%;background:#f59e0b;display:inline-block}
   @keyframes subPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+  /* ===== NUEVOS COMPONENTES: CAJA CHICA CIERRE, FACTURAS, CIERRES, MENU ... ===== */
+  .prog-fill.threshold { background: linear-gradient(90deg, var(--orange), var(--danger)); }
+  .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .btn-danger:hover { filter: brightness(0.92); background: var(--danger); }
+  .btn-auto { height: 28px; padding: 0 8px; font-size: 11px; font-weight: 600; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--text); cursor: pointer; }
+  .btn-auto:hover { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+  .dropdown-wrap { position: relative; display: inline-block; }
+  .menu-dots-btn { width: 32px; height: 32px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 16px; font-weight: 700; display: grid; place-items: center; cursor: pointer; line-height: 1; }
+  .menu-dots-btn:hover { background: var(--surface-alt); }
+  .dropdown-menu { position: absolute; right: 0; top: 36px; min-width: 175px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 12px 30px rgba(0,0,0,.16); padding: 5px; z-index: 40; display: none; }
+  .dropdown-menu.open { display: block; }
+  .dropdown-item { width: 100%; border: none; background: transparent; color: var(--text); text-align: left; padding: 8px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 500; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .dropdown-item:hover:not(:disabled) { background: var(--surface-alt); }
+  .dropdown-item.danger { color: var(--danger); font-weight: 600; }
+  .dropdown-item.danger:hover:not(:disabled) { background: var(--danger-bg); }
+  .dropdown-item:disabled { opacity: 0.45; cursor: not-allowed; }
+  .sim-banner { background: oklch(95% .04 250); border: 1px dashed oklch(65% .14 250); color: oklch(35% .14 250); border-radius: 8px; padding: 9px 13px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+  body.dark .sim-banner { background: oklch(24% .05 250); border-color: oklch(48% .12 250); color: oklch(86% .08 250); }
+  .pay-processing { position: fixed; inset: 0; background: rgba(0,0,0,.42); z-index: 170; display: none; align-items: center; justify-content: center; }
+  .pay-processing-card { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 20px 28px; box-shadow: 0 20px 50px rgba(0,0,0,.3); display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; }
+  .spin-ring { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid var(--border); border-top-color: var(--primary); animation: spin .75s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .detail-kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: 13px; }
+  .detail-kv span { color: var(--muted); }
+  .bottom-actions { display: flex; gap: 8px; align-items: center; }
 </style>
 </head>
 <body>
@@ -399,10 +424,13 @@
         <div class="nav-group-items">
           <div class="nav-item active" data-nav="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Dashboard</span></div>
           <div class="nav-item" data-nav="arqueos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 8v8M12 10v6M15 7v9"/></svg><span>Arqueos</span></div>
+          <div class="nav-item" data-nav="cierres-caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect width="6" height="4" x="9" y="3" rx="1"/><path d="m9 14 2 2 4-4"/></svg><span>Cierres de Caja</span></div>
           <div class="nav-item" data-nav="caja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1M12 6v2m0 8v2"/></svg><span>Caja</span></div>
+          <div class="nav-item" data-nav="facturas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Facturas</span></div>
           <div class="nav-item" data-nav="depositos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>Depósitos</span></div>
           <div class="nav-item" data-nav="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clientes</span></div>
           <div class="nav-item" data-nav="cajachica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5Z"/></svg><span>Caja Chica</span></div>
+          <div class="nav-item" data-nav="cierres-cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3h18v4H3zM5 7v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7"/><path d="M10 12h4"/></svg><span>Cierres de Caja Chica</span></div>
         </div>
       </div>
       <div class="nav-group" id="grpInv">
@@ -524,8 +552,8 @@
       <section class="view" id="view-cierre">
         <div class="page-head"><div class="page-title-row"><button class="back-btn" onclick="goView('arqueos')">←</button><div><h1 class="page-title" id="cieTitle">Pre-Cierre de Caja</h1><p class="page-sub" id="cieSub">Llena los datos solicitados para pre-cerrar la caja</p></div></div></div>
         <div class="grid-2">
-          <div class="card"><h2 class="card-title">Pagos realizados</h2><p class="card-sub">Lista de pagos digitales</p><div style="display:flex;justify-content:space-between;font-size:13px" id="cieDigRow"><span>POS-MANUAL Córdobas</span><strong>C$ 59.00</strong></div></div>
-          <div class="card"><h2 class="card-title">Totales de pago</h2><p class="card-sub">Lista de totales agrupados por método de pago</p><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600"><span>Gran Total</span><span id="cieGranTot">C$ 59.00</span></div></div>
+          <div class="card"><h2 class="card-title">Pagos realizados</h2><p class="card-sub">Lista de pagos digitales y depósitos vinculados</p><div id="ciePagosList" style="display:flex;flex-direction:column;gap:6px;font-size:13px"><div style="display:flex;justify-content:space-between" id="cieDigRow"><span>POS-MANUAL Córdobas</span><strong>C$ 59.00</strong></div></div></div>
+          <div class="card"><h2 class="card-title">Totales de pago</h2><p class="card-sub">Lista de totales agrupados por método de pago</p><div id="cieTotList" style="display:flex;flex-direction:column;gap:6px;font-size:13px"></div><div style="display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;padding-top:6px;margin-top:6px;border-top:1px solid var(--border)"><span>Gran Total</span><span id="cieGranTot">C$ 59.00</span></div></div>
         </div>
         <div class="grid-2">
           <div class="card"><h2 class="card-title">Arqueo en Córdobas</h2><p class="card-sub">Registra la cantidad de cada denominación que tiene en caja</p><div class="denom-head"><div>Cantidad</div><div>Denominación</div><div>Total</div></div><div id="cieCord"></div><div class="tot-line"><span>Monto Total:</span><strong id="cieTotC">C$ 0.00</strong></div></div>
@@ -556,23 +584,41 @@
       <section class="view" id="view-dep-edit">
         <div class="page-head">
           <div class="page-title-row"><button class="back-btn" onclick="goView('depositos')">←</button><div><h1 class="page-title" id="depEditTitle">#DP31 Editar Depósito</h1><p class="page-sub">Datos generales del depósito</p></div></div>
-          <button class="btn" onclick="document.getElementById('histDrawer').classList.add('open')">Historial</button>
+          <div class="head-actions"><span class="pill pill-reg" id="depEditBadge">REGISTRADO</span><button class="btn" onclick="document.getElementById('histDrawer').classList.add('open')">Historial</button></div>
         </div>
         <div class="note-amber">Nota: Una vez guardada la referencia, todos los campos quedan bloqueados para edición.</div>
+        <div class="sim-banner" id="depSimCFBox" style="display:none">
+          <span><strong>Simulación aislada · Control Financiero:</strong> Este depósito está en estado <strong>PENDIENTE</strong> esperando aprobación de Control Financiero (no Contabilidad) para reembolsar la Caja Chica.</span>
+          <button class="btn btn-sm btn-primary" id="btnSimApproveCF" onclick="simularAprobacionCF()">Simular aprobación</button>
+        </div>
         <div class="grid-2">
           <div class="card">
             <h2 class="card-title">Datos del depósito</h2><p class="card-sub">Datos generales del depósito</p>
             <div class="grid-2" style="gap:10px;margin-bottom:10px">
-              <div><label style="font-size:12px;color:var(--muted)">Banco*</label><input class="input" value="BAC" disabled style="width:100%" /></div>
-              <div><label style="font-size:12px;color:var(--muted)">Cuenta*</label><input class="input" value="Córdobas - 000192092" disabled style="width:100%" /></div>
-              <div><label style="font-size:12px;color:var(--muted)">Referencia</label><input class="input" id="deRef" placeholder="Referencia del depósito" style="width:100%" /></div>
+              <div><label style="font-size:12px;color:var(--muted)">Banco*</label><select class="select" id="deBanco" onchange="onDepBancoChange()" style="width:100%"><option value="">Seleccionar banco</option><option value="BAC">BAC</option><option value="BANPRO">BANPRO</option></select></div>
+              <div><label style="font-size:12px;color:var(--muted)">Cuenta*</label><select class="select" id="deCuenta" style="width:100%"><option value="">Seleccionar cuenta</option><option value="Córdobas - 000146514">Córdobas - 000146514</option><option value="Córdobas - 000192092">Córdobas - 000192092</option><option value="Córdobas - 100229110">Córdobas - 100229110</option></select></div>
+              <div><label style="font-size:12px;color:var(--muted)">Referencia*</label><input class="input" id="deRef" placeholder="Referencia del depósito" style="width:100%" /></div>
+              <div><label style="font-size:12px;color:var(--muted)">Referencia alternativa</label><input class="input" id="deRefAlt" placeholder="Referencia alternativa (opcional)" style="width:100%" /></div>
               <div><label style="font-size:12px;color:var(--muted)">Monto*</label><input class="input" id="deMonto" value="0.05" disabled style="width:100%" /></div>
+              <div><label style="font-size:12px;color:var(--muted)">Depositado por*</label><select class="select" id="dePor" onchange="onDepPorChange()" style="width:100%"><option value="">Seleccionar quién depositó</option><option value="ULTRAVAL">ULTRAVAL</option><option value="MOTORIZADO">MOTORIZADO</option><option value="SUCURSAL">SUCURSAL</option><option value="Cierre de Caja">Cierre de Caja</option><option value="Cliente">Cliente</option><option value="Pago Efectivo">Pago Efectivo</option></select></div>
             </div>
+            <div id="deCierreWrap" style="display:none;margin-bottom:10px">
+              <label style="font-size:12px;color:var(--muted)">Cierre de Caja vinculado*</label>
+              <select class="select" id="deCierreLink" style="width:100%"><option value="">Seleccionar cierre de caja...</option></select>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px">Selecciona el cierre activo con suficientes ventas en efectivo (no necesariamente el mismo día).</div>
+            </div>
+            <div><label style="font-size:12px;color:var(--muted)">Descripción</label><textarea class="input" id="deDesc" placeholder="Descripción del depósito"></textarea></div>
           </div>
           <div class="card">
             <h2 class="card-title">Fecha del depósito</h2><p class="card-sub">Fecha en que se realizó el depósito</p>
             <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:5px">Fecha depósito*</label>
-            <input class="input" id="deFecha" type="date" style="width:100%" />
+            <input class="input" id="deFecha" type="date" style="width:100%;margin-bottom:14px" />
+            <div style="font-size:12px;color:var(--muted);line-height:1.5;background:var(--surface-alt);padding:10px 12px;border-radius:8px">
+              <strong>Flujo de reembolso:</strong><br/>
+              1. Contabilidad recibe el correo con el archivo Excel del cierre.<br/>
+              2. Tras recibir la transferencia/minuta, completa estos datos y vincula el <em>Cierre de Caja</em>.<br/>
+              3. <strong>Control Financiero</strong> aprueba el depósito (<code>PENDIENTE</code> → <code>APROBADO</code>) para restituir el balance de Caja Chica.
+            </div>
           </div>
         </div>
       </section>
@@ -607,18 +653,31 @@
 
       <!-- CAJA CHICA -->
       <section class="view" id="view-cajachica">
-        <div class="page-head"><div><h1 class="page-title">Lista de cajas chicas</h1><p class="page-sub">Seleccione una caja chica para gestionar.</p></div></div>
-        <div class="card" id="ccCard" style="max-width:340px;cursor:pointer" onclick="goView('cc-detail')">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-            <strong style="font-size:15px">CAJA CHICA</strong>
-            <span class="pill pill-err" id="ccBadge">Cerrada</span>
+        <div class="page-head">
+          <div><h1 class="page-title">Lista de cajas chicas</h1><p class="page-sub">Seleccione una caja chica para gestionar. El cierre se habilita al superar el 60% de uso.</p></div>
+          <div class="head-actions"><button class="btn" onclick="goView('cierres-cc')">Cierres de Caja Chica</button></div>
+        </div>
+        <div class="card" id="ccCard" style="max-width:370px;cursor:pointer" onclick="goView('cc-detail')">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <strong style="font-size:15px">CAJA CHICA</strong>
+              <span class="pill pill-err" id="ccBadge">Cerrada</span>
+            </div>
+            <div class="dropdown-wrap" onclick="event.stopPropagation()">
+              <button class="menu-dots-btn" id="btnCCCardMenu" onclick="toggleCCMenu('ccCardMenu')" title="Más opciones">⋯</button>
+              <div class="dropdown-menu" id="ccCardMenu">
+                <button class="dropdown-item" onclick="closeCCMenus();goView('cc-arqueos')"><span>Ver Arqueos</span></button>
+                <button class="dropdown-item danger" id="btnCerrarCCMenu" onclick="closeCCMenus();openCerrarCCModal()" disabled><span>CERRAR</span><small id="ccCerrarHint" style="font-size:10px">&gt;60%</small></button>
+              </div>
+            </div>
           </div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Sucursal De Pruebas</div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Monto asignado</span><strong>C$ 250.00</strong></div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Balance</span><strong id="ccCardBal">C$ 250.00</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Monto asignado</span><strong id="ccCardAssigned">C$ 2,000.00</strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Balance</span><strong id="ccCardBal">C$ 2,000.00</strong></div>
           <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span style="color:var(--muted)">Monto usado</span><strong id="ccCardUsed">C$ 0.00</strong></div>
           <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:8px"><span>Uso</span><span id="ccCardPct">0.0%</span></div>
           <div class="prog-track"><div class="prog-fill" id="ccCardFill" style="width:0%"></div></div>
+          <div id="ccThresholdMsg" style="display:none;margin-top:8px;font-size:11.5px;color:var(--danger);font-weight:600">Uso superior al 60%: ya puedes cerrar y solicitar reembolso.</div>
         </div>
       </section>
 
@@ -629,16 +688,78 @@
           <div class="head-actions" id="ccActions"></div>
         </div>
         <div class="card" id="ccClosedBox">
-          <div class="empty-box"><strong>La caja chica está cerrada.</strong><button class="btn btn-primary" id="btnAbrirCC" onclick="abrirCajaChica()" style="margin-top:8px">Abrir Caja Chica</button></div>
+          <div class="empty-box"><strong>La caja chica está cerrada.</strong><span id="ccClosedSub" style="font-size:12.5px">Abre la caja chica para comenzar a registrar egresos.</span><button class="btn btn-primary" id="btnAbrirCC" onclick="abrirCajaChica()" style="margin-top:8px">Abrir Caja Chica</button></div>
         </div>
         <div id="ccOpenArea" style="display:none">
           <div class="grid-3" style="margin-bottom:14px">
             <div class="card" style="margin:0"><div style="font-size:12px;color:var(--muted)">Monto usado</div><strong style="font-size:20px" id="ccKpiUsed">C$ 0.00</strong></div>
-            <div class="card" style="margin:0"><div style="font-size:12px;color:var(--muted)">Balance</div><strong style="font-size:20px" id="ccKpiBal">C$ 250.00 / C$ 250.00</strong></div>
-            <div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Dinero utilizado</span><span id="ccKpiPct">0.0%</span></div><div class="prog-track"><div class="prog-fill" id="ccKpiFill" style="width:0%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:4px">de C$ 250.00</div></div>
+            <div class="card" style="margin:0"><div style="font-size:12px;color:var(--muted)">Balance</div><strong style="font-size:20px" id="ccKpiBal">C$ 2,000.00 / C$ 2,000.00</strong></div>
+            <div class="card" style="margin:0"><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Dinero utilizado</span><span id="ccKpiPct">0.0%</span></div><div class="prog-track"><div class="prog-fill" id="ccKpiFill" style="width:0%"></div></div><div style="font-size:11px;color:var(--muted);margin-top:4px">de C$ 2,000.00 (cierre &gt; 60%)</div></div>
           </div>
           <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Gasto</th><th>Motivo</th><th>Factura</th><th>Proveedor</th><th>Fecha Documento</th><th>Moneda</th><th class="num">Monto</th><th>Creado por</th></tr></thead><tbody id="ccTbody"><tr><td colspan="8" style="text-align:center;color:var(--muted);padding:34px">No hay registros</td></tr></tbody></table></div>
         </div>
+      </section>
+
+      <!-- ARQUEOS DE CAJA CHICA -->
+      <section class="view" id="view-cc-arqueos">
+        <div class="page-head">
+          <div class="page-title-row"><button class="back-btn" onclick="goView('cajachica')">←</button><div><h1 class="page-title">Arqueos de caja chica "CAJA CHICA"</h1><p class="page-sub">Historial de arqueos realizados a la caja chica</p></div></div>
+        </div>
+        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th class="num">Monto Arqueo</th><th class="num">Monto Caja</th><th class="num">Diferencia</th><th>Moneda</th><th>Creado por</th><th>Creado en</th></tr></thead><tbody id="ccArqTbody"></tbody></table></div>
+      </section>
+
+      <!-- CIERRES DE CAJA CHICA -->
+      <section class="view" id="view-cierres-cc">
+        <div class="page-head">
+          <div><h1 class="page-title">Cierres de Caja Chica</h1><p class="page-sub">Reportes de cierres generados para reembolso con Contabilidad</p></div>
+          <div class="head-actions"><button class="btn" onclick="goView('cajachica')">Ir a Caja Chica</button></div>
+        </div>
+        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Número</th><th>Fecha</th><th>Creado por</th><th>Moneda</th><th class="num">Monto Cerrado</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="cierresCCTbody"></tbody></table></div>
+      </section>
+
+      <!-- CIERRES DE CAJA -->
+      <section class="view" id="view-cierres-caja">
+        <div class="page-head">
+          <div><h1 class="page-title">Cierres de Caja</h1><p class="page-sub">Historial de aperturas y cierres diarios de la sucursal</p></div>
+          <div class="head-actions">
+            <input class="input" type="date" id="ccajaDesde" value="2026-12-01" style="width:140px" onchange="renderCierresCaja()" />
+            <input class="input" type="date" id="ccajaHasta" value="2026-12-31" style="width:140px" onchange="renderCierresCaja()" />
+            <input class="input" id="ccajaSearch" placeholder="Buscar cierre..." style="width:170px" oninput="renderCierresCaja()" />
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Número</th><th>Caja</th><th>Apertura</th><th>Cierre</th><th>Depósitos vinculados</th><th>Acciones Apertura</th><th>Acciones Cierre</th></tr></thead><tbody id="cierresCajaTbody"></tbody></table></div>
+      </section>
+
+      <!-- FACTURAS -->
+      <section class="view" id="view-facturas">
+        <div class="page-head">
+          <div><h1 class="page-title">Facturas</h1><p class="page-sub">Listado de facturas emitidas en la sucursal</p></div>
+          <div class="head-actions">
+            <select class="select" id="facFilterEst" onchange="renderFacturas()"><option value="">Todos los estados</option><option value="Pagada">Pagada</option><option value="Anulada">Anulada</option></select>
+            <select class="select" id="facFilterVend" onchange="renderFacturas()"><option value="">Todos los vendedores</option><option value="NO APLICA">NO APLICA</option><option value="Claudia Espinoza">Claudia Espinoza</option></select>
+            <input class="input" type="date" id="facFilterFecha" onchange="renderFacturas()" style="width:140px" />
+            <input class="input" id="facSearch" placeholder="Buscar factura..." oninput="renderFacturas()" style="width:170px" />
+          </div>
+        </div>
+        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Número</th><th>Tipo</th><th>Estado</th><th>Cliente</th><th>Vendedor</th><th>Fecha</th><th>Método de pago</th><th class="num">Total</th></tr></thead><tbody id="facListTbody"></tbody></table></div>
+      </section>
+
+      <!-- EDITAR FACTURA -->
+      <section class="view" id="view-fac-edit">
+        <div class="page-head">
+          <div class="page-title-row"><button class="back-btn" onclick="goView('facturas')">←</button><div><h1 class="page-title" id="facEditTitle">#PRU84 Editar Factura</h1><p class="page-sub">Consulta y gestión de factura emitida</p></div></div>
+          <div class="head-actions">
+            <button class="btn btn-danger" id="btnFacAnular" onclick="anularFacturaActual()">Anular</button>
+            <button class="btn" onclick="descargarFacturaActual()">Descargar</button>
+            <button class="btn btn-primary" onclick="imprimirFacturaActual()">Imprimir</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h2 class="card-title">Datos de la factura</h2><div class="detail-kv" id="facEditDatos" style="margin-top:10px"></div></div>
+          <div class="card"><h2 class="card-title">Detalles de pago</h2><div id="facEditPagos" style="margin-top:10px;font-size:13px"></div></div>
+        </div>
+        <div class="card"><h2 class="card-title">Productos</h2><table class="dt" style="margin-top:8px"><thead><tr><th>Código</th><th>Descripción</th><th class="num">Cantidad</th><th class="num">Precio</th><th class="num">Total</th></tr></thead><tbody id="facEditProds"></tbody></table></div>
+        <div class="card"><h2 class="card-title">Otros cobros</h2><p class="card-sub" style="margin:4px 0 0">Sin otros cobros asociados a esta factura.</p></div>
       </section>
 
       <!-- PRODUCTOS -->
@@ -656,7 +777,10 @@
 <!-- BottomBarForm -->
 <footer class="bottom-bar" id="bottomBar">
   <div class="bottom-meta"><strong id="bbTitle">Apertura de Caja</strong><span id="bbSub"></span></div>
-  <button class="btn btn-primary" id="bbBtn">Confirmar</button>
+  <div class="bottom-actions">
+    <button class="btn" id="bbBtnSec" style="display:none">Guardar y Continuar</button>
+    <button class="btn btn-primary" id="bbBtn">Confirmar</button>
+  </div>
 </footer>
 
 <!-- ===== BARRA DE TUTORIAL AMIGABLE ===== -->
@@ -725,12 +849,12 @@
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px"><strong style="font-size:13.5px">Métodos de pago</strong><button class="btn btn-sm" id="btnLimpiarPagos" onclick="clearPayInputs()">Limpiar todo</button></div>
     <table class="dt" id="payTable">
-      <thead><tr><th>Método</th><th>Moneda</th><th>Monto</th><th>Referencia</th><th>N° Tarjeta</th></tr></thead>
+      <thead><tr><th>Método</th><th>Moneda</th><th>Monto</th><th>Acción</th><th>Referencia</th><th>N° Tarjeta</th></tr></thead>
       <tbody>
-        <tr id="rowEfC"><td>EFECTIVO</td><td>Córdobas</td><td><input class="input pay-in" id="pmEfC" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td style="color:var(--muted)">N/A</td><td style="color:var(--muted)">N/A</td></tr>
-        <tr id="rowEfU"><td>EFECTIVO</td><td>Dólares</td><td><input class="input pay-in" id="pmEfU" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td style="color:var(--muted)">N/A</td><td style="color:var(--muted)">N/A</td></tr>
-        <tr id="rowPos"><td>POS-MANUAL</td><td>Córdobas</td><td><input class="input pay-in" id="pmPos" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td><input class="input" id="pmPosRef" placeholder="N° referencia" style="width:125px" /></td><td><input class="input" id="pmPos4" placeholder="Últimos 4" maxlength="4" style="width:85px" /></td></tr>
-        <tr id="rowClick"><td>COMPRA CLICK</td><td>Córdobas</td><td><input class="input pay-in" id="pmClick" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td><input class="input" id="pmClickRef" placeholder="N° referencia" style="width:125px" /></td><td><input class="input" id="pmClick4" placeholder="Últimos 4" maxlength="4" style="width:85px" /></td></tr>
+        <tr id="rowEfC"><td>EFECTIVO</td><td>Córdobas</td><td><input class="input pay-in" id="pmEfC" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td><button class="btn-auto" type="button" id="btnAutoEfC" onclick="autoFillPay('pmEfC', false)">Auto</button></td><td style="color:var(--muted)">N/A</td><td style="color:var(--muted)">N/A</td></tr>
+        <tr id="rowEfU"><td>EFECTIVO</td><td>Dólares</td><td><input class="input pay-in" id="pmEfU" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td><button class="btn-auto" type="button" id="btnAutoEfU" onclick="autoFillPay('pmEfU', true)">Auto</button></td><td style="color:var(--muted)">N/A</td><td style="color:var(--muted)">N/A</td></tr>
+        <tr id="rowPos"><td>POS-MANUAL</td><td>Córdobas</td><td><input class="input pay-in" id="pmPos" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td><button class="btn-auto" type="button" id="btnAutoPos" onclick="autoFillPay('pmPos', false)">Auto</button></td><td><input class="input" id="pmPosRef" placeholder="N° referencia" style="width:120px" /></td><td><input class="input" id="pmPos4" placeholder="Últimos 4" maxlength="4" style="width:80px" /></td></tr>
+        <tr id="rowClick"><td>COMPRA CLICK</td><td>Córdobas</td><td><input class="input pay-in" id="pmClick" type="number" value="0" oninput="calcPay()" style="width:100px" /></td><td><button class="btn-auto" type="button" onclick="autoFillPay('pmClick', false)">Auto</button></td><td><input class="input" id="pmClickRef" placeholder="N° referencia" style="width:120px" /></td><td><input class="input" id="pmClick4" placeholder="Últimos 4" maxlength="4" style="width:80px" /></td></tr>
       </tbody>
     </table>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
@@ -761,14 +885,14 @@
     <h3>Agregar salida de caja</h3>
     <p class="msub">Registra una salida vinculada a la caja actual.</p>
     <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px">
-      <div><label style="font-size:12px">Fecha Documento</label><input class="input" type="date" value="2026-12-21" style="width:100%" /></div>
+      <div><label style="font-size:12px">Fecha Documento</label><input class="input" id="ccFechaDoc" type="date" value="2026-12-22" style="width:100%" /></div>
       <div class="grid-2" style="gap:10px">
         <div><label style="font-size:12px"># Factura / Recibo</label><input class="input" id="ccFac" placeholder="Factura o recibo" style="width:100%" /></div>
         <div><label style="font-size:12px">Proveedor</label><input class="input" id="ccProv" placeholder="Nombre del proveedor" style="width:100%" /></div>
       </div>
       <div class="grid-2" style="gap:10px">
         <div><label style="font-size:12px">Retiro en C$</label><input class="input" id="ccMonto" type="number" placeholder="0.00" style="width:100%" /></div>
-        <div><label style="font-size:12px">Gasto</label><select class="select" id="ccGasto" style="width:100%"><option>Artículos de Aseo y Cafetería</option><option>Transporte</option><option>Papelería</option><option>Alimentación</option><option>Empaque</option></select></div>
+        <div><label style="font-size:12px">Gasto</label><select class="select" id="ccGasto" style="width:100%"><option>Agua potable</option><option>Combustible y lubricantes</option><option>Servicios de procesamiento de datos</option><option>Descarga de mercadería y peaje</option><option>Botiquín primeros auxilios</option><option>Alimentación</option><option>Energía eléctrica</option><option>Peajes y traslados</option><option>Empaque</option><option>Papelería</option><option>Artículos de Aseo y Cafetería</option><option>Transporte</option></select></div>
       </div>
       <div><label style="font-size:12px">Motivo</label><textarea class="input" id="ccMotivo" placeholder="Detalle del egreso"></textarea></div>
     </div>
@@ -784,6 +908,26 @@
   </div>
 </div>
 
+
+<div class="modal-bg" id="modalCerrarCCBg">
+  <div class="modal" style="width:440px">
+    <h3>Cerrar Caja Chica</h3>
+    <p class="msub" style="margin-top:8px;line-height:1.5">¿Está seguro que desea cerrar la caja chica? Esta acción generará un reporte y enviará un correo.</p>
+    <div style="background:var(--surface-alt);border-radius:8px;padding:10px 12px;font-size:12.5px;margin-bottom:14px">
+      <div><strong>Monto a reembolsar:</strong> <span id="cerrarCCAmount">C$ 0.00</span></div>
+      <div style="color:var(--muted);margin-top:3px">Se creará un registro en <em>Cierres de Caja Chica</em> (con Excel) y un depósito en estado <em>REGISTRADO</em>.</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn" onclick="document.getElementById('modalCerrarCCBg').style.display='none'">Cancelar</button>
+      <button class="btn btn-danger" id="btnConfirmCerrarCC" onclick="confirmarCerrarCC()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="pay-processing" id="payProcessingOverlay">
+  <div class="pay-processing-card"><div class="spin-ring"></div><span>Procesando pago...</span></div>
+</div>
+
 <div class="drawer" id="histDrawer">
   <div style="display:flex;justify-content:space-between;align-items:center"><div><strong style="font-size:15px">Historial de depósito</strong><div style="font-size:12px;color:var(--muted)">Cambios realizados en este depósito</div></div><button class="btn btn-sm" onclick="document.getElementById('histDrawer').classList.remove('open')">×</button></div>
   <div class="empty-box" style="flex:1"><span>No hay registros de historial para este depósito.</span></div>
@@ -796,9 +940,30 @@ const CORD_OPEN = [1000,500,200,100,50,20,10];
 const CORD_FULL = [1000,500,200,100,50,20,10,5,1,0.5,0.25];
 const USD_LIST  = [100,50,20,10,5,1];
 const TC = 36.6243;
+const CC_LIMIT = 2000;
 
 let boxOpen = false, boxMode = "pre", ccOpen = false, ccUsed = 0;
-let arqueos = [], ccRows = [], factItems = 0, factTotal = 0, currentDepIdx = 0;
+let arqueos = [], ccRows = [], factItems = 0, factTotal = 0, currentDepIdx = 0, currentFacIdx = 0;
+let currentCartLines = [];
+let nextFacSeq = 85, nextCRCSeq = 4, nextDPSeq = 39;
+
+const facturasList = [
+  { num:"PRU84", tipo:"Contado", estado:"Pagada", cliente:"Cliente Contado", vendedor:"NO APLICA", fecha:"2026-12-22", metodo:"EFECTIVO Córdobas", total:1737.00, items:[{code:"FK35",desc:"BLUSA NANCY",qty:18,price:96.5}] }
+];
+const ccArqueos = [
+  { arq:2000, caja:2000, diff:0, moneda:"Córdobas", user:"CAJAPRUEBA", fecha:"22/12/2026 09:00 AM" },
+  { arq:1850, caja:2000, diff:-150, moneda:"Córdobas", user:"SUPERVISORA", fecha:"15/12/2026 04:12 PM" }
+];
+const cierresCC = [
+  { num:"CRC3", fecha:"18/12/2026 05:10 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1420.00, estado:"Reembolsado", dpId:"DP24", rows:[{gasto:"Energía eléctrica",motivo:"Pago recibo mensual",fac:"99811",prov:"DISNORTE",monto:1420.00}] },
+  { num:"CRC2", fecha:"04/12/2026 04:45 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1350.00, estado:"Reembolsado", dpId:"DP19", rows:[{gasto:"Agua potable",motivo:"Botellones sucursal",fac:"44120",prov:"ENACAL",monto:1350.00}] },
+  { num:"CRC1", fecha:"20/11/2026 03:20 PM", user:"SUPERVISORA", moneda:"Córdobas", monto:1280.00, estado:"Reembolsado", dpId:"", rows:[{gasto:"Papelería",motivo:"Rollos térmicos",fac:"31002",prov:"Librería Central",monto:1280.00}] }
+];
+const cierresCaja = [
+  { num:"CR30", caja:"Caja 1", apertura:"22/12/2026 08:00 AM", cierre:"-", fecha:"2026-12-22", depositosVinculados:[] },
+  { num:"CR29", caja:"Caja 1", apertura:"21/12/2026 08:05 AM", cierre:"21/12/2026 06:15 PM", fecha:"2026-12-21", depositosVinculados:[] },
+  { num:"CR28", caja:"Caja 1", apertura:"20/12/2026 08:02 AM", cierre:"20/12/2026 06:10 PM", fecha:"2026-12-20", depositosVinculados:[] }
+];
 let voiceEnabled = true, subtitlesEnabled = true, afterPrint = null;
 let lastSubState = { step: 0, txt: "", meta: "" };
 let demoRunning = false, demoPaused = false, demoAbort = false;
@@ -823,10 +988,10 @@ const clientes = [
   { code:"CL1",     nom:"Cliente de prueba",    con:"-", vend:"Claudia Espinoza", tel:"-", email:"-", tipo:"CEDULA", id:"0011401251011P" },
 ];
 const depositos = [
-  { fecha:"21/12/2026 11:37 AM", id:"DP31", estado:"REGISTRADO", suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"SUCURSAL", monto:"0.05", ref:"" },
-  { fecha:"21/12/2026 11:21 AM", id:"DP30", estado:"REGISTRADO", suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"SUCURSAL", monto:"1,900.00", ref:"" },
-  { fecha:"17/12/2026 04:45 PM", id:"DP24", estado:"PENDIENTE",  suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"SUCURSAL", monto:"1,526.00", ref:"88412" },
-  { fecha:"16/11/2026 03:09 PM", id:"DP19", estado:"APROBADO",   suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"MOTORIZADO", monto:"800.00", ref:"77201" },
+  { fecha:"21/12/2026 11:37 AM", id:"DP31", estado:"REGISTRADO", suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"SUCURSAL", monto:"0.05", ref:"", refAlt:"", banco:"BAC", cuenta:"Córdobas - 000192092", desc:"", linkedCierre:"", crcNum:"" },
+  { fecha:"21/12/2026 11:21 AM", id:"DP30", estado:"REGISTRADO", suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"SUCURSAL", monto:"1,900.00", ref:"", refAlt:"", banco:"BAC", cuenta:"Córdobas - 000192092", desc:"", linkedCierre:"", crcNum:"" },
+  { fecha:"17/12/2026 04:45 PM", id:"DP24", estado:"PENDIENTE",  suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"SUCURSAL", monto:"1,526.00", ref:"88412", refAlt:"", banco:"BAC", cuenta:"Córdobas - 000146514", desc:"", linkedCierre:"", crcNum:"" },
+  { fecha:"16/11/2026 03:09 PM", id:"DP19", estado:"APROBADO",   suc:"Sucursal De Pruebas", rs:"MOVISA", user:"CAJAPRUEBA", envio:"MOTORIZADO", monto:"800.00", ref:"77201", refAlt:"", banco:"BAC", cuenta:"Córdobas - 000146514", desc:"", linkedCierre:"", crcNum:"" },
 ];
 
 function fmt(n, sym="C$") { return `${sym} ${Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}`; }
@@ -882,58 +1047,338 @@ function renderArqueos() {
     document.getElementById("arqTbody").innerHTML = arqueos.map(a=>`<tr><td>${a.num}</td><td><span class="pill ${a.est==='Abierto'?'pill-open':'pill-closed'}">${a.est}</span></td><td>CAJAPRUEBA</td><td>${a.fAp}</td><td>${a.fCi}</td><td>Córdobas</td><td class="num">${fmt(a.ap)}</td><td class="num">${fmt(a.arq)}</td><td class="num">${fmt(a.dep)}</td><td class="num">${fmt(a.fac)}</td></tr>`).join("");
   }
 }
+function toggleCCMenu(id) {
+  const el = document.getElementById(id);
+  const wasOpen = el.classList.contains("open");
+  closeCCMenus();
+  if (!wasOpen) el.classList.add("open");
+}
+function closeCCMenus() { document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("open")); }
+document.addEventListener("click", () => closeCCMenus());
+
 function renderCajaChica() {
-  const bal = 250 - ccUsed, pct = Math.min(100, (ccUsed/250)*100);
+  const bal = Math.max(0, CC_LIMIT - ccUsed);
+  const pct = Math.min(100, (ccUsed / CC_LIMIT) * 100);
+  const canClose = ccOpen && pct > 60;
   document.getElementById("ccBadge").textContent = ccOpen ? "Abierta" : "Cerrada";
   document.getElementById("ccBadge").className = "pill " + (ccOpen ? "pill-open" : "pill-err");
+  document.getElementById("ccCardAssigned").textContent = fmt(CC_LIMIT);
   document.getElementById("ccCardBal").textContent = fmt(bal);
   document.getElementById("ccCardUsed").textContent = fmt(ccUsed);
-  document.getElementById("ccCardPct").textContent = pct.toFixed(1)+"%";
-  document.getElementById("ccCardFill").style.width = pct+"%";
+  document.getElementById("ccCardPct").textContent = pct.toFixed(1) + "%";
+  const cardFill = document.getElementById("ccCardFill");
+  cardFill.style.width = pct + "%";
+  cardFill.classList.toggle("threshold", pct > 60);
+  document.getElementById("ccThresholdMsg").style.display = canClose ? "block" : "none";
+  const btnMenuClose = document.getElementById("btnCerrarCCMenu");
+  if (btnMenuClose) {
+    btnMenuClose.disabled = !canClose;
+    btnMenuClose.title = canClose ? "Cerrar caja chica y generar reporte de reembolso" : "Disponible cuando el uso supere el 60%";
+  }
+  const hint = document.getElementById("ccCerrarHint");
+  if (hint) hint.textContent = canClose ? "Listo" : ">60%";
+
   document.getElementById("ccClosedBox").style.display = ccOpen ? "none" : "block";
   document.getElementById("ccOpenArea").style.display = ccOpen ? "block" : "none";
-  document.getElementById("ccActions").innerHTML = ccOpen ? `<button class="btn btn-primary" id="btnAddCCOut" onclick="document.getElementById('modalCCOutBg').style.display='flex'">+ Agregar Salida</button>` : "";
+  document.getElementById("ccActions").innerHTML = ccOpen
+    ? `<button class="btn" onclick="goView('cc-arqueos')">Ver Arqueos</button><button class="btn ${canClose ? 'btn-danger' : ''}" id="btnCerrarCCTop" ${canClose ? '' : 'disabled title="Disponible cuando el uso supere el 60%"'} onclick="openCerrarCCModal()">Cerrar Caja Chica</button><button class="btn btn-primary" id="btnAddCCOut" onclick="document.getElementById('modalCCOutBg').style.display='flex'">+ Agregar Salida</button>`
+    : `<button class="btn" onclick="goView('cierres-cc')">Ver Cierres</button>`;
   document.getElementById("ccKpiUsed").textContent = fmt(ccUsed);
-  document.getElementById("ccKpiBal").textContent = `${fmt(bal)} / C$ 250.00`;
-  document.getElementById("ccKpiPct").textContent = pct.toFixed(1)+"%";
-  document.getElementById("ccKpiFill").style.width = pct+"%";
+  document.getElementById("ccKpiBal").textContent = `${fmt(bal)} / ${fmt(CC_LIMIT)}`;
+  document.getElementById("ccKpiPct").textContent = pct.toFixed(1) + "%";
+  const kpiFill = document.getElementById("ccKpiFill");
+  kpiFill.style.width = pct + "%";
+  kpiFill.classList.toggle("threshold", pct > 60);
   if (ccRows.length > 0) {
-    document.getElementById("ccTbody").innerHTML = ccRows.map(r=>`<tr><td>${r.gasto}</td><td>${r.motivo}</td><td>${r.fac}</td><td>${r.prov}</td><td>21/12/2026</td><td>Córdobas</td><td class="num">${fmt(r.monto)}</td><td>CAJAPRUEBA</td></tr>`).join("");
+    document.getElementById("ccTbody").innerHTML = ccRows.map(r => `<tr><td>${r.gasto}</td><td>${r.motivo}</td><td>${r.fac}</td><td>${r.prov}</td><td>${r.fecha || "22/12/2026"}</td><td>Córdobas</td><td class="num">${fmt(r.monto)}</td><td>CAJAPRUEBA</td></tr>`).join("");
+  } else {
+    document.getElementById("ccTbody").innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:34px">No hay registros</td></tr>`;
   }
+}
+
+function renderCCArqueos() {
+  document.getElementById("ccArqTbody").innerHTML = ccArqueos.map(a =>
+    `<tr><td class="num">${fmt(a.arq)}</td><td class="num">${fmt(a.caja)}</td><td class="num" style="color:${a.diff < 0 ? 'var(--danger)' : 'var(--green)'}">${fmt(a.diff)}</td><td>${a.moneda}</td><td>${a.user}</td><td>${a.fecha}</td></tr>`
+  ).join("");
+}
+
+function renderCierresCC() {
+  document.getElementById("cierresCCTbody").innerHTML = cierresCC.map((c, i) =>
+    `<tr><td><strong>${c.num}</strong></td><td>${c.fecha}</td><td>${c.user}</td><td>${c.moneda}</td><td class="num">${fmt(c.monto)}</td><td><span class="pill ${c.estado === 'Reembolsado' ? 'pill-apr' : 'pill-pen'}">${c.estado}</span></td><td style="display:flex;gap:6px"><button class="btn btn-sm" onclick="showToast('Reimprimiendo ${c.num}','Comprobante de cierre enviado a impresora térmica.','ok')">Reimprimir</button><button class="btn btn-sm" onclick="descargarCierreCCExcel(${i}, false)">Descargar</button><button class="btn btn-sm btn-primary" onclick="descargarCierreCCExcel(${i}, true)">Excel</button></td></tr>`
+  ).join("");
+}
+
+function descargarCierreCCExcel(idx, isExcel) {
+  const c = cierresCC[idx];
+  const lines = ["Cierre,Fecha,Creado por,Gasto,Motivo,Factura,Proveedor,Monto"];
+  const rows = (c.rows && c.rows.length) ? c.rows : [{ gasto:"Resumen", motivo:"Cierre caja chica", fac:"-", prov:"-", monto:c.monto }];
+  rows.forEach(r => lines.push([c.num, c.fecha, c.user, r.gasto, r.motivo, r.fac, r.prov, r.monto.toFixed(2)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")));
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: isExcel ? "text/csv;charset=utf-8;" : "text/plain;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = isExcel ? `cierre_caja_chica_${c.num}.csv` : `resumen_${c.num}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast(isExcel ? "Excel generado" : "Archivo descargado", `${c.num} listo para enviar por correo a Contabilidad.`, "ok");
+}
+
+function renderCierresCaja() {
+  const q = (document.getElementById("ccajaSearch")?.value || "").toLowerCase();
+  const d1 = document.getElementById("ccajaDesde")?.value || "";
+  const d2 = document.getElementById("ccajaHasta")?.value || "";
+  const rows = cierresCaja.filter(c => {
+    if (q && !c.num.toLowerCase().includes(q) && !c.caja.toLowerCase().includes(q)) return false;
+    if (d1 && c.fecha < d1) return false;
+    if (d2 && c.fecha > d2) return false;
+    return true;
+  });
+  document.getElementById("cierresCajaTbody").innerHTML = rows.map(c => {
+    const depTxt = c.depositosVinculados.length ? c.depositosVinculados.map(d => `<span class="pill pill-pen">#${d.id} · ${fmt(d.monto)}</span>`).join(" ") : '<span style="color:var(--muted)">—</span>';
+    return `<tr><td><strong>${c.num}</strong></td><td>${c.caja}</td><td>${c.apertura}</td><td>${c.cierre}</td><td>${depTxt}</td><td><button class="btn btn-sm" onclick="showToast('Imprimiendo apertura','Apertura de ${c.num} enviada a impresora térmica.','ok')">Imprimir</button> <button class="btn btn-sm" onclick="showToast('Descargando','Resumen de apertura ${c.num} descargado.','ok')">Descargar</button></td><td><button class="btn btn-sm" onclick="showToast('Imprimiendo cierre','Cierre de ${c.num} enviado a impresora térmica.','ok')">Imprimir</button> <button class="btn btn-sm" onclick="showToast('Descargando','Resumen de cierre ${c.num} descargado.','ok')">Descargar</button></td></tr>`;
+  }).join("") || `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Sin resultados</td></tr>`;
+}
+
+function renderFacturas() {
+  const est = document.getElementById("facFilterEst")?.value || "";
+  const vend = document.getElementById("facFilterVend")?.value || "";
+  const fec = document.getElementById("facFilterFecha")?.value || "";
+  const q = (document.getElementById("facSearch")?.value || "").toLowerCase();
+  const rows = facturasList.filter((f, idx) => {
+    f._idx = idx;
+    if (est && f.estado !== est) return false;
+    if (vend && f.vendedor !== vend) return false;
+    if (fec && f.fecha !== fec) return false;
+    if (q && !f.num.toLowerCase().includes(q) && !f.cliente.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById("facListTbody").innerHTML = rows.map(f =>
+    `<tr class="clickable" onclick="openFacEdit(${f._idx})"><td><strong>#${f.num}</strong></td><td>${f.tipo}</td><td><span class="pill ${f.estado === 'Pagada' ? 'pill-apr' : 'pill-err'}">${f.estado}</span></td><td>${f.cliente}</td><td>${f.vendedor}</td><td>${f.fecha}</td><td>${f.metodo}</td><td class="num">${fmt(f.total)}</td></tr>`
+  ).join("") || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px">Sin facturas</td></tr>`;
+}
+
+function openFacEdit(idx) {
+  currentFacIdx = idx;
+  const f = facturasList[idx];
+  document.getElementById("facEditTitle").textContent = `#${f.num} Editar Factura`;
+  document.getElementById("facEditDatos").innerHTML = `<span>Número</span><strong>#${f.num}</strong><span>Tipo</span><strong>${f.tipo}</strong><span>Estado</span><strong><span class="pill ${f.estado === 'Pagada' ? 'pill-apr' : 'pill-err'}">${f.estado}</span></strong><span>Cliente</span><strong>${f.cliente}</strong><span>Vendedor</span><strong>${f.vendedor}</strong><span>Fecha</span><strong>${f.fecha}</strong>`;
+  document.getElementById("facEditPagos").innerHTML = `<div style="display:flex;justify-content:space-between;padding:4px 0"><span>${f.metodo}</span><strong>${fmt(f.total)}</strong></div>`;
+  document.getElementById("facEditProds").innerHTML = f.items.map(it => `<tr><td>${it.code}</td><td>${it.desc}</td><td class="num">${it.qty}</td><td class="num">${fmt(it.price)}</td><td class="num">${fmt(it.qty * it.price)}</td></tr>`).join("");
+  document.getElementById("btnFacAnular").disabled = f.estado === "Anulada";
+  goView("fac-edit");
+}
+function anularFacturaActual() {
+  const f = facturasList[currentFacIdx];
+  f.estado = "Anulada";
+  openFacEdit(currentFacIdx);
+  showToast("Factura anulada", `La factura #${f.num} pasó a estado Anulada.`, "warn");
+}
+function imprimirFacturaActual() {
+  const f = facturasList[currentFacIdx];
+  showToast("Imprimiendo factura", `Factura #${f.num} enviada a impresora térmica.`, "ok");
+}
+function descargarFacturaActual() {
+  const f = facturasList[currentFacIdx];
+  const txt = `FACTURA #${f.num}\nCliente: ${f.cliente}\nVendedor: ${f.vendedor}\nFecha: ${f.fecha}\nMétodo: ${f.metodo}\nTotal: ${fmt(f.total)}\nEstado: ${f.estado}`;
+  const blob = new Blob([txt], { type: "text/plain;charset=utf-8;" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `factura_${f.num}.txt`; a.click(); URL.revokeObjectURL(a.href);
+  showToast("Descarga lista", `Comprobante de #${f.num} descargado.`, "ok");
+}
+
+function renderCierrePagos() {
+  const linked = [];
+  depositos.forEach(d => {
+    if (d.envio === "Cierre de Caja" && d.linkedCierre && d.estado !== "REGISTRADO") {
+      linked.push({ label: `Depósito Córdobas (${d.id} · ${d.linkedCierre})`, amt: parseFloat(String(d.monto).replace(/,/g, "")) || 0 });
+    }
+  });
+  const basePos = 59;
+  const rowsHtml = [`<div style="display:flex;justify-content:space-between" id="cieDigRow"><span>POS-MANUAL Córdobas</span><strong>${fmt(basePos)}</strong></div>`];
+  let grand = basePos;
+  linked.forEach(l => {
+    rowsHtml.push(`<div style="display:flex;justify-content:space-between;color:var(--blue)"><span>${l.label}</span><strong>${fmt(l.amt)}</strong></div>`);
+    grand += l.amt;
+  });
+  document.getElementById("ciePagosList").innerHTML = rowsHtml.join("");
+  document.getElementById("cieTotList").innerHTML = linked.length ? `<div style="display:flex;justify-content:space-between"><span>Depósitos Caja Chica</span><strong>${fmt(grand - basePos)}</strong></div>` : "";
+  document.getElementById("cieGranTot").textContent = fmt(grand);
 }
 function goView(v) {
   document.querySelectorAll(".view").forEach(e=>e.classList.remove("active"));
   document.getElementById("view-"+v).classList.add("active");
-  const navMap = { dashboard:"dashboard", arqueos:"arqueos", apertura:"arqueos", cierre:"arqueos", caja:"caja", depositos:"depositos", "dep-edit":"depositos", clientes:"clientes", "cli-new":"clientes", cajachica:"cajachica", "cc-detail":"cajachica", productos:"productos" };
+  const navMap = { dashboard:"dashboard", arqueos:"arqueos", apertura:"arqueos", cierre:"arqueos", "cierres-caja":"cierres-caja", caja:"caja", facturas:"facturas", "fac-edit":"facturas", depositos:"depositos", "dep-edit":"depositos", clientes:"clientes", "cli-new":"clientes", cajachica:"cajachica", "cc-detail":"cajachica", "cc-arqueos":"cajachica", "cierres-cc":"cierres-cc", productos:"productos" };
   document.querySelectorAll(".nav-item").forEach(n=>n.classList.toggle("active", n.dataset.nav===navMap[v]));
-  const bar=document.getElementById("bottomBar"), bbT=document.getElementById("bbTitle"), bbS=document.getElementById("bbSub"), bbB=document.getElementById("bbBtn");
+  const bar=document.getElementById("bottomBar"), bbT=document.getElementById("bbTitle"), bbS=document.getElementById("bbSub"), bbB=document.getElementById("bbBtn"), bbSec=document.getElementById("bbBtnSec");
+  bbSec.style.display="none";
   let show=false;
   if (v==="apertura") { show=true; bbT.textContent="Apertura de Caja"; bbS.textContent=""; bbB.textContent="Confirmar"; bbB.onclick=confirmarApertura; }
   else if (v==="arqueos" && boxOpen) { show=true; bbT.textContent="Realizar cierre total de caja"; bbS.textContent=""; bbB.textContent="Cierre"; bbB.onclick=()=>openCierre("final"); }
   else if (v==="cierre") { show=true; bbT.textContent=boxMode==="pre"?"Pre-Cierre de Caja":"Cerrar Caja"; bbS.textContent=boxMode==="pre"?"Precierre - No se generan depósitos":"1 depósito generado"; bbB.textContent=boxMode==="pre"?"Confirmar Pre Cierre":"Confirmar Cierre"; bbB.onclick=confirmarCierre; }
-  else if (v==="dep-edit") { show=true; bbT.textContent="Guardar los cambios realizados"; bbS.textContent=""; bbB.textContent="Guardar"; bbB.onclick=guardarDeposito; }
+  else if (v==="dep-edit") { show=true; bbT.textContent="Guardar los cambios realizados"; bbS.textContent=""; bbB.textContent="Guardar"; bbB.onclick=()=>guardarDeposito(false); bbSec.style.display="inline-flex"; bbSec.textContent="Guardar y Continuar"; bbSec.onclick=()=>guardarDeposito(true); }
   else if (v==="cli-new") { show=true; bbT.textContent="Guardar los cambios realizados"; bbS.textContent=""; bbB.textContent="Guardar"; bbB.onclick=guardarCliente; }
   bar.classList.toggle("show", show);
   document.getElementById("demoDock").classList.toggle("pushed", show);
   const fab = document.getElementById("btnShowDock");
   if (fab) fab.classList.toggle("pushed", show);
-  if (v==="arqueos") renderArqueos(); if (v==="depositos") renderDepositos(); if (v==="clientes") renderClientes(); if (v==="cajachica"||v==="cc-detail") renderCajaChica(); if (v==="productos") renderProductos();
+  if (v==="arqueos") renderArqueos();
+  if (v==="cierres-caja") renderCierresCaja();
+  if (v==="facturas") renderFacturas();
+  if (v==="depositos") renderDepositos();
+  if (v==="clientes") renderClientes();
+  if (v==="cajachica"||v==="cc-detail") renderCajaChica();
+  if (v==="cc-arqueos") renderCCArqueos();
+  if (v==="cierres-cc") renderCierresCC();
+  if (v==="cierre") renderCierrePagos();
+  if (v==="productos") renderProductos();
 }
 document.querySelectorAll(".nav-item").forEach(n=>n.addEventListener("click",()=>goView(n.dataset.nav)));
 
 function openApertura(mode) { document.getElementById("openTitle").textContent=mode==="reopen"?"Apertura de Caja (Reapertura)":"Apertura de Caja"; document.querySelectorAll("#apCord input,#apUsd input").forEach(i=>i.value=0); calcOpen(); goView("apertura"); }
 function confirmarApertura() { const {c,u}=calcOpen(); if(c<=0&&u<=0){showToast("Monto inválido","No se puede abrir la caja con un monto de 0","err");return;} boxOpen=true; arqueos.unshift({num:"CR25",est:"Abierto",fAp:"21/12/2026 11:30 AM",fCi:"-",ap:c,arq:0,dep:0,fac:0}); showToast("Apertura impresa","Se imprimió el comprobante de apertura.","ok"); goView("caja"); }
-function addItem(code,desc,price) { document.getElementById("cajaEmpty").style.display="none"; document.getElementById("cajaTableWrap").style.display="block"; document.getElementById("tblFact").insertAdjacentHTML("beforeend",`<tr><td><span class="pill-var">VARIOS</span></td><td>${code}</td><td>${desc}</td><td>UND</td><td class="num">1</td><td class="num">${fmt(price)}</td><td class="num">${fmt(price)}</td></tr>`); factItems++; factTotal+=price; document.getElementById("fItemsCount").textContent=factItems; document.getElementById("fSubtotal").textContent=fmt(factTotal); document.getElementById("fTotal").textContent=fmt(factTotal); document.getElementById("fTotalUsd").textContent=fmt(factTotal/TC,"$"); document.getElementById("btnConfirmarCompra").classList.add("ready"); }
+function addItem(code,desc,price,qty=1) {
+  document.getElementById("cajaEmpty").style.display="none";
+  document.getElementById("cajaTableWrap").style.display="block";
+  const lineTot = price * qty;
+  currentCartLines.push({ code, desc, qty, price });
+  document.getElementById("tblFact").insertAdjacentHTML("beforeend",`<tr><td><span class="pill-var">VARIOS</span></td><td>${code}</td><td>${desc}</td><td>UND</td><td class="num">${qty}</td><td class="num">${fmt(price)}</td><td class="num">${fmt(lineTot)}</td></tr>`);
+  factItems += qty; factTotal += lineTot;
+  document.getElementById("fItemsCount").textContent=factItems;
+  document.getElementById("fSubtotal").textContent=fmt(factTotal);
+  document.getElementById("fTotal").textContent=fmt(factTotal);
+  document.getElementById("fTotalUsd").textContent=fmt(factTotal/TC,"$");
+  document.getElementById("btnConfirmarCompra").classList.add("ready");
+}
+function autoFillPay(inputId, isUsd) {
+  const paidOther = ["pmEfC","pmEfU","pmPos","pmClick"].reduce((sum, id) => {
+    if (id === inputId) return sum;
+    const v = +document.getElementById(id).value || 0;
+    return sum + (id === "pmEfU" ? v * TC : v);
+  }, 0);
+  const rem = Math.max(0, factTotal - paidOther);
+  document.getElementById(inputId).value = isUsd ? (rem / TC).toFixed(2) : rem.toFixed(2);
+  calcPay();
+}
 function clearPayInputs() { document.querySelectorAll(".pay-in").forEach(i=>i.value=0); calcPay(); }
 function abrirCobro() { if(factItems===0){showToast("Sin productos","Agrega un producto primero.","warn");return;} const v=document.getElementById("fVendedor"); if(!v.value){document.getElementById("cardVendedor").classList.add("err");showToast("Vendedor requerido","Debe seleccionar un vendedor para guardar.","err");return;} document.getElementById("payTotalTxt").textContent=fmt(factTotal); document.getElementById("payVendTxt").value=v.value; clearPayInputs(); document.getElementById("modalPayBg").style.display="flex"; }
 function calcPay() { const paid=(+document.getElementById("pmEfC").value||0)+(+document.getElementById("pmEfU").value||0)*TC+(+document.getElementById("pmPos").value||0)+(+document.getElementById("pmClick").value||0); const d=paid-factTotal; document.getElementById("payFaltaTxt").textContent=fmt(d<0?-d:0); document.getElementById("payCambioTxt").textContent=fmt(d>0?d:0); document.getElementById("kpiFalta").className=d<0?"kpi-pay err":"kpi-pay"; }
-function cobrarFactura() { const pAmt=+document.getElementById("pmPos").value||0; const cAmt=+document.getElementById("pmClick").value||0; if(pAmt>0&&(!document.getElementById("pmPosRef").value.trim()||!document.getElementById("pmPos4").value.trim())){document.getElementById("pmPosRef").classList.add("req-err");document.getElementById("pmPos4").classList.add("req-err");showToast("Campos obligatorios","Ingresa Referencia y Últimos 4 de POS-MANUAL.","err");return;} if(cAmt>0&&(!document.getElementById("pmClickRef").value.trim()||!document.getElementById("pmClick4").value.trim())){document.getElementById("pmClickRef").classList.add("req-err");document.getElementById("pmClick4").classList.add("req-err");showToast("Campos obligatorios","Ingresa Referencia y Últimos 4.","err");return;} document.getElementById("modalPayBg").style.display="none"; factItems=0; factTotal=0; document.getElementById("tblFact").innerHTML=""; document.getElementById("cajaTableWrap").style.display="none"; document.getElementById("cajaEmpty").style.display="flex"; document.getElementById("fItemsCount").textContent="0"; document.getElementById("fSubtotal").textContent="C$ 0.00"; document.getElementById("fTotal").textContent="C$ 0.00"; document.getElementById("fTotalUsd").textContent="$ 0.00"; document.getElementById("btnConfirmarCompra").classList.remove("ready"); showToast("Factura impresa","Se imprimió la factura correctamente.","ok"); }
+function cobrarFactura() {
+  const pAmt=+document.getElementById("pmPos").value||0;
+  const cAmt=+document.getElementById("pmClick").value||0;
+  if(pAmt>0&&(!document.getElementById("pmPosRef").value.trim()||!document.getElementById("pmPos4").value.trim())){document.getElementById("pmPosRef").classList.add("req-err");document.getElementById("pmPos4").classList.add("req-err");showToast("Campos obligatorios","Ingresa Referencia y Últimos 4 de POS-MANUAL.","err");return;}
+  if(cAmt>0&&(!document.getElementById("pmClickRef").value.trim()||!document.getElementById("pmClick4").value.trim())){document.getElementById("pmClickRef").classList.add("req-err");document.getElementById("pmClick4").classList.add("req-err");showToast("Campos obligatorios","Ingresa Referencia y Últimos 4.","err");return;}
+  const metodo = pAmt>0 ? "POS-MANUAL Córdobas" : (+document.getElementById("pmEfU").value>0 ? "EFECTIVO Dólares" : "EFECTIVO Córdobas");
+  const newNum = "PRU" + (nextFacSeq++);
+  facturasList.unshift({
+    num: newNum, tipo:"Contado", estado:"Pagada",
+    cliente: document.getElementById("fCliente").value || "Cliente Contado",
+    vendedor: document.getElementById("fVendedor").value || "NO APLICA",
+    fecha:"2026-12-22", metodo, total: factTotal, items: currentCartLines.slice()
+  });
+  document.getElementById("modalPayBg").style.display="none";
+  const ov = document.getElementById("payProcessingOverlay");
+  ov.style.display="flex";
+  setTimeout(() => {
+    ov.style.display="none";
+    factItems=0; factTotal=0; currentCartLines=[];
+    document.getElementById("tblFact").innerHTML="";
+    document.getElementById("cajaTableWrap").style.display="none";
+    document.getElementById("cajaEmpty").style.display="flex";
+    document.getElementById("fItemsCount").textContent="0";
+    document.getElementById("fSubtotal").textContent="C$ 0.00";
+    document.getElementById("fTotal").textContent="C$ 0.00";
+    document.getElementById("fTotalUsd").textContent="$ 0.00";
+    document.getElementById("btnConfirmarCompra").classList.remove("ready");
+    showToast("Factura impresa", `Factura #${newNum} registrada e impresa correctamente.`, "ok");
+  }, 550);
+}
 function openCierre(mode) { boxMode=mode; document.getElementById("cieTitle").textContent=mode==="pre"?"Pre-Cierre de Caja":"Cierre de Caja"; document.getElementById("cieSub").textContent=mode==="pre"?"Llena los datos solicitados para pre-cerrar la caja":"Llena los datos solicitados para cerrar la caja"; document.getElementById("cieDepCard").style.display=mode==="final"?"block":"none"; document.querySelectorAll("#cieCord input,#cieUsd input").forEach(i=>i.value=0); calcCie(); goView("cierre"); }
 function confirmarCierre() { const {c}=calcCie(); if(boxMode==="final"&&(!document.getElementById("cieDepPor").value||!document.getElementById("cieDepCta").value)){showToast("Depósitos incompletos","Por favor, selecciona quien depositó y la cuenta para todos los depósitos","warn");return;} boxOpen=false; if(arqueos[0]){arqueos[0].est="Cerrado";arqueos[0].fCi="21/12/2026 11:39 AM";arqueos[0].arq=c;} if(boxMode==="final"){depositos.unshift({fecha:"21/12/2026 11:40 AM",id:"DP"+(32+depositos.length),estado:"REGISTRADO",suc:"Sucursal De Pruebas",rs:"MOVISA",user:"CAJAPRUEBA",envio:document.getElementById("cieDepPor").value,monto:c.toFixed(2),ref:""});} document.getElementById("printMsg").textContent=boxMode==="pre"?"¿Desea imprimir recibo de entrega de precierre?":"¿Desea imprimir recibo de entrega de cierre?"; afterPrint=()=>goView("arqueos"); document.getElementById("modalPrintBg").style.display="flex"; }
 function finishPrint() { document.getElementById("modalPrintBg").style.display="none"; if(afterPrint){const f=afterPrint;afterPrint=null;f();} }
 function guardarSalida() { const m=+document.getElementById("salMonto").value||0; if(m<=0){showToast("Monto inválido","Ingresa un monto mayor a 0.","err");return;} document.getElementById("modalSalBg").style.display="none"; showToast("Salida de efectivo registrada","El depósito ha sido creado exitosamente.","ok"); }
-function openDepEdit(i) { currentDepIdx=i; const d=depositos[i]; document.getElementById("depEditTitle").textContent=`#${d.id} Editar Depósito`; document.getElementById("deMonto").value=d.monto; document.getElementById("deRef").value=d.ref; document.getElementById("deRef").disabled=d.estado!=="REGISTRADO"; document.getElementById("deFecha").disabled=d.estado!=="REGISTRADO"; goView("dep-edit"); }
-function guardarDeposito() { const r=document.getElementById("deRef").value.trim(), f=document.getElementById("deFecha").value; if(!r||!f){showToast("Campos requeridos","Ingresa referencia y fecha.","err");return;} depositos[currentDepIdx].ref=r; depositos[currentDepIdx].estado="PENDIENTE"; showToast("Depósito Actualizado","El depósito ha sido guardado exitosamente.","ok"); goView("depositos"); }
+function onDepBancoChange() {
+  const b = document.getElementById("deBanco").value;
+  const cta = document.getElementById("deCuenta");
+  if (b === "BAC") cta.innerHTML = `<option value="Córdobas - 000146514">Córdobas - 000146514</option><option value="Córdobas - 000192092">Córdobas - 000192092</option>`;
+  else if (b === "BANPRO") cta.innerHTML = `<option value="Córdobas - 100229110">Córdobas - 100229110</option>`;
+  else cta.innerHTML = `<option value="">Seleccionar cuenta</option>`;
+}
+function onDepPorChange() {
+  const por = document.getElementById("dePor").value;
+  const wrap = document.getElementById("deCierreWrap");
+  const show = por === "Cierre de Caja";
+  wrap.style.display = show ? "block" : "none";
+  if (show) {
+    const sel = document.getElementById("deCierreLink");
+    const cur = depositos[currentDepIdx]?.linkedCierre || "";
+    sel.innerHTML = `<option value="">Seleccionar cierre de caja...</option>` + cierresCaja.map(c => `<option value="${c.num}" ${c.num === cur ? "selected" : ""}>${c.num} (${c.fecha})</option>`).join("");
+  }
+}
+function openDepEdit(i) {
+  currentDepIdx = i;
+  const d = depositos[i];
+  const locked = d.estado !== "REGISTRADO";
+  document.getElementById("depEditTitle").textContent = `#${d.id} Editar Depósito`;
+  const badge = document.getElementById("depEditBadge");
+  badge.textContent = d.estado;
+  badge.className = "pill " + (d.estado === "REGISTRADO" ? "pill-reg" : d.estado === "PENDIENTE" ? "pill-pen" : "pill-apr");
+  document.getElementById("deBanco").value = d.banco || "BAC";
+  onDepBancoChange();
+  if (d.cuenta) document.getElementById("deCuenta").value = d.cuenta;
+  document.getElementById("deMonto").value = d.monto;
+  document.getElementById("deRef").value = d.ref || "";
+  document.getElementById("deRefAlt").value = d.refAlt || "";
+  document.getElementById("deDesc").value = d.desc || "";
+  document.getElementById("dePor").value = d.envio || "SUCURSAL";
+  document.getElementById("deFecha").value = d.fechaInput || "2026-12-22";
+  onDepPorChange();
+  if (d.linkedCierre) document.getElementById("deCierreLink").value = d.linkedCierre;
+  ["deBanco","deCuenta","deRef","deRefAlt","deDesc","dePor","deCierreLink","deFecha"].forEach(id => {
+    const el = document.getElementById(id); if (el) el.disabled = locked;
+  });
+  document.getElementById("depSimCFBox").style.display = (d.estado === "PENDIENTE") ? "flex" : "none";
+  goView("dep-edit");
+}
+function guardarDeposito(stay) {
+  const d = depositos[currentDepIdx];
+  const r = document.getElementById("deRef").value.trim();
+  const f = document.getElementById("deFecha").value;
+  const por = document.getElementById("dePor").value;
+  const cierreSel = document.getElementById("deCierreLink").value;
+  if (!r || !f) { showToast("Campos requeridos", "Ingresa referencia y fecha.", "err"); return; }
+  if (por === "Cierre de Caja" && !cierreSel) { showToast("Cierre requerido", "Selecciona el Cierre de Caja al que se vinculará el depósito.", "warn"); return; }
+  d.banco = document.getElementById("deBanco").value || "BAC";
+  d.cuenta = document.getElementById("deCuenta").value;
+  d.ref = r;
+  d.refAlt = document.getElementById("deRefAlt").value.trim();
+  d.desc = document.getElementById("deDesc").value.trim();
+  d.envio = por || "SUCURSAL";
+  d.fechaInput = f;
+  d.estado = "PENDIENTE";
+  if (por === "Cierre de Caja" && cierreSel) {
+    d.linkedCierre = cierreSel;
+    const cObj = cierresCaja.find(c => c.num === cierreSel);
+    const amtNum = parseFloat(String(d.monto).replace(/,/g, "")) || 0;
+    if (cObj && !cObj.depositosVinculados.some(x => x.id === d.id)) {
+      cObj.depositosVinculados.push({ id: d.id, monto: amtNum });
+    }
+  }
+  showToast("Depósito Actualizado", `Depósito #${d.id} guardado en estado PENDIENTE. Falta aprobación de Control Financiero.`, "ok");
+  if (stay) openDepEdit(currentDepIdx);
+  else goView("depositos");
+}
+function simularAprobacionCF() {
+  const d = depositos[currentDepIdx];
+  d.estado = "APROBADO";
+  let extra = "Depósito marcado como APROBADO.";
+  if (d.crcNum) {
+    const crc = cierresCC.find(c => c.num === d.crcNum);
+    if (crc) crc.estado = "Reembolsado";
+    ccUsed = 0; ccRows = []; ccOpen = true;
+    renderCajaChica();
+    extra = `Reembolso de ${d.crcNum} completado: Caja Chica restablecida al 100% (${fmt(CC_LIMIT)}).`;
+  }
+  openDepEdit(currentDepIdx);
+  showToast("Simulación · Control Financiero", extra, "ok");
+}
 function openCliForm() { document.querySelectorAll(".err-msg").forEach(e=>e.classList.remove("show")); document.querySelectorAll("#view-cli-new input,#view-cli-new select").forEach(e=>{if(e.type!=="checkbox")e.value="";e.classList.remove("req-err");}); goView("cli-new"); }
 function guardarCliente() {
   const nom=document.getElementById("cliNom").value.trim(), tipo=document.getElementById("cliTipo").value, idNum=document.getElementById("cliIdNum").value.trim(), email=document.getElementById("cliEmail").value.trim();
@@ -947,7 +1392,53 @@ function guardarCliente() {
   showToast("Cliente Creado","El cliente ha sido guardado exitosamente.","ok"); goView("clientes");
 }
 function abrirCajaChica() { ccOpen=true; renderCajaChica(); showToast("Éxito","La caja chica ha sido abierta exitosamente.","ok"); }
-function guardarSalidaCC() { const m=+document.getElementById("ccMonto").value||0; if(m<=0||m>(250-ccUsed)){showToast("Monto inválido","Ingresa un monto dentro del balance disponible.","err");return;} ccUsed+=m; ccRows.unshift({gasto:document.getElementById("ccGasto").value,motivo:document.getElementById("ccMotivo").value||"Gasto menor",fac:document.getElementById("ccFac").value||"123",prov:document.getElementById("ccProv").value||"Proveedor",monto:m}); document.getElementById("modalCCOutBg").style.display="none"; renderCajaChica(); showToast("Comprobante impreso","Egreso de caja chica enviado a impresora.","ok"); }
+function guardarSalidaCC() {
+  const m = +document.getElementById("ccMonto").value || 0;
+  if (m <= 0 || m > (CC_LIMIT - ccUsed)) { showToast("Monto inválido", "Ingresa un monto dentro del balance disponible.", "err"); return; }
+  ccUsed += m;
+  ccRows.unshift({
+    gasto: document.getElementById("ccGasto").value,
+    motivo: document.getElementById("ccMotivo").value || "Gasto menor",
+    fac: document.getElementById("ccFac").value || "123",
+    prov: document.getElementById("ccProv").value || "Proveedor",
+    fecha: document.getElementById("ccFechaDoc")?.value || "2026-12-22",
+    monto: m
+  });
+  document.getElementById("modalCCOutBg").style.display = "none";
+  renderCajaChica();
+  const pct = (ccUsed / CC_LIMIT) * 100;
+  showToast("Comprobante impreso", pct > 60 ? `Egreso registrado (${pct.toFixed(1)}% usado). Ya se habilitó la opción CERRAR.` : "Egreso de caja chica enviado a impresora térmica.", "ok");
+}
+function openCerrarCCModal() {
+  if (!ccOpen || (ccUsed / CC_LIMIT) * 100 <= 60) {
+    showToast("No disponible", "El cierre se habilita únicamente cuando el uso supera el 60%.", "warn");
+    return;
+  }
+  document.getElementById("cerrarCCAmount").textContent = fmt(ccUsed);
+  document.getElementById("modalCerrarCCBg").style.display = "flex";
+}
+function confirmarCerrarCC() {
+  document.getElementById("modalCerrarCCBg").style.display = "none";
+  const crcNum = "CRC" + (nextCRCSeq++);
+  const dpId = "DP" + (nextDPSeq++);
+  const closedAmt = ccUsed;
+  cierresCC.unshift({
+    num: crcNum, fecha: "22/12/2026 04:05 PM", user: "SUPERVISORA", moneda: "Córdobas",
+    monto: closedAmt, estado: "Pendiente reembolso", dpId, rows: ccRows.slice()
+  });
+  depositos.unshift({
+    fecha: "22/12/2026 04:05 PM", id: dpId, estado: "REGISTRADO",
+    suc: "Sucursal De Pruebas", rs: "MOVISA", user: "SUPERVISORA", envio: "",
+    monto: closedAmt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+    ref: "", refAlt: "", banco: "BAC", cuenta: "Córdobas - 000146514",
+    desc: `Depósito de minuta cierre de caja chica #${crcNum} - Dec 22 2026`,
+    fechaInput: "2026-12-22", linkedCierre: "", crcNum
+  });
+  ccOpen = false;
+  renderCajaChica();
+  showToast("Caja Chica cerrada", `Se creó ${crcNum} (descarga Excel para Contabilidad) y el depósito #${dpId} en estado REGISTRADO.`, "ok");
+  goView("cierres-cc");
+}
 
 /* ===== MOTOR DE TUTORIALES ===== */
 let activeUtterance = null;
@@ -1296,45 +1787,6 @@ async function playDemo(n, opts = {}) {
   const demoStartedAt = performance.now();
 
   try {
-    for (let i = 0; i < DEMO_ORDER.length; i++) {
-      if (demoAbort) break;
-      const id = DEMO_ORDER[i];
-      if (sel) sel.value = id;
-      showToast(`Tutorial ${i + 1} de ${DEMO_ORDER.length}`, DEMO_TITLES[id] || `Tutorial ${id}`, "ok");
-      await playDemo(id, { keepPlaylistUI: true });
-      if (demoAbort) break;
-      if (i < DEMO_ORDER.length - 1) {
-        await wait(1400);
-      }
-    }
-    if (!demoAbort) {
-      showToast("Recorrido completado", "Se reprodujeron los 9 tutoriales principales. Caja Chica queda para video aparte.", "ok");
-    }
-  } catch (e) {
-    // detenido por el usuario
-  } finally {
-    playAllActive = false;
-    if (sel) sel.value = "all";
-    stopActiveSpeech();
-    clearHl();
-    document.getElementById("cursor").style.display = "none";
-    setSub(0, "");
-    setDemoUI(false);
-  }
-}
-
-async function playDemo(n, opts = {}) {
-  const keepPlaylistUI = Boolean(opts && opts.keepPlaylistUI);
-  if (String(n) === "all" && !keepPlaylistUI) {
-    return playAllDemos();
-  }
-  stopActiveSpeech();
-  demoAbort = false; currentDemoId = String(n); stepCounter = 0; currentStepIdx = 0;
-  demoTimeline = []; window.__POSML_TIMELINE__ = demoTimeline; window.__POSML_DONE__ = false;
-  setDemoUI(true);
-  const demoStartedAt = performance.now();
-
-  try {
     if (n === "1") {
       boxOpen=false; arqueos=[]; goView("arqueos"); await wait(600);
       await focusEl("#btnAperturarTop", "Paso 1/6 · Entrar a Arqueos", "Antes de poder facturar debes abrir tu caja. Entra al módulo Arqueos en el menú lateral y verifica si la caja está cerrada.", 4200);
@@ -1436,18 +1888,29 @@ async function playDemo(n, opts = {}) {
       await clickEl("#bbBtn"); guardarCliente(); await wait(END_MARGIN_MS);
     } else if (n === "9") {
       ccOpen=false; ccUsed=0; ccRows=[]; goView("cajachica"); await wait(700);
-      await focusEl("#ccCard", "Paso 1/6 · Revisar estado y balance", "En Lista de cajas chicas ves el monto asignado, el balance disponible, el monto usado y el porcentaje de uso. Haz clic en la tarjeta CAJA CHICA.", 4800);
+      await focusEl("#ccCard", "Paso 1/8 · Estado y menú", "En Lista de cajas chicas ves el monto asignado de dos mil córdobas, el balance y el porcentaje de uso. Desde el menú de tres puntos puedes consultar Ver Arqueos y la opción CERRAR, que se activa únicamente cuando el uso supera el sesenta por ciento.", 5800);
       await clickEl("#ccCard"); goView("cc-detail"); await wait(900);
-      await focusEl("#btnAbrirCC", "Paso 2/6 · Abrir Caja Chica", "Si está cerrada, no podrás registrar gastos. Pulsa Abrir Caja Chica para habilitar los egresos del período.", 4200);
+      await focusEl("#btnAbrirCC", "Paso 2/8 · Abrir Caja Chica", "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar los egresos del período.", 4000);
       await clickEl("#btnAbrirCC"); abrirCajaChica(); await wait(900);
-      await focusEl("#btnAddCCOut", "Paso 3/6 · Agregar salida", "Cada vez que pagues un gasto menor autorizado, pulsa + Agregar Salida en la esquina superior derecha.", 4000);
-      await clickEl("#btnAddCCOut"); document.getElementById("modalCCOutBg").style.display="flex"; await wait(1000);
-      await focusEl("#ccFac", "Paso 4/6 · Factura y proveedor", "Ingresa la fecha del documento, el número de factura o recibo físico y el nombre exacto del proveedor para respaldo contable.", 4400);
-      document.getElementById("ccFac").value="123"; document.getElementById("ccProv").value="Proveedor Demo"; await wait(800);
-      await focusEl("#ccMonto", "Paso 5/6 · Monto, categoría y motivo", "Escribe el monto en Córdobas dentro del balance disponible, elige la categoría de gasto y detalla el motivo de la compra.", 4600);
-      document.getElementById("ccMonto").value=200; document.getElementById("ccMotivo").value="Artículos de aseo"; await wait(1000);
-      await focusEl("#btnSaveCCOut", "Paso 6/6 · Guardar egreso", "Pulsa Guardar egreso. Se imprime el comprobante y el balance y la barra de uso se actualizan automáticamente.", 4200);
-      await clickEl("#btnSaveCCOut"); guardarSalidaCC(); await wait(END_MARGIN_MS);
+      await focusEl("#btnAddCCOut", "Paso 3/8 · Registrar egreso", "Pulsa + Agregar Salida para registrar un gasto menor. Vamos a ingresar mil quinientos córdobas, equivalente al setenta y cinco por ciento.", 4600);
+      await clickEl("#btnAddCCOut"); document.getElementById("modalCCOutBg").style.display="flex"; await wait(900);
+      document.getElementById("ccFac").value="123456789"; document.getElementById("ccProv").value="DEMO"; document.getElementById("ccMonto").value=1500; document.getElementById("ccGasto").value="Agua potable"; document.getElementById("ccMotivo").value="DEMO PRUEBA";
+      await focusEl("#ccMonto", "Paso 4/8 · Superar umbral del 60%", "Completa fecha, factura, proveedor, categoría de gasto y motivo. Al guardar mil quinientos córdobas sobre dos mil, se supera el sesenta por ciento y se habilita el cierre.", 5400);
+      await clickEl("#btnSaveCCOut"); guardarSalidaCC(); await wait(1200);
+      await focusEl("#btnCerrarCCTop", "Paso 5/8 · Cerrar Caja Chica", "Como el uso ya llegó al setenta y cinco por ciento, el botón Cerrar Caja Chica está activo. Al confirmar, el sistema genera el cierre y el depósito de reembolso.", 5200);
+      await clickEl("#btnCerrarCCTop"); openCerrarCCModal(); await wait(1200);
+      await clickEl("#btnConfirmCerrarCC"); confirmarCerrarCC(); await wait(1300);
+      await focusEl("#cierresCCTbody", "Paso 6/8 · Excel para Contabilidad", "En Cierres de Caja Chica aparece el nuevo cierre con los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.", 5800);
+      goView("depositos"); await wait(1000);
+      await focusEl("#depTbody tr", "Paso 7/8 · Vincular depósito al cierre", "Se creó automáticamente el depósito en estado REGISTRADO. Al abrirlo, completa Banco, Cuenta, Referencia, Fecha y en Depositado por elige Cierre de Caja para vincularlo a un cierre activo con suficiente efectivo.", 6000);
+      openDepEdit(0); await wait(1000);
+      document.getElementById("deBanco").value="BAC"; onDepBancoChange();
+      document.getElementById("deRef").value="123456789";
+      document.getElementById("dePor").value="Cierre de Caja"; onDepPorChange();
+      document.getElementById("deCierreLink").value="CR30"; await wait(1200);
+      await clickEl("#bbBtn"); guardarDeposito(true); await wait(1200);
+      await focusEl("#depSimCFBox", "Paso 8/8 · Aprobación de Control Financiero", "Al guardar, el depósito queda en PENDIENTE. Recuerda: quien aprueba el depósito en POS-ML es Control Financiero, no Contabilidad. Una vez aprobado, la caja chica vuelve automáticamente al cien por ciento de balance.", 6000);
+      await wait(END_MARGIN_MS);
     } else if (n === "10") {
       goView("productos"); await wait(700);
       await focusEl("#prodSearch", "Paso 1/4 · Buscar producto", "En Inventario Productos puedes consultar cualquier artículo escribiendo su código de barras o parte de su descripción.", 4200);
@@ -1556,6 +2019,10 @@ renderArqueos();
 renderDepositos();
 renderClientes();
 renderCajaChica();
+renderCCArqueos();
+renderCierresCC();
+renderCierresCaja();
+renderFacturas();
 renderProductos();
 </script>
 </body>
