@@ -368,59 +368,101 @@ window.POSML_AUDIO_MANIFEST = {
   "9": [
     {
       "index": 1,
-      "step": "Paso 1/8 · Estado y menú",
-      "text": "En Lista de cajas chicas ves el monto asignado de dos mil córdobas, el balance y el porcentaje de uso. Desde el menú de tres puntos puedes consultar Ver Arqueos y la opción CERRAR, que se activa únicamente cuando el uso supera el sesenta por ciento.",
+      "step": "Paso 1/14 · Tarjeta Caja Chica",
+      "text": "En Lista de cajas chicas ves el monto asignado de dos mil córdobas, el balance disponible, el monto usado y el porcentaje de uso.",
       "url": "./audios/demo_09/step_01.mp3",
-      "durationMs": 15048
+      "durationMs": 8520
     },
     {
       "index": 2,
-      "step": "Paso 2/8 · Abrir Caja Chica",
-      "text": "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar los egresos del período.",
+      "step": "Paso 2/14 · Menú de opciones y Ver Arqueos",
+      "text": "Desde el menú de tres puntos puedes entrar a Ver Arqueos. Observa que la opción CERRAR aparece bloqueada mientras el uso no supere el sesenta por ciento.",
       "url": "./audios/demo_09/step_02.mp3",
-      "durationMs": 6240
+      "durationMs": 9648
     },
     {
       "index": 3,
-      "step": "Paso 3/8 · Registrar egreso",
-      "text": "Pulsa + Agregar Salida para registrar un gasto menor. Vamos a ingresar mil quinientos córdobas, equivalente al setenta y cinco por ciento.",
+      "step": "Paso 3/14 · Historial de Arqueos",
+      "text": "Aquí se consultan los arqueos previos de la caja chica con monto arqueo, monto caja, diferencia, moneda, usuario y fecha.",
       "url": "./audios/demo_09/step_03.mp3",
-      "durationMs": 9744
+      "durationMs": 8544
     },
     {
       "index": 4,
-      "step": "Paso 4/8 · Superar umbral del 60%",
-      "text": "Completa fecha, factura, proveedor, categoría de gasto y motivo. Al guardar mil quinientos córdobas sobre dos mil, se supera el sesenta por ciento y se habilita el cierre.",
+      "step": "Paso 4/14 · Abrir Caja Chica",
+      "text": "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar el registro de egresos del período.",
       "url": "./audios/demo_09/step_04.mp3",
-      "durationMs": 11976
+      "durationMs": 6816
     },
     {
       "index": 5,
-      "step": "Paso 5/8 · Cerrar Caja Chica",
-      "text": "Como el uso ya llegó al setenta y cinco por ciento, el botón Cerrar Caja Chica está activo. Al confirmar, el sistema genera el cierre y el depósito de reembolso.",
+      "step": "Paso 5/14 · Agregar salida de caja",
+      "text": "Pulsa + Agregar Salida para registrar un gasto menor. Vamos a registrar mil quinientos córdobas, equivalente al setenta y cinco por ciento del fondo.",
       "url": "./audios/demo_09/step_05.mp3",
-      "durationMs": 10872
+      "durationMs": 10296
     },
     {
       "index": 6,
-      "step": "Paso 6/8 · Excel para Contabilidad",
-      "text": "En Cierres de Caja Chica aparece el nuevo cierre con los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.",
+      "step": "Paso 6/14 · Completar datos del egreso",
+      "text": "Ingresa fecha del documento, número de factura o recibo, proveedor, monto en córdobas, categoría de gasto y motivo. Al guardar, se imprime el comprobante.",
       "url": "./audios/demo_09/step_06.mp3",
-      "durationMs": 12408
+      "durationMs": 11304
     },
     {
       "index": 7,
-      "step": "Paso 7/8 · Vincular depósito al cierre",
-      "text": "Se creó automáticamente el depósito en estado REGISTRADO. Al abrirlo, completa Banco, Cuenta, Referencia, Fecha y en Depositado por elige Cierre de Caja para vincularlo a un cierre activo con suficiente efectivo.",
+      "step": "Paso 7/14 · Umbral del 60% superado",
+      "text": "La barra cambia de color al llegar al setenta y cinco por ciento de uso y ahora sí se habilita el botón Cerrar Caja Chica.",
       "url": "./audios/demo_09/step_07.mp3",
-      "durationMs": 14496
+      "durationMs": 7128
     },
     {
       "index": 8,
-      "step": "Paso 8/8 · Aprobación de Control Financiero",
-      "text": "Al guardar, el depósito queda en PENDIENTE. Recuerda: quien aprueba el depósito en POS-ML es Control Financiero, no Contabilidad. Una vez aprobado, la caja chica vuelve automáticamente al cien por ciento de balance.",
+      "step": "Paso 8/14 · Confirmar cierre",
+      "text": "Pulsa Cerrar Caja Chica. El sistema muestra un aviso indicando que se generará el reporte y se enviará un correo. Confirma en el botón rojo Cerrar.",
       "url": "./audios/demo_09/step_08.mp3",
-      "durationMs": 15120
+      "durationMs": 10920
+    },
+    {
+      "index": 9,
+      "step": "Paso 9/14 · Excel para Contabilidad",
+      "text": "En Cierres de Caja Chica aparece el nuevo cierre con enlace directo al depósito y los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.",
+      "url": "./audios/demo_09/step_09.mp3",
+      "durationMs": 13728
+    },
+    {
+      "index": 10,
+      "step": "Paso 10/14 · Depósito REGISTRADO automático",
+      "text": "El sistema creó automáticamente el depósito en estado REGISTRADO con la referencia del cierre de caja chica. Haz clic en él para completar la minuta bancaria.",
+      "url": "./audios/demo_09/step_10.mp3",
+      "durationMs": 10392
+    },
+    {
+      "index": 11,
+      "step": "Paso 11/14 · Banco, cuenta y referencia",
+      "text": "Cuando Contabilidad envíe la transferencia o minuta, selecciona el Banco, verifica la Cuenta bancaria, escribe la Referencia y la Fecha del depósito.",
+      "url": "./audios/demo_09/step_11.mp3",
+      "durationMs": 9552
+    },
+    {
+      "index": 12,
+      "step": "Paso 12/14 · Vincular a Cierre de Caja",
+      "text": "En Depositado por elige Cierre de Caja. Se abrirá un segundo selector para vincular el depósito al cierre activo con suficiente efectivo, aunque no sea el mismo día.",
+      "url": "./audios/demo_09/step_12.mp3",
+      "durationMs": 10608
+    },
+    {
+      "index": 13,
+      "step": "Paso 13/14 · Reflejo en Cierre de Caja",
+      "text": "En el Cierre de Caja aparece automáticamente el Depósito Córdobas vinculado dentro de Pagos realizados y Totales de pago. Así el cajero solo deposita el efectivo restante.",
+      "url": "./audios/demo_09/step_13.mp3",
+      "durationMs": 11448
+    },
+    {
+      "index": 14,
+      "step": "Paso 14/14 · Cierres de Caja y aprobación",
+      "text": "En Cierres de Caja ves el cierre vinculado y puedes imprimir o descargar apertura y cierre. Recuerda: quien aprueba el depósito de PENDIENTE a APROBADO es Control Financiero, no Contabilidad, y al aprobarse la caja chica vuelve automáticamente al cien por ciento.",
+      "url": "./audios/demo_09/step_14.mp3",
+      "durationMs": 15888
     }
   ],
   "10": [

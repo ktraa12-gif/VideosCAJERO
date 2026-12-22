@@ -714,7 +714,7 @@
           <div><h1 class="page-title">Cierres de Caja Chica</h1><p class="page-sub">Reportes de cierres generados para reembolso con Contabilidad</p></div>
           <div class="head-actions"><button class="btn" onclick="goView('cajachica')">Ir a Caja Chica</button></div>
         </div>
-        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Número</th><th>Fecha</th><th>Creado por</th><th>Moneda</th><th class="num">Monto Cerrado</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="cierresCCTbody"></tbody></table></div>
+        <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Número</th><th>Fecha</th><th>Creado por</th><th>Moneda</th><th class="num">Monto Cerrado</th><th>Depósito</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="cierresCCTbody"></tbody></table></div>
       </section>
 
       <!-- CIERRES DE CAJA -->
@@ -1102,10 +1102,16 @@ function renderCCArqueos() {
   ).join("");
 }
 
+function openDepById(dpId) {
+  const idx = depositos.findIndex(d => d.id === dpId);
+  if (idx >= 0) openDepEdit(idx);
+  else goView("depositos");
+}
 function renderCierresCC() {
-  document.getElementById("cierresCCTbody").innerHTML = cierresCC.map((c, i) =>
-    `<tr><td><strong>${c.num}</strong></td><td>${c.fecha}</td><td>${c.user}</td><td>${c.moneda}</td><td class="num">${fmt(c.monto)}</td><td><span class="pill ${c.estado === 'Reembolsado' ? 'pill-apr' : 'pill-pen'}">${c.estado}</span></td><td style="display:flex;gap:6px"><button class="btn btn-sm" onclick="showToast('Reimprimiendo ${c.num}','Comprobante de cierre enviado a impresora térmica.','ok')">Reimprimir</button><button class="btn btn-sm" onclick="descargarCierreCCExcel(${i}, false)">Descargar</button><button class="btn btn-sm btn-primary" onclick="descargarCierreCCExcel(${i}, true)">Excel</button></td></tr>`
-  ).join("");
+  document.getElementById("cierresCCTbody").innerHTML = cierresCC.map((c, i) => {
+    const dpBtn = c.dpId ? `<button class="btn btn-sm" onclick="openDepById('${c.dpId}')">#${c.dpId}</button>` : '<span style="color:var(--muted)">—</span>';
+    return `<tr><td><strong>${c.num}</strong></td><td>${c.fecha}</td><td>${c.user}</td><td>${c.moneda}</td><td class="num">${fmt(c.monto)}</td><td>${dpBtn}</td><td><span class="pill ${c.estado === 'Reembolsado' ? 'pill-apr' : 'pill-pen'}">${c.estado}</span></td><td style="display:flex;gap:6px"><button class="btn btn-sm" onclick="showToast('Reimprimiendo ${c.num}','Comprobante de cierre enviado a impresora térmica.','ok')">Reimprimir</button><button class="btn btn-sm" onclick="descargarCierreCCExcel(${i}, false)">Descargar</button><button class="btn btn-sm btn-primary" onclick="descargarCierreCCExcel(${i}, true)">Excel</button></td></tr>`;
+  }).join("");
 }
 
 function descargarCierreCCExcel(idx, isExcel) {
@@ -1888,28 +1894,39 @@ async function playDemo(n, opts = {}) {
       await clickEl("#bbBtn"); guardarCliente(); await wait(END_MARGIN_MS);
     } else if (n === "9") {
       ccOpen=false; ccUsed=0; ccRows=[]; goView("cajachica"); await wait(700);
-      await focusEl("#ccCard", "Paso 1/8 · Estado y menú", "En Lista de cajas chicas ves el monto asignado de dos mil córdobas, el balance y el porcentaje de uso. Desde el menú de tres puntos puedes consultar Ver Arqueos y la opción CERRAR, que se activa únicamente cuando el uso supera el sesenta por ciento.", 5800);
-      await clickEl("#ccCard"); goView("cc-detail"); await wait(900);
-      await focusEl("#btnAbrirCC", "Paso 2/8 · Abrir Caja Chica", "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar los egresos del período.", 4000);
-      await clickEl("#btnAbrirCC"); abrirCajaChica(); await wait(900);
-      await focusEl("#btnAddCCOut", "Paso 3/8 · Registrar egreso", "Pulsa + Agregar Salida para registrar un gasto menor. Vamos a ingresar mil quinientos córdobas, equivalente al setenta y cinco por ciento.", 4600);
-      await clickEl("#btnAddCCOut"); document.getElementById("modalCCOutBg").style.display="flex"; await wait(900);
+      await focusEl("#ccCard", "Paso 1/14 · Tarjeta Caja Chica", "En Lista de cajas chicas ves el monto asignado de dos mil córdobas, el balance disponible, el monto usado y el porcentaje de uso.", 4800);
+      toggleCCMenu("ccCardMenu"); await wait(400);
+      await focusEl("#ccCardMenu", "Paso 2/14 · Menú de opciones y Ver Arqueos", "Desde el menú de tres puntos puedes entrar a Ver Arqueos. Observa que la opción CERRAR aparece bloqueada mientras el uso no supere el sesenta por ciento.", 5400);
+      closeCCMenus(); goView("cc-arqueos"); await wait(700);
+      await focusEl("#ccArqTbody", "Paso 3/14 · Historial de Arqueos", "Aquí se consultan los arqueos previos de la caja chica con monto arqueo, monto caja, diferencia, moneda, usuario y fecha.", 4600);
+      goView("cajachica"); await wait(600);
+      await clickEl("#ccCard"); goView("cc-detail"); await wait(800);
+      await focusEl("#btnAbrirCC", "Paso 4/14 · Abrir Caja Chica", "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar el registro de egresos del período.", 4200);
+      await clickEl("#btnAbrirCC"); abrirCajaChica(); await wait(800);
+      await focusEl("#btnAddCCOut", "Paso 5/14 · Agregar salida de caja", "Pulsa + Agregar Salida para registrar un gasto menor. Vamos a registrar mil quinientos córdobas, equivalente al setenta y cinco por ciento del fondo.", 4800);
+      await clickEl("#btnAddCCOut"); document.getElementById("modalCCOutBg").style.display="flex"; await wait(800);
       document.getElementById("ccFac").value="123456789"; document.getElementById("ccProv").value="DEMO"; document.getElementById("ccMonto").value=1500; document.getElementById("ccGasto").value="Agua potable"; document.getElementById("ccMotivo").value="DEMO PRUEBA";
-      await focusEl("#ccMonto", "Paso 4/8 · Superar umbral del 60%", "Completa fecha, factura, proveedor, categoría de gasto y motivo. Al guardar mil quinientos córdobas sobre dos mil, se supera el sesenta por ciento y se habilita el cierre.", 5400);
-      await clickEl("#btnSaveCCOut"); guardarSalidaCC(); await wait(1200);
-      await focusEl("#btnCerrarCCTop", "Paso 5/8 · Cerrar Caja Chica", "Como el uso ya llegó al setenta y cinco por ciento, el botón Cerrar Caja Chica está activo. Al confirmar, el sistema genera el cierre y el depósito de reembolso.", 5200);
-      await clickEl("#btnCerrarCCTop"); openCerrarCCModal(); await wait(1200);
-      await clickEl("#btnConfirmCerrarCC"); confirmarCerrarCC(); await wait(1300);
-      await focusEl("#cierresCCTbody", "Paso 6/8 · Excel para Contabilidad", "En Cierres de Caja Chica aparece el nuevo cierre con los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.", 5800);
-      goView("depositos"); await wait(1000);
-      await focusEl("#depTbody tr", "Paso 7/8 · Vincular depósito al cierre", "Se creó automáticamente el depósito en estado REGISTRADO. Al abrirlo, completa Banco, Cuenta, Referencia, Fecha y en Depositado por elige Cierre de Caja para vincularlo a un cierre activo con suficiente efectivo.", 6000);
-      openDepEdit(0); await wait(1000);
+      await focusEl("#ccMonto", "Paso 6/14 · Completar datos del egreso", "Ingresa fecha del documento, número de factura o recibo, proveedor, monto en córdobas, categoría de gasto y motivo. Al guardar, se imprime el comprobante.", 5200);
+      await clickEl("#btnSaveCCOut"); guardarSalidaCC(); await wait(1000);
+      await focusEl("#ccKpiPct", "Paso 7/14 · Umbral del 60% superado", "La barra cambia de color al llegar al setenta y cinco por ciento de uso y ahora sí se habilita el botón Cerrar Caja Chica.", 4600);
+      await focusEl("#btnCerrarCCTop", "Paso 8/14 · Confirmar cierre", "Pulsa Cerrar Caja Chica. El sistema muestra un aviso indicando que se generará el reporte y se enviará un correo. Confirma en el botón rojo Cerrar.", 5200);
+      await clickEl("#btnCerrarCCTop"); openCerrarCCModal(); await wait(1000);
+      await clickEl("#btnConfirmCerrarCC"); confirmarCerrarCC(); await wait(1100);
+      await focusEl("#cierresCCTbody", "Paso 9/14 · Excel para Contabilidad", "En Cierres de Caja Chica aparece el nuevo cierre con enlace directo al depósito y los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.", 6000);
+      goView("depositos"); await wait(900);
+      await focusEl("#depTbody tr", "Paso 10/14 · Depósito REGISTRADO automático", "El sistema creó automáticamente el depósito en estado REGISTRADO con la referencia del cierre de caja chica. Haz clic en él para completar la minuta bancaria.", 5200);
+      openDepEdit(0); await wait(900);
       document.getElementById("deBanco").value="BAC"; onDepBancoChange();
       document.getElementById("deRef").value="123456789";
+      await focusEl("#deBanco", "Paso 11/14 · Banco, cuenta y referencia", "Cuando Contabilidad envíe la transferencia o minuta, selecciona el Banco, verifica la Cuenta bancaria, escribe la Referencia y la Fecha del depósito.", 5200);
       document.getElementById("dePor").value="Cierre de Caja"; onDepPorChange();
-      document.getElementById("deCierreLink").value="CR30"; await wait(1200);
-      await clickEl("#bbBtn"); guardarDeposito(true); await wait(1200);
-      await focusEl("#depSimCFBox", "Paso 8/8 · Aprobación de Control Financiero", "Al guardar, el depósito queda en PENDIENTE. Recuerda: quien aprueba el depósito en POS-ML es Control Financiero, no Contabilidad. Una vez aprobado, la caja chica vuelve automáticamente al cien por ciento de balance.", 6000);
+      document.getElementById("deCierreLink").value="CR30"; await wait(900);
+      await focusEl("#deCierreWrap", "Paso 12/14 · Vincular a Cierre de Caja", "En Depositado por elige Cierre de Caja. Se abrirá un segundo selector para vincular el depósito al cierre activo con suficiente efectivo, aunque no sea el mismo día.", 5600);
+      await clickEl("#bbBtn"); guardarDeposito(true); await wait(1000);
+      openCierre("final"); await wait(900);
+      await focusEl("#ciePagosList", "Paso 13/14 · Reflejo en Cierre de Caja", "En el Cierre de Caja aparece automáticamente el Depósito Córdobas vinculado dentro de Pagos realizados y Totales de pago. Así el cajero solo deposita el efectivo restante.", 5600);
+      goView("cierres-caja"); await wait(900);
+      await focusEl("#cierresCajaTbody", "Paso 14/14 · Cierres de Caja y aprobación", "En Cierres de Caja ves el cierre vinculado y puedes imprimir o descargar apertura y cierre. Recuerda: quien aprueba el depósito de PENDIENTE a APROBADO es Control Financiero, no Contabilidad, y al aprobarse la caja chica vuelve automáticamente al cien por ciento.", 6400);
       await wait(END_MARGIN_MS);
     } else if (n === "10") {
       goView("productos"); await wait(700);
