@@ -369,30 +369,30 @@ window.POSML_AUDIO_MANIFEST = {
     {
       "index": 1,
       "step": "Paso 1/14 · Tarjeta Caja Chica",
-      "text": "En Lista de cajas chicas ves el monto asignado de dos mil córdobas, el balance disponible, el monto usado y el porcentaje de uso.",
+      "text": "En Lista de cajas chicas ves el monto designado de dos mil córdobas, el balance disponible, el monto usado y el porcentaje de uso. Haz clic en la tarjeta para entrar.",
       "url": "./audios/demo_09/step_01.mp3",
-      "durationMs": 8520
+      "durationMs": 11304
     },
     {
       "index": 2,
-      "step": "Paso 2/14 · Menú de opciones y Ver Arqueos",
-      "text": "Desde el menú de tres puntos puedes entrar a Ver Arqueos. Observa que la opción CERRAR aparece bloqueada mientras el uso no supere el sesenta por ciento.",
+      "step": "Paso 2/14 · Abrir Caja Chica",
+      "text": "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar el registro de egresos del período.",
       "url": "./audios/demo_09/step_02.mp3",
-      "durationMs": 9648
+      "durationMs": 6816
     },
     {
       "index": 3,
-      "step": "Paso 3/14 · Historial de Arqueos",
-      "text": "Aquí se consultan los arqueos previos de la caja chica con monto arqueo, monto caja, diferencia, moneda, usuario y fecha.",
+      "step": "Paso 3/14 · Menú de tres puntos",
+      "text": "Dentro de Salidas de caja chica, el botón de tres puntos arriba a la derecha muestra Ver Arqueos y la opción CERRAR, que permanece bloqueada hasta superar el sesenta por ciento.",
       "url": "./audios/demo_09/step_03.mp3",
-      "durationMs": 8544
+      "durationMs": 10464
     },
     {
       "index": 4,
-      "step": "Paso 4/14 · Abrir Caja Chica",
-      "text": "Si la caja chica está cerrada, pulsa Abrir Caja Chica para habilitar el registro de egresos del período.",
+      "step": "Paso 4/14 · Historial de Arqueos",
+      "text": "Aquí se consultan los arqueos previos de la caja chica con monto arqueo, monto caja, diferencia, moneda, usuario y fecha.",
       "url": "./audios/demo_09/step_04.mp3",
-      "durationMs": 6816
+      "durationMs": 8544
     },
     {
       "index": 5,
@@ -411,23 +411,23 @@ window.POSML_AUDIO_MANIFEST = {
     {
       "index": 7,
       "step": "Paso 7/14 · Umbral del 60% superado",
-      "text": "La barra cambia de color al llegar al setenta y cinco por ciento de uso y ahora sí se habilita el botón Cerrar Caja Chica.",
+      "text": "La barra cambia de color al llegar al setenta y cinco por ciento de uso y ahora sí se habilita la opción CERRAR en el menú de tres puntos.",
       "url": "./audios/demo_09/step_07.mp3",
-      "durationMs": 7128
+      "durationMs": 7920
     },
     {
       "index": 8,
       "step": "Paso 8/14 · Confirmar cierre",
-      "text": "Pulsa Cerrar Caja Chica. El sistema muestra un aviso indicando que se generará el reporte y se enviará un correo. Confirma en el botón rojo Cerrar.",
+      "text": "Abre el menú de tres puntos y pulsa CERRAR. El sistema muestra un aviso indicando que se generará el reporte y se enviará un correo. Confirma en el botón rojo Cerrar.",
       "url": "./audios/demo_09/step_08.mp3",
-      "durationMs": 10920
+      "durationMs": 11832
     },
     {
       "index": 9,
       "step": "Paso 9/14 · Excel para Contabilidad",
-      "text": "En Cierres de Caja Chica aparece el nuevo cierre con enlace directo al depósito y los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.",
+      "text": "En Cierres de Caja Chica aparece el nuevo cierre con su apertura, cierre y los botones Reimprimir, Descargar y Excel. La supervisora descarga el Excel y lo envía por correo a Contabilidad para solicitar el reembolso.",
       "url": "./audios/demo_09/step_09.mp3",
-      "durationMs": 13728
+      "durationMs": 13848
     },
     {
       "index": 10,
@@ -446,9 +446,9 @@ window.POSML_AUDIO_MANIFEST = {
     {
       "index": 12,
       "step": "Paso 12/14 · Vincular a Cierre de Caja",
-      "text": "En Depositado por elige Cierre de Caja. Se abrirá un segundo selector para vincular el depósito al cierre activo con suficiente efectivo, aunque no sea el mismo día.",
+      "text": "En Depositado por elige Cierre de Caja. Se abrirá un segundo selector para vincular el depósito al cierre de día que esté abierto.",
       "url": "./audios/demo_09/step_12.mp3",
-      "durationMs": 10608
+      "durationMs": 8784
     },
     {
       "index": 13,
