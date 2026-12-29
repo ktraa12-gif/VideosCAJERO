@@ -1,4 +1,111 @@
 window.POSML_AUDIO_MANIFEST = {
+  "0": [
+    {
+      "index": 1,
+      "step": "Paso 1/15 · Bienvenida a MLCORO",
+      "text": "¡Bienvenido a los tutoriales de capacitación para cajeros de MLCORO! Hemos creado este espacio para acompañarte paso a paso en tu aprendizaje. No importa si es tu primera vez usando POS-ML: aquí conocerás cada herramienta de forma clara y sencilla.",
+      "url": "./audios/demo_00/step_01.mp3",
+      "durationMs": 16368
+    },
+    {
+      "index": 2,
+      "step": "Paso 2/15 · Campo Usuario",
+      "text": "Al abrir el acceso directo de POS-ML en tu computadora, verás tu sucursal y caja configuradas. En el campo Usuario debes escribir tu usuario personal asignado.",
+      "url": "./audios/demo_00/step_02.mp3",
+      "durationMs": 11256
+    },
+    {
+      "index": 3,
+      "step": "Paso 3/15 · Campo Contraseña",
+      "text": "En Contraseña ingresa tu clave personal. Si deseas comprobar que la escribiste correctamente antes de entrar, puedes pulsar el ícono del ojo a la derecha.",
+      "url": "./audios/demo_00/step_03.mp3",
+      "durationMs": 9864
+    },
+    {
+      "index": 4,
+      "step": "Paso 4/15 · Iniciar sesión",
+      "text": "Por seguridad, en esta demostración no ingresamos credenciales reales. Al pulsar Iniciar sesión, el sistema valida tu acceso y carga tu panel de trabajo.",
+      "url": "./audios/demo_00/step_04.mp3",
+      "durationMs": 10704
+    },
+    {
+      "index": 5,
+      "step": "Paso 5/15 · Dashboard principal",
+      "text": "Una vez que ingresas al sistema, encontrarás el Dashboard principal. Aquí ves en un vistazo el resumen diario de tu sucursal: ventas, clientes, productos y el uso de caja chica. Ahora recorreremos cada apartado del menú lateral.",
+      "url": "./audios/demo_00/step_05.mp3",
+      "durationMs": 16416
+    },
+    {
+      "index": 6,
+      "step": "Paso 6/15 · Arqueos",
+      "text": "El primer módulo operativo es Arqueos. Desde aquí iniciarás tu jornada abriendo la caja, y también realizarás precierres, reaperturas, salidas de efectivo y el cierre final del día.",
+      "url": "./audios/demo_00/step_06.mp3",
+      "durationMs": 12384
+    },
+    {
+      "index": 7,
+      "step": "Paso 7/15 · Cierres de Caja",
+      "text": "En Cierres de Caja podrás consultar el historial de aperturas y cierres diarios de tu sucursal, e imprimir o descargar los comprobantes cuando lo necesites.",
+      "url": "./audios/demo_00/step_07.mp3",
+      "durationMs": 8712
+    },
+    {
+      "index": 8,
+      "step": "Paso 8/15 · Caja",
+      "text": "El módulo Caja es tu pantalla principal de ventas. Mientras la caja esté cerrada no podrás facturar; una vez abierta, aquí agregarás productos y registrarás el cobro de cada cliente.",
+      "url": "./audios/demo_00/step_08.mp3",
+      "durationMs": 12192
+    },
+    {
+      "index": 9,
+      "step": "Paso 9/15 · Facturas",
+      "text": "En Facturas encuentras el listado de todas las facturas emitidas. Puedes filtrar por estado, vendedor o fecha para revisar cualquier venta realizada.",
+      "url": "./audios/demo_00/step_09.mp3",
+      "durationMs": 10248
+    },
+    {
+      "index": 10,
+      "step": "Paso 10/15 · Depósitos",
+      "text": "Depósitos te permite completar la referencia y fecha de la minuta bancaria en los depósitos creados en cada cierre, y dar seguimiento a su estado: registrado, pendiente o aprobado.",
+      "url": "./audios/demo_00/step_10.mp3",
+      "durationMs": 11064
+    },
+    {
+      "index": 11,
+      "step": "Paso 11/15 · Clientes",
+      "text": "En Clientes puedes buscar si un cliente ya existe para evitar duplicados, o registrar clientes nuevos con sus datos de identificación y vendedor asignado.",
+      "url": "./audios/demo_00/step_11.mp3",
+      "durationMs": 9096
+    },
+    {
+      "index": 12,
+      "step": "Paso 12/15 · Caja Chica",
+      "text": "En Caja Chica administras el fondo menor de la sucursal. Aquí verás el monto designado, balance, monto usado y porcentaje de uso para registrar egresos y cerrar cuando supere el sesenta por ciento.",
+      "url": "./audios/demo_00/step_12.mp3",
+      "durationMs": 12984
+    },
+    {
+      "index": 13,
+      "step": "Paso 13/15 · Cierres de Caja Chica",
+      "text": "En Cierres de Caja Chica se guarda el historial de cierres realizados y puedes reimprimir, descargar o generar el archivo Excel para solicitar el reembolso correspondiente.",
+      "url": "./audios/demo_00/step_13.mp3",
+      "durationMs": 9888
+    },
+    {
+      "index": 14,
+      "step": "Paso 14/15 · Inventario y Productos",
+      "text": "Dentro de Inventario encontrarás Productos, donde consultas precios vigentes, stock disponible en bodega y si el artículo aplica impuesto al valor agregado. Al terminar tu jornada, recuerda pulsar Cerrar Sesión abajo a la izquierda.",
+      "url": "./audios/demo_00/step_14.mp3",
+      "durationMs": 14592
+    },
+    {
+      "index": 15,
+      "step": "Paso 15/15 · Cierre y transición al Tutorial 1",
+      "text": "¡Excelente! Ahora conoces el entorno completo del sistema POS-ML y puedes cerrar tu sesión de forma segura al finalizar tu turno. Te recomendamos continuar en orden con el Tutorial 1: Apertura de Caja. ¡Muchos éxitos en esta nueva etapa!",
+      "url": "./audios/demo_00/step_15.mp3",
+      "durationMs": 17040
+    }
+  ],
   "1": [
     {
       "index": 1,

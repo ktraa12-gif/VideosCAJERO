@@ -796,6 +796,7 @@
   <span class="dock-label">Tutorial</span>
   <select id="demoSelect" title="Selecciona un tutorial">
     <option value="all">★ Todos de corrido (sin Caja Chica)</option>
+    <option value="0">0. Bienvenida e introducción</option>
     <option value="1">1. Apertura de Caja</option>
     <option value="2">2. Facturación</option>
     <option value="3">3. Precierre</option>
@@ -2081,5 +2082,329 @@ renderCierresCaja();
 renderFacturas();
 renderProductos();
 </script>
+
+<!-- ==================== TUTORIAL 0 GUIADO CON VOZ Y CURSOR (INDEPENDIENTE) ==================== -->
+<style id="t0Styles">
+  .t0-login-screen {
+    position: fixed; inset: 0; z-index: 8200;
+    background: #efefef;
+    display: none; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: 16px;
+  }
+  .t0-login-screen.t0-show { display: flex; }
+  .t0-login-card {
+    width: 100%; max-width: 410px;
+    background: #ffffff; border: 1px solid #e5e5e5; border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    padding: 28px 26px 22px; text-align: center;
+  }
+  .t0-login-card h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: #171717; }
+  .t0-login-sub { margin: 0 0 14px; font-size: 12.5px; color: #737373; }
+  .t0-login-cfg {
+    font-size: 11.5px; color: #0f766e; background: #f0fdfa;
+    border: 1px solid #ccfbf1; border-radius: 7px; padding: 6px 10px;
+    margin-bottom: 16px; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .t0-field { text-align: left; margin-bottom: 12px; }
+  .t0-field label { display: block; font-size: 12px; font-weight: 600; color: #171717; margin-bottom: 5px; }
+  .t0-input-wrap { position: relative; }
+  .t0-field input {
+    width: 100%; height: 38px; border: 1px solid #e5e5e5; border-radius: 7px;
+    background: #fafafa; padding: 0 36px 0 12px; font-size: 13px; color: #171717; outline: none;
+  }
+  .t0-eye-btn {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: none; background: transparent; color: #737373; cursor: pointer; padding: 4px;
+    display: grid; place-items: center;
+  }
+  .t0-login-btn {
+    width: 100%; height: 40px; border: none; border-radius: 7px;
+    background: #171717; color: #ffffff; font-size: 13px; font-weight: 600;
+    cursor: pointer; margin-top: 6px;
+  }
+  .t0-login-foot { margin-top: 14px; font-size: 11px; color: #8f8f8f; }
+  .t0-loading {
+    position: fixed; inset: 0; z-index: 8250;
+    background: linear-gradient(135deg, #1e293b 0%, #312e81 55%, #171717 100%);
+    color: #ffffff; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .t0-loading.t0-show { display: flex; }
+  .t0-spinner {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 4px solid rgba(255,255,255,.25); border-top-color: #ffffff;
+    animation: t0spin .8s linear infinite;
+  }
+  @keyframes t0spin { to { transform: rotate(360deg); } }
+  /* Tarjeta flotante independiente del video de referencia en Tutorial 1 */
+  .t0-t1-float {
+    position: fixed; right: 18px; bottom: 86px; width: 320px; max-width: calc(100vw - 36px);
+    background: #ffffff; border: 1px solid #e5e5e5; border-radius: 12px;
+    box-shadow: 0 14px 36px rgba(0,0,0,.18); z-index: 8400; display: none; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .t0-t1-float.t0-show { display: block; }
+  .t0-t1-head {
+    padding: 8px 12px; background: #fafafa; border-bottom: 1px solid #e5e5e5;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; font-weight: 600; color: #171717;
+  }
+  .t0-t1-head button {
+    border: none; background: transparent; color: #737373; font-size: 16px; cursor: pointer; line-height: 1; padding: 0 4px;
+  }
+  .t0-t1-float video { width: 100%; display: block; background: #000000; }
+  @media (max-width: 720px) {
+    .t0-t1-float { right: 12px; left: 12px; width: auto; bottom: 76px; }
+  }
+</style>
+
+<!-- Pantalla simulada de inicio de sesión para el recorrido guiado de Tutorial 0 -->
+<div class="t0-login-screen" id="t0LoginScreen" aria-label="Simulación de inicio de sesión POS-ML">
+  <div class="t0-login-card" id="t0LoginCard">
+    <h2>Bienvenido</h2>
+    <p class="t0-login-sub">Inicia sesión con tu cuenta</p>
+    <div class="t0-login-cfg">✓ Caja configurada. Sucursal De Pruebas, Caja 1 · POS-ML</div>
+    <div class="t0-field">
+      <label for="t0LoginUser">Usuario</label>
+      <input type="text" id="t0LoginUser" placeholder="Ingrese su usuario" readonly />
+    </div>
+    <div class="t0-field">
+      <label for="t0LoginPass">Contraseña</label>
+      <div class="t0-input-wrap">
+        <input type="password" id="t0LoginPass" placeholder="Ingrese su contraseña" readonly />
+        <button type="button" class="t0-eye-btn" id="t0LoginEye" title="Mostrar u ocultar contraseña">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+    </div>
+    <button type="button" class="t0-login-btn" id="t0LoginBtn">Iniciar sesión</button>
+    <div class="t0-login-foot">Demostración guiada · No se ingresan credenciales reales</div>
+  </div>
+</div>
+
+<div class="t0-loading" id="t0LoadingScreen">
+  <div class="t0-spinner"></div>
+  <div style="font-size:15px;font-weight:500">Cargando Sistema...</div>
+</div>
+
+<!-- Reproductor independiente del mismo video para Tutorial 1 (sin alterar la lógica de Tutorial 1) -->
+<div class="t0-t1-float" id="t0T1VideoWrap" aria-label="Video de bienvenida en Tutorial 1">
+  <div class="t0-t1-head">
+    <span>Video de bienvenida · POS-ML</span>
+    <button type="button" id="t0T1CloseBtn" title="Ocultar video">×</button>
+  </div>
+  <video id="t0T1VideoPlayer" controls preload="metadata" playsinline>
+    <source src="./bienvenida_pos_ml.mp4" type="video/mp4" />
+  </video>
+</div>
+
+<script id="t0Script">
+(function() {
+  const loginScreen = document.getElementById("t0LoginScreen");
+  const loadingScreen = document.getElementById("t0LoadingScreen");
+  const t1Wrap = document.getElementById("t0T1VideoWrap");
+  const v1 = document.getElementById("t0T1VideoPlayer");
+
+  function hideT0Overlays() {
+    loginScreen.classList.remove("t0-show");
+    loadingScreen.classList.remove("t0-show");
+  }
+
+  async function runTutorial0() {
+    // Reutiliza 100% el mismo motor de voz, cursor y subtítulos de los tutoriales existentes
+    if (typeof stopActiveSpeech === "function") stopActiveSpeech();
+    demoAbort = false;
+    currentDemoId = "0";
+    stepCounter = 0;
+    currentStepIdx = 0;
+    demoTimeline = [];
+    window.__POSML_TIMELINE__ = demoTimeline;
+    window.__POSML_DONE__ = false;
+    if (typeof setDemoUI === "function") setDemoUI(true);
+    const demoStartedAt = performance.now();
+
+    try {
+      // Asegurar menú lateral visible
+      const sb = document.getElementById("sidebar");
+      if (sb) sb.classList.remove("collapsed");
+      const sel = document.getElementById("demoSelect");
+      if (sel) sel.value = "0";
+
+      // --- FASE 1: BIENVENIDA E INICIO DE SESIÓN (SIMULACIÓN SEGURA SIN CREDENCIALES) ---
+      loginScreen.classList.add("t0-show");
+      await wait(500);
+
+      await focusEl(
+        "#t0LoginCard",
+        "Paso 1/15 · Bienvenida a MLCORO",
+        "¡Bienvenido a los tutoriales de capacitación para cajeros de MLCORO! Hemos creado este espacio para acompañarte paso a paso en tu aprendizaje. No importa si es tu primera vez usando POS-ML: aquí conocerás cada herramienta de forma clara y sencilla.",
+        6800
+      );
+      await focusEl(
+        "#t0LoginUser",
+        "Paso 2/15 · Campo Usuario",
+        "Al abrir el acceso directo de POS-ML en tu computadora, verás tu sucursal y caja configuradas. En el campo Usuario debes escribir tu usuario personal asignado.",
+        5200
+      );
+      await focusEl(
+        "#t0LoginPass",
+        "Paso 3/15 · Campo Contraseña",
+        "En Contraseña ingresa tu clave personal. Si deseas comprobar que la escribiste correctamente antes de entrar, puedes pulsar el ícono del ojo a la derecha.",
+        5200
+      );
+      await focusEl(
+        "#t0LoginBtn",
+        "Paso 4/15 · Iniciar sesión",
+        "Por seguridad, en esta demostración no ingresamos credenciales reales. Al pulsar Iniciar sesión, el sistema valida tu acceso y carga tu panel de trabajo.",
+        4800
+      );
+      await clickEl("#t0LoginBtn");
+      loginScreen.classList.remove("t0-show");
+      loadingScreen.classList.add("t0-show");
+      await wait(1100);
+      loadingScreen.classList.remove("t0-show");
+      goView("dashboard");
+      showToast("Inicio de sesión exitoso", "Bienvenido al sistema POS-ML", "ok");
+      await wait(900);
+
+      // --- FASE 2: RECORRIDO GUIADO POR EL DASHBOARD Y TODOS LOS APARTADOS ---
+      await focusEl(
+        "#view-dashboard",
+        "Paso 5/15 · Dashboard principal",
+        "Una vez que ingresas al sistema, encontrarás el Dashboard principal. Aquí ves en un vistazo el resumen diario de tu sucursal: ventas, clientes, productos y el uso de caja chica. Ahora recorreremos cada apartado del menú lateral.",
+        6400
+      );
+
+      await focusEl(
+        '.nav-item[data-nav="arqueos"]',
+        "Paso 6/15 · Arqueos",
+        "El primer módulo operativo es Arqueos. Desde aquí iniciarás tu jornada abriendo la caja, y también realizarás precierres, reaperturas, salidas de efectivo y el cierre final del día.",
+        5600
+      );
+      await clickEl('.nav-item[data-nav="arqueos"]'); goView("arqueos"); await wait(900);
+
+      await focusEl(
+        '.nav-item[data-nav="cierres-caja"]',
+        "Paso 7/15 · Cierres de Caja",
+        "En Cierres de Caja podrás consultar el historial de aperturas y cierres diarios de tu sucursal, e imprimir o descargar los comprobantes cuando lo necesites.",
+        5200
+      );
+      await clickEl('.nav-item[data-nav="cierres-caja"]'); goView("cierres-caja"); await wait(900);
+
+      await focusEl(
+        '.nav-item[data-nav="caja"]',
+        "Paso 8/15 · Caja",
+        "El módulo Caja es tu pantalla principal de ventas. Mientras la caja esté cerrada no podrás facturar; una vez abierta, aquí agregarás productos y registrarás el cobro de cada cliente.",
+        5400
+      );
+      await clickEl('.nav-item[data-nav="caja"]'); goView("caja"); await wait(900);
+
+      await focusEl(
+        '.nav-item[data-nav="facturas"]',
+        "Paso 9/15 · Facturas",
+        "En Facturas encuentras el listado de todas las facturas emitidas. Puedes filtrar por estado, vendedor o fecha para revisar cualquier venta realizada.",
+        4800
+      );
+      await clickEl('.nav-item[data-nav="facturas"]'); goView("facturas"); await wait(900);
+
+      await focusEl(
+        '.nav-item[data-nav="depositos"]',
+        "Paso 10/15 · Depósitos",
+        "Depósitos te permite completar la referencia y fecha de la minuta bancaria en los depósitos creados en cada cierre, y dar seguimiento a su estado: registrado, pendiente o aprobado.",
+        5600
+      );
+      await clickEl('.nav-item[data-nav="depositos"]'); goView("depositos"); await wait(900);
+
+      await focusEl(
+        '.nav-item[data-nav="clientes"]',
+        "Paso 11/15 · Clientes",
+        "En Clientes puedes buscar si un cliente ya existe para evitar duplicados, o registrar clientes nuevos con sus datos de identificación y vendedor asignado.",
+        5000
+      );
+      await clickEl('.nav-item[data-nav="clientes"]'); goView("clientes"); await wait(900);
+
+      await focusEl(
+        '.nav-item[data-nav="cajachica"]',
+        "Paso 12/15 · Caja Chica",
+        "En Caja Chica administras el fondo menor de la sucursal. Aquí verás el monto designado, balance, monto usado y porcentaje de uso para registrar egresos y cerrar cuando supere el sesenta por ciento.",
+        5800
+      );
+      await clickEl('.nav-item[data-nav="cajachica"]'); goView("cajachica"); await wait(900);
+
+      await focusEl(
+        '.nav-item[data-nav="cierres-cc"]',
+        "Paso 13/15 · Cierres de Caja Chica",
+        "En Cierres de Caja Chica se guarda el historial de cierres realizados y puedes reimprimir, descargar o generar el archivo Excel para solicitar el reembolso correspondiente.",
+        5400
+      );
+      await clickEl('.nav-item[data-nav="cierres-cc"]'); goView("cierres-cc"); await wait(900);
+
+      await focusEl(
+        '.nav-item[data-nav="productos"]',
+        "Paso 14/15 · Inventario y Productos",
+        "Dentro de Inventario encontrarás Productos, donde consultas precios vigentes, stock disponible en bodega y si el artículo aplica impuesto al valor agregado. Al terminar tu jornada, recuerda pulsar Cerrar Sesión abajo a la izquierda.",
+        6200
+      );
+      await clickEl('.nav-item[data-nav="productos"]'); goView("productos"); await wait(900);
+
+      await focusEl(
+        ".btn-logout",
+        "Paso 15/15 · Cierre y transición al Tutorial 1",
+        "¡Excelente! Ahora conoces el entorno completo del sistema POS-ML y puedes cerrar tu sesión de forma segura al finalizar tu turno. Te recomendamos continuar en orden con el Tutorial 1: Apertura de Caja. ¡Muchos éxitos en esta nueva etapa!",
+        6800
+      );
+      goView("dashboard");
+      await wait(1200);
+    } catch (e) {
+      // detenido por el usuario
+    } finally {
+      hideT0Overlays();
+      const totalRealMs = Math.round(performance.now() - demoStartedAt);
+      window.__POSML_TOTAL_MS__ = totalRealMs;
+      window.__POSML_DONE__ = true;
+      if (typeof stopActiveSpeech === "function") stopActiveSpeech();
+      if (typeof clearHl === "function") clearHl();
+      const cur = document.getElementById("cursor");
+      if (cur) cur.style.display = "none";
+      if (typeof setSub === "function") setSub(0, "");
+      if (typeof setDemoUI === "function") setDemoUI(false);
+    }
+  }
+
+  // Interceptar únicamente #demoSelect === "0" y mostrar video en Tutorial 1 sin tocar playDemo() original
+  const playBtn = document.getElementById("btnPlayDemo");
+  if (playBtn) {
+    playBtn.addEventListener("click", function(e) {
+      const sel = document.getElementById("demoSelect");
+      if (!sel) return;
+      if (sel.value === "0") {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        runTutorial0();
+      } else if (sel.value === "1") {
+        if (t1Wrap) t1Wrap.classList.add("t0-show");
+      } else {
+        if (v1 && !v1.paused) v1.pause();
+        if (t1Wrap) t1Wrap.classList.remove("t0-show");
+      }
+    }, true);
+  }
+
+  const stopBtn = document.getElementById("btnStopDemo");
+  if (stopBtn) {
+    stopBtn.addEventListener("click", hideT0Overlays);
+  }
+
+  document.getElementById("t0T1CloseBtn").addEventListener("click", function() {
+    if (v1 && !v1.paused) v1.pause();
+    t1Wrap.classList.remove("t0-show");
+  });
+
+  window.runTutorial0 = runTutorial0;
+})();
+</script>
+<!-- ==================== FIN TUTORIAL 0 ==================== -->
+
 </body>
 </html>
