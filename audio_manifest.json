@@ -2,17 +2,17 @@
   "0": [
     {
       "index": 1,
-      "step": "Paso 1/15 · Bienvenida a MLCORO",
-      "text": "¡Bienvenido a los tutoriales de capacitación para cajeros de MLCORO! Hemos creado este espacio para acompañarte paso a paso en tu aprendizaje. No importa si es tu primera vez usando POS-ML: aquí conocerás cada herramienta de forma clara y sencilla.",
+      "step": "Paso 1/15 · Bienvenida a MLCORP",
+      "text": "¡Bienvenido a los tutoriales de capacitación para cajeros de MLCORP! Hemos creado este espacio para acompañarte paso a paso en tu aprendizaje. No importa si es tu primera vez usando POS-ML: aquí conocerás cada herramienta de forma clara y sencilla.",
       "url": "./audios/demo_00/step_01.mp3",
-      "durationMs": 16368
+      "durationMs": 17736
     },
     {
       "index": 2,
       "step": "Paso 2/15 · Campo Usuario",
       "text": "Al abrir el acceso directo de POS-ML en tu computadora, verás tu sucursal y caja configuradas. En el campo Usuario debes escribir tu usuario personal asignado.",
       "url": "./audios/demo_00/step_02.mp3",
-      "durationMs": 11256
+      "durationMs": 11736
     },
     {
       "index": 3,
@@ -103,7 +103,7 @@
       "step": "Paso 15/15 · Cierre y transición al Tutorial 1",
       "text": "¡Excelente! Ahora conoces el entorno completo del sistema POS-ML y puedes cerrar tu sesión de forma segura al finalizar tu turno. Te recomendamos continuar en orden con el Tutorial 1: Apertura de Caja. ¡Muchos éxitos en esta nueva etapa!",
       "url": "./audios/demo_00/step_15.mp3",
-      "durationMs": 17040
+      "durationMs": 17424
     }
   ],
   "1": [
