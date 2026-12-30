@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>POS-ML · v1.9.46 (Completo + Caja Chica Cierre y Reembolso)</title>
+<title>POS-ML · v1.9.48 (Completo + Depósitos, Batch, Inventario, Reportes e Info)</title>
 <style>
   :root {
     --bg: #fafafa;
@@ -424,7 +424,7 @@
       <div class="brand-logo">ML</div>
       <div>
         <div class="brand-name">POS-ML</div>
-        <div class="brand-ver">v1.9.46+20261222.0502</div>
+        <div class="brand-ver">v1.9.48+20261228.0730</div>
       </div>
     </div>
     <nav class="nav">
@@ -452,6 +452,27 @@
         </button>
         <div class="nav-group-items">
           <div class="nav-item" data-nav="productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg><span>Productos</span></div>
+          <div class="nav-item" data-nav="traslados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg><span>Traslados</span></div>
+          <div class="nav-item" data-nav="correcciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Correcciones</span></div>
+          <div class="nav-item" data-nav="bonificaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>Bonificaciones</span></div>
+          <div class="nav-item" data-nav="batch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg><span>Ingresos de Batch</span></div>
+        </div>
+      </div>
+      <div class="nav-group" id="grpRep">
+        <button class="nav-group-btn" onclick="document.getElementById('grpRep').classList.toggle('closed')">
+          <span>Reportes</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="nav-group-items">
+          <div class="nav-item" data-nav="rep-factura-dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Factura por día</span></div>
+          <div class="nav-item" data-nav="rep-facturas-det"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg><span>Facturas detallado</span></div>
+          <div class="nav-item" data-nav="rep-venta-suc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg><span>Venta por sucursal</span></div>
+          <div class="nav-item" data-nav="rep-productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg><span>Productos</span></div>
+          <div class="nav-item" data-nav="rep-vendedores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Vendedores</span></div>
+          <div class="nav-item" data-nav="rep-bonificacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/></svg><span>Bonificación</span></div>
+          <div class="nav-item" data-nav="rep-traslados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14"/></svg><span>Traslados</span></div>
+          <div class="nav-item" data-nav="rep-correcciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Correcciones de inventario</span></div>
+          <div class="nav-item" data-nav="rep-batch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Batch</span></div>
         </div>
       </div>
     </nav>
@@ -468,6 +489,13 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
         </button>
         <div class="tb-divider"></div>
+        <div class="v3-prof-bar" id="v3ProfileBar" role="group" aria-label="Seleccionar perfil de usuario">
+          <span class="v3-prof-lbl">Perfil:</span>
+          <button type="button" class="v3-prof-btn active" data-prof="supervisor" title="Acceso completo: Facturación, Inventario y 9 Reportes">Supervisor(a)</button>
+          <button type="button" class="v3-prof-btn" data-prof="responsable" title="Acceso intermedio: Facturación + Productos + Batch + 2 Reportes">Responsable</button>
+          <button type="button" class="v3-prof-btn" data-prof="caja" title="Acceso limitado: Dashboard, Depósitos, Clientes, Caja Chica y Productos">Caja</button>
+          <span class="v3-prof-badge" id="v3ProfileBadge">19 módulos · 13 tutoriales</span>
+        </div>
       </div>
       <div class="tb-right">
         <button class="icon-box-btn" title="Bloquear" onclick="showToast('Pantalla bloqueada','Solo demostración.')">🔒</button>
@@ -778,6 +806,229 @@
         </div>
         <div class="card" style="padding:0;overflow-x:auto"><table class="dt"><thead><tr><th>Código de Barra</th><th>Departamento</th><th>Descripción</th><th class="num">Precio</th><th class="num">Stock</th><th>Aplica IVA</th></tr></thead><tbody id="prodTbody"></tbody></table></div>
       </section>
+
+      <!-- ===== V2: CREAR NUEVO DEPÓSITO (1:1 del video 11.59.00 AM) ===== -->
+      <section class="view" id="view-dep-new">
+        <div class="page-head">
+          <div class="page-title-row">
+            <button class="back-btn" onclick="goView('depositos')">‹</button>
+            <div>
+              <h1 class="page-title">Crear nuevo depósito</h1>
+              <p class="page-sub">Datos generales del depósito</p>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2" style="grid-template-columns:1.6fr 1fr;gap:14px">
+          <div class="card">
+            <h2 class="card-title">Datos del depósito</h2>
+            <p class="card-sub">Datos generales del depósito</p>
+            <div class="grid-2" style="gap:12px;margin-bottom:12px">
+              <div>
+                <label class="v2-lbl">Banco*</label>
+                <select class="select" id="v2DepBanco" style="width:100%">
+                  <option value="">Seleccionar Banco</option>
+                  <option value="ATLANTIDA">ATLANTIDA</option>
+                  <option value="BAC">BAC</option>
+                  <option value="BANPRO">BANPRO</option>
+                  <option value="FICOHSA">FICOHSA</option>
+                  <option value="LAFISE">LAFISE</option>
+                </select>
+              </div>
+              <div>
+                <label class="v2-lbl">Cuenta*</label>
+                <select class="select" id="v2DepCuenta" style="width:100%">
+                  <option value="">Selecciona un banco primero</option>
+                </select>
+              </div>
+              <div>
+                <label class="v2-lbl">Referencia alternativa</label>
+                <input class="input" id="v2DepRefAlt" placeholder="Referencia alternativa del depósito" style="width:100%" />
+              </div>
+              <div>
+                <label class="v2-lbl">Monto*</label>
+                <input class="input" id="v2DepMonto" type="number" placeholder="Monto del depósito" style="width:100%" />
+              </div>
+              <div>
+                <label class="v2-lbl">Referencia</label>
+                <input class="input" id="v2DepRef" placeholder="Referencia del depósito" style="width:100%" />
+              </div>
+              <div>
+                <label class="v2-lbl">Depositado por*</label>
+                <select class="select" id="v2DepPor" style="width:100%">
+                  <option value="">Seleccionar quién depositó</option>
+                  <option value="ULTRAVAL">ULTRAVAL</option>
+                  <option value="MOTORIZADO">MOTORIZADO</option>
+                  <option value="SUCURSAL">SUCURSAL</option>
+                  <option value="Cierre de Caja">Cierre de Caja</option>
+                  <option value="Cliente">Cliente</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:10px">
+              <label class="v2-lbl">Descripción</label>
+              <textarea class="input" id="v2DepDesc" rows="3" placeholder="Descripción del depósito" style="width:100%;height:auto;padding:8px 10px;resize:vertical"></textarea>
+            </div>
+            <div id="v2DepHint" class="v2-hint">
+              <strong>Regla operativa:</strong> usa <b>SUCURSAL</b> cuando el depósito se realiza directamente en el banco. Usa <b>Cierre de Caja</b> cuando se fracciona en <b>AMPM o Súper Express</b> para amarrar todos los comprobantes al mismo cierre del día.
+            </div>
+          </div>
+          <div class="card" style="align-self:start">
+            <h2 class="card-title">Fecha del depósito</h2>
+            <p class="card-sub">Fecha en que se realizó el depósito</p>
+            <label class="v2-lbl">Fecha depósito</label>
+            <input class="input" id="v2DepFecha" type="text" placeholder="DD/MM/YYYY" style="width:100%" />
+          </div>
+        </div>
+        <div class="v2-form-foot">
+          <span style="font-size:12px;color:var(--muted)">Guardar los cambios realizados</span>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="v2DepSaveCont">Guardar y Continuar</button>
+            <button class="btn btn-primary" id="v2DepSave">Guardar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== V2: TRASLADOS ===== -->
+      <section class="view" id="view-traslados">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Otros Traslados de Inventario</h1>
+            <p class="page-sub">Listado de traslados</p>
+          </div>
+          <div class="head-actions"><button class="btn btn-primary" onclick="showToast('Traslados','Formulario de nuevo traslado (solo vista de referencia).')">+ Nueva</button></div>
+        </div>
+        <div class="toolbar"><input class="input" placeholder="Buscar..." style="width:220px" /><button class="btn">Estado</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Número</th><th>Estado</th><th>Tipo</th><th>Creado por</th><th>Creado en</th><th>Oficina Origen</th><th>Oficina Destino</th><th>Recibido por</th><th>Recibido en</th></tr></thead>
+            <tbody>
+              <tr><td>TR180</td><td><span class="v2-pill-red">Eliminado</span></td><td>Entre sucursales</td><td>Vidal Baquedano</td><td>08/10/2026</td><td>Sucursal De Pruebas</td><td>Sucursal De Pruebas</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== V2: CORRECCIONES ===== -->
+      <section class="view" id="view-correcciones">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Corrección de inventario</h1>
+            <p class="page-sub">Listado de correcciones de inventario</p>
+          </div>
+        </div>
+        <div class="toolbar"><input class="input" placeholder="Buscar..." style="width:220px" /><button class="btn">Estado</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Número</th><th>Estado</th><th>Bodega</th><th>Creado por</th><th>Creado en</th><th>Observaciones</th></tr></thead>
+            <tbody>
+              <tr><td>C195</td><td><span class="v2-pill-amber">Pendiente</span></td><td>Bodega 1</td><td>Vidal Baquedano</td><td>21/10/2026</td><td>—</td></tr>
+              <tr><td>C194</td><td><span class="v2-pill-green">Completado</span></td><td>Bodega 1</td><td>Vidal Baquedano</td><td>21/10/2026</td><td>—</td></tr>
+              <tr><td>C192</td><td><span class="v2-pill-green">Completado</span></td><td>Bodega 1</td><td>Vidal Baquedano</td><td>21/10/2026</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== V2: BONIFICACIONES ===== -->
+      <section class="view" id="view-bonificaciones">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Bonificaciones</h1>
+            <p class="page-sub">Listado de bonificaciones</p>
+          </div>
+        </div>
+        <div class="toolbar"><input class="input" placeholder="Buscar..." style="width:220px" /><button class="btn">Estado</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Número</th><th>Estado</th><th>Proveedor</th><th>Bodega</th><th>Creado por</th><th>Creado en</th><th>Observaciones</th></tr></thead>
+            <tbody>
+              <tr><td>BF3</td><td><span class="v2-pill-green">Completado</span></td><td>CELOXSA</td><td>Bodega 1</td><td>Marlon Suarez</td><td>01/09/2026</td><td>PRUEBA</td></tr>
+              <tr><td>BF2</td><td><span class="v2-pill-green">Completado</span></td><td>CELOXSA</td><td>Bodega 1</td><td>Vidal Baquedano</td><td>28/08/2026</td><td>—</td></tr>
+              <tr><td>BF1</td><td><span class="v2-pill-green">Completado</span></td><td>CELOXSA</td><td>Bodega 1</td><td>Vidal Baquedano</td><td>26/08/2026</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== V2: INGRESOS DE BATCH ===== -->
+      <section class="view" id="view-batch">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">Ingreso de batch</h1>
+            <p class="page-sub">Batches asignados a CO UNIPLAZA MASAYA</p>
+          </div>
+          <div class="head-actions">
+            <div class="v2-tabs" id="v2BatchTabs">
+              <button class="v2-tab active" data-btab="pend">Pendientes (<span id="v2BatchPendCount">3</span>)</button>
+              <button class="v2-tab" data-btab="rec">Recibidos (<span id="v2BatchRecCount">2</span>)</button>
+              <button class="v2-tab" data-btab="rech">Rechazados (0)</button>
+            </div>
+          </div>
+        </div>
+        <div class="toolbar" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input class="input" id="v2BatchSearch" placeholder="Buscar batch, código o material..." style="width:240px" />
+            <button class="btn" id="v2BatchDateBtn">Fecha de asignación</button>
+            <button class="btn" onclick="showToast('Exportar XLSX','Archivo Excel listo para descarga (simulación).')">Exportar XLSX</button>
+          </div>
+          <button class="btn" id="v2BatchRecibirBtn" onclick="window.openV2BatchModal && window.openV2BatchModal(0)">Recibir</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="v2BatchThead"></thead>
+            <tbody id="v2BatchTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== V2: VISTA GENÉRICA DE REPORTES (9 módulos idénticos al video 1627-55) ===== -->
+      <section class="view" id="view-reporte">
+        <div class="page-head">
+          <div>
+            <h1 class="page-title" id="v2RepTitle">Reporte de Factura por día</h1>
+            <p class="page-sub" id="v2RepSub">Total facturado por día agrupado por sucursal, en moneda nacional y en dólares</p>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="v2-rep-filters">
+            <div>
+              <label class="v2-lbl">Rango de fechas*</label>
+              <input class="input" id="v2RepFecha" value="23/12/2026 - 30/12/2026" style="width:100%" />
+            </div>
+            <div>
+              <label class="v2-lbl">País*</label>
+              <select class="select" id="v2RepPais" style="width:100%"><option>NICARAGUA</option></select>
+            </div>
+            <div>
+              <label class="v2-lbl">Razón social</label>
+              <select class="select" id="v2RepRazon" style="width:100%"><option>Todas las razones sociales</option><option>INV. GERMANIAS S.A.</option><option>INV. EL PUENTE S.A.</option><option>FM</option></select>
+            </div>
+            <div>
+              <label class="v2-lbl">Sucursales</label>
+              <select class="select" id="v2RepSuc" style="width:100%"><option>Todas las del país</option><option>CO UNIPLAZA MASAYA</option><option>ARENA MASAYA</option><option>Sucursal De Pruebas</option></select>
+            </div>
+            <div style="display:flex;align-items:flex-end">
+              <button class="btn btn-primary" id="v2RepConsultar" style="width:100%">Consultar</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div>
+              <strong style="font-size:13px">Resultados</strong>
+              <span id="v2RepCount" style="font-size:12px;color:var(--muted);margin-left:8px">0 registros encontrados</span>
+            </div>
+            <button class="btn" onclick="showToast('Exportar XLSX','Reporte exportado en formato Excel (simulación).')">Exportar XLSX</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead id="v2RepThead"></thead>
+              <tbody id="v2RepTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 </div>
@@ -807,7 +1058,11 @@
     <option value="8">8. Clientes</option>
     <option value="9">9. Caja Chica (video aparte)</option>
     <option value="10">10. Productos</option>
+    <option value="11">11. Depósitos: Sucursal vs Cierre de Caja</option>
+    <option value="12">12. Ingresos de Batch (Recepción)</option>
+    <option value="13">13. Información y Datos de Referencia</option>
   </select>
+  <button class="dock-btn" id="v2BtnInfo" title="Método de información: accesos, módulos y reglas">ℹ Info</button>
   <div class="dock-divider"></div>
   <span class="dock-label">Velocidad</span>
   <select id="speedSelect" title="Velocidad del tutorial">
@@ -2405,6 +2660,776 @@ renderProductos();
 })();
 </script>
 <!-- ==================== FIN TUTORIAL 0 ==================== -->
+
+
+<!-- ==================== INICIO ACTUALIZACIÓN V2 (VIDEOS 29–30 DIC 2026) ==================== -->
+<style id="v2Styles">
+  .v2-lbl { display:block; font-size:12px; color:#525252; margin-bottom:4px; font-weight:500; }
+  .v2-hint { font-size:12px; line-height:1.45; background:#f5f5f5; border:1px solid #e5e5e5; border-radius:8px; padding:10px 12px; color:#262626; }
+  .v2-form-foot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:12px; border-top:1px solid #e5e5e5; }
+  .v2-pill-green { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:#dcfce7; color:#15803d; }
+  .v2-pill-red { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:#fef2f2; color:#dc2626; }
+  .v2-pill-amber { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:#fff7ed; color:#c2410c; }
+  .v2-pill-gray { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; background:#f4f4f5; color:#52525b; }
+  .v2-tabs { display:flex; gap:6px; background:#f4f4f5; padding:4px; border-radius:10px; border:1px solid #e5e5e5; }
+  .v2-tab { border:0; background:transparent; padding:6px 12px; border-radius:7px; font-size:12px; font-weight:500; color:#525252; cursor:pointer; }
+  .v2-tab.active { background:#171717; color:#ffffff; }
+  .v2-rep-filters { display:grid; grid-template-columns:1.3fr 1fr 1.2fr 1.2fr 0.7fr; gap:10px; align-items:end; }
+  .v2-batch-row { cursor:pointer; }
+  .v2-batch-row:hover { background:#f5f5f5; }
+  .v2-modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; z-index:9900; padding:16px; }
+  .v2-modal-bg.open { display:flex; }
+  .v2-modal { width:min(920px, 96vw); max-height:88vh; display:flex; flex-direction:column; background:#fff; border:1px solid #e5e5e5; border-radius:12px; box-shadow:0 20px 50px rgba(0,0,0,.2); overflow:hidden; }
+  .v2-modal-hd { padding:16px 20px; border-bottom:1px solid #e5e5e5; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .v2-modal-hd h3 { margin:0; font-size:16px; color:#171717; }
+  .v2-modal-hd p { margin:3px 0 0; font-size:12px; color:#737373; }
+  .v2-modal-bd { padding:16px 20px; overflow:auto; flex:1; }
+  .v2-modal-ft { padding:12px 20px; border-top:1px solid #e5e5e5; display:flex; justify-content:space-between; align-items:center; gap:10px; background:#fafafa; }
+  .v2-x { border:0; background:transparent; font-size:20px; line-height:1; color:#737373; cursor:pointer; padding:2px 6px; }
+  .v2-x:hover { color:#171717; }
+  .v2-qty-in { width:64px; text-align:right; padding:4px 6px; border:1px solid #d4d4d8; border-radius:6px; font-size:12px; }
+  .v2-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+  .v2-info-card { border:1px solid #e5e5e5; border-radius:10px; padding:12px 14px; background:#fafafa; }
+  .v2-info-card h4 { margin:0 0 6px; font-size:13px; color:#171717; }
+  .v2-info-card p, .v2-info-card li { font-size:12px; line-height:1.45; color:#404040; }
+  .v2-info-card ul { margin:6px 0 0; padding-left:18px; }
+  .v2-info-sec { display:none; }
+  .v2-info-sec.active { display:block; }
+  @media (max-width: 900px) {
+    .v2-rep-filters { grid-template-columns:1fr 1fr; }
+    .v2-info-grid { grid-template-columns:1fr; }
+  }
+</style>
+
+<!-- Modal: Recibir batches -->
+<div class="v2-modal-bg" id="v2BatchModal" role="dialog" aria-label="Recibir batches">
+  <div class="v2-modal">
+    <div class="v2-modal-hd">
+      <div>
+        <h3>Recibir batches</h3>
+        <p>Revisa las piezas de cada batch y selecciona la bodega antes de confirmar.</p>
+      </div>
+      <button class="v2-x" onclick="document.getElementById('v2BatchModal').classList.remove('open')">×</button>
+    </div>
+    <div class="v2-modal-bd">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+        <div style="font-size:13px"><strong id="v2BmTitle">4029101 · TGT-AP-M — ROPA TG MUJER</strong><div style="font-size:11px;color:#737373">Origen: CELOXSA BODEGA · Destino: CO UNIPLAZA MASAYA</div></div>
+        <input class="input" placeholder="Buscar por código..." style="width:200px" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Código</th><th>Descripción</th><th>Departamento</th><th class="num">Enviadas</th><th class="num">Recibidas</th></tr></thead>
+          <tbody id="v2BmTbody"></tbody>
+        </table>
+      </div>
+      <div class="grid-2" style="gap:12px;margin-top:12px">
+        <div>
+          <label class="v2-lbl">Bodega de destino</label>
+          <select class="select" id="v2BmBodega" style="width:100%"><option>CO UNIPLAZA MASAYA</option><option>Bodega 1</option></select>
+        </div>
+        <div>
+          <label class="v2-lbl">Observaciones</label>
+          <input class="input" id="v2BmObs" placeholder="Indica si hay piezas faltantes al escanear el saco..." style="width:100%" />
+        </div>
+      </div>
+    </div>
+    <div class="v2-modal-ft">
+      <div style="font-size:13px">Total de piezas: <strong id="v2BmTotal">90</strong></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" onclick="document.getElementById('v2BatchModal').classList.remove('open')">Cancelar</button>
+        <button class="btn btn-primary" id="v2BmConfirm">Confirmar recepción</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Método de Información / Datos de Referencia -->
+<div class="v2-modal-bg" id="v2InfoModal" role="dialog" aria-label="Información y Datos de Referencia">
+  <div class="v2-modal" style="width:min(980px,96vw)">
+    <div class="v2-modal-hd">
+      <div>
+        <h3>Información / Datos de referencia (Método de información)</h3>
+        <p>Elementos de solo lectura, matriz de accesos por perfil y reglas operativas recopiladas de los videos del 29–30 dic 2026.</p>
+      </div>
+      <button class="v2-x" onclick="document.getElementById('v2InfoModal').classList.remove('open')">×</button>
+    </div>
+    <div class="v2-modal-bd">
+      <div class="v2-tabs" id="v2InfoTabs" style="margin-bottom:14px;display:inline-flex">
+        <button class="v2-tab active" data-itab="accesos">Accesos por Perfil</button>
+        <button class="v2-tab" data-itab="modulos">Catálogo de Módulos</button>
+        <button class="v2-tab" data-itab="reglas">Reglas y Pendientes</button>
+        <button class="v2-tab" data-itab="faltante">Información faltante / inconclusa (7)</button>
+      </div>
+
+      <div class="v2-info-sec active" id="v2Info-accesos">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Módulo / Opción</th><th>Supervisora</th><th>Responsable (recomendado)</th><th>Caja</th><th>Observación del video</th></tr></thead>
+            <tbody>
+              <tr><td>Dashboard, Depósitos, Clientes, Caja Chica</td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-green">Sí</span></td><td>Vista confirmada correcta para Caja</td></tr>
+              <tr><td>Cierres de Caja, Caja, Facturas, Cierres de Caja Chica</td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-gray">No visible</span></td><td>Mantener funciones de caja para el Responsable</td></tr>
+              <tr><td>Facturas → botón rojo <strong>Anular</strong></td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-red">Restringir</span></td><td><span class="v2-pill-red">No</span></td><td>Observado en usuario Eliezer; se sugiere quitar</td></tr>
+              <tr><td>Inventario → Productos</td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-green">Sí</span></td><td>Útil para consulta de precios y stock</td></tr>
+              <tr><td>Inventario → Ingresos de Batch</td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-gray">No</span></td><td>Necesario para recibir mercadería</td></tr>
+              <tr><td>Inventario → Traslados / Correcciones / Bonificaciones</td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-red">Quitar</span></td><td><span class="v2-pill-gray">No</span></td><td>Supervisora sugiere limitar estos al Responsable</td></tr>
+              <tr><td>Reportes → Factura por día / Facturas detallado</td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-gray">No</span></td><td>Únicos reportes recomendados para Responsable</td></tr>
+              <tr><td>Reportes → Vendedores / Venta por sucursal</td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-red">Quitar</span></td><td><span class="v2-pill-gray">No</span></td><td>Observado en Eliezer; muestra ventas globales</td></tr>
+              <tr><td>Reportes → Bonificación / Traslados / Correcciones de inv. / Batch</td><td><span class="v2-pill-green">Sí</span></td><td><span class="v2-pill-red">Quitar</span></td><td><span class="v2-pill-gray">No</span></td><td>Fuera del alcance operativo del Responsable</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="v2-info-sec" id="v2Info-modulos">
+        <div class="v2-info-grid">
+          <div class="v2-info-card">
+            <h4>KPIs del Dashboard (POS-ML v1.9.48)</h4>
+            <ul>
+              <li><strong>Total ventas:</strong> acumulado vendido del período.</li>
+              <li><strong>Total Bonificación:</strong> total recibido en bonificaciones.</li>
+              <li><strong>Total Traslados / Salidas CAJA CHICA:</strong> indicadores de solo lectura.</li>
+              <li><strong>Clientes / Productos:</strong> conteos registrados en inventario.</li>
+              <li><strong>Límite de CAJA CHICA:</strong> indicador circular de % usado y monto disponible.</li>
+              <li><strong>Movimientos Pendientes / Vendedores:</strong> listas de consulta rápida.</li>
+            </ul>
+          </div>
+          <div class="v2-info-card">
+            <h4>Estados y Etiquetas de Referencia</h4>
+            <ul>
+              <li><strong>Depósitos:</strong> <span class="v2-pill-gray">REGISTRADO</span> · <span class="v2-pill-amber">PENDIENTE</span> · <span class="v2-pill-green">APROBADO</span></li>
+              <li><strong>Traslados:</strong> <span class="v2-pill-red">Eliminado</span> (tabla Otros Traslados de Inventario).</li>
+              <li><strong>Correcciones:</strong> <span class="v2-pill-amber">Pendiente</span> · <span class="v2-pill-green">Completado</span></li>
+              <li><strong>Bonificaciones:</strong> <span class="v2-pill-green">Completado</span> (proveedor CELOXSA).</li>
+              <li><strong>Ingresos de Batch:</strong> pestañas <em>Pendientes</em>, <em>Recibidos</em> y <em>Rechazados</em> + exportar XLSX.</li>
+            </ul>
+          </div>
+          <div class="v2-info-card" style="grid-column:1 / -1">
+            <h4>Catálogo de Reportes (9 módulos con filtro común)</h4>
+            <p>Todos comparten los filtros <strong>Rango de fechas*</strong>, <strong>País*</strong>, <strong>Razón social</strong>, <strong>Sucursales</strong> y el botón <strong>Consultar</strong>: Factura por día · Facturas detallado · Venta por sucursal · Productos · Vendedores · Bonificación · Traslados · Correcciones de inventario · Batch.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="v2-info-sec" id="v2Info-reglas">
+        <div class="v2-info-grid">
+          <div class="v2-info-card">
+            <h4>Depósitos: Sucursal vs. Cierre de Caja</h4>
+            <ul>
+              <li><strong>SUCURSAL:</strong> usar cuando el depósito se realiza directamente en ventanilla del banco.</li>
+              <li><strong>Cierre de Caja:</strong> usar cuando se fracciona en <strong>AMPM o Súper Express</strong> porque no permite depositar el total de una sola vez; se amarran todos los comprobantes al mismo cierre del día (ej. 3 depósitos de C$10,000).</li>
+            </ul>
+          </div>
+          <div class="v2-info-card">
+            <h4>Caja Chica y Segregación de Funciones</h4>
+            <ul>
+              <li>El reembolso de Caja Chica se amarra siempre al <strong>cierre de día que esté abierto</strong>, nunca al que tenga más efectivo.</li>
+              <li>Cuando supera el <strong>60%</strong>, la supervisora cierra y envía el <strong>Excel a Contabilidad</strong>; Contabilidad envía transferencia/minuta y <strong>Control Financiero</strong> aprueba de <code>PENDIENTE</code> a <code>APROBADO</code>.</li>
+            </ul>
+          </div>
+          <div class="v2-info-card" style="grid-column:1 / -1">
+            <h4>Pendientes de confirmación (levantamiento del 29–30 dic)</h4>
+            <ul>
+              <li>Validar con Gerencia/TI los 4 recortes de permiso sugeridos para el perfil de <strong>Eliezer</strong> (botón Anular en Facturas, Reportes por vendedor, Venta por sucursal y Correcciones de inventario).</li>
+              <li>Confirmar si los módulos de <strong>Traslados</strong>, <strong>Correcciones</strong> y <strong>Bonificaciones</strong> tendrán video operativo propio para documentar sus flujos de creación/aprobación.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="v2-info-sec" id="v2Info-faltante">
+        <div class="v2-hint" style="margin-bottom:12px;background:#fff7ed;border-color:#fed7aa;color:#9a3412">
+          <strong>Checklist para solicitar a los colaboradores:</strong> estos puntos no están completamente explicados o presentan vacíos en los videos revisados del 29–30 dic 2026. Confírmalos antes de cerrar la versión definitiva de los tutoriales y manuales.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Tema</th><th>Información faltante o inconclusa</th><th>Origen / Evidencia</th><th>Validar con</th></tr></thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Perfil Caja</strong></td>
+                <td>Confirmar si el perfil <strong>Caja</strong> debe tener acceso a <em>Caja</em>, <em>Facturas</em>, <em>Arqueos</em> y <em>Cierres de Caja</em>. En el video solo se ven <em>Dashboard</em>, <em>Depósitos</em>, <em>Clientes</em>, <em>Caja Chica</em> y <em>Productos</em>.</td>
+                <td>Video <code>12.11.07 PM.mp4</code></td>
+                <td>Supervisora / TI</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Anulación de facturas</strong></td>
+                <td>Confirmar quién puede usar el botón rojo <strong>Anular</strong> en Facturas (solo Supervisor(a) o también Responsable) y cuál es el flujo completo: motivo, autorización y comprobante de respaldo.</td>
+                <td>Video <code>11.52.52 AM.mp4</code> (usuario Eliezer)</td>
+                <td>Supervisora / Gerencia</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Módulos de Inventario sin video</strong></td>
+                <td>Faltan videos operativos paso a paso para crear y aprobar <strong>Traslados</strong> (botón <code>+ Nueva</code>), <strong>Correcciones de inventario</strong> (<code>Pendiente</code> → <code>Completado</code>) y <strong>Bonificaciones</strong> (proveedor CELOXSA).</td>
+                <td>Video pantalla <code>1627-55.mp4</code> (solo vista tabla)</td>
+                <td>Supervisora / Bodega</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td><strong>Rechazo de Batch</strong></td>
+                <td>El video muestra cómo recibir un batch completo o ajustar faltantes, pero no explica cuándo se usa la pestaña <strong>Rechazados</strong>, cómo se rechaza un batch ni qué motivo obligatorio se registra.</td>
+                <td>Video <code>12.04.29 PM.mp4</code></td>
+                <td>Supervisora / Bodega</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td><strong>Opciones de Depositado por*</strong></td>
+                <td>Se documentaron <strong>SUCURSAL</strong> (banco) y <strong>Cierre de Caja</strong> (AMPM/Súper Express). Falta explicar cuándo usar <strong>ULTRAVAL</strong>, <strong>MOTORIZADO</strong> y <strong>Cliente</strong>.</td>
+                <td>Video <code>11.59.00 AM.mp4</code></td>
+                <td>Supervisora / Contabilidad</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td><strong>Aprobación en Tutorial 7</strong></td>
+                <td>Confirmar si se actualiza la narración del Tutorial 7 original donde se menciona "contabilidad", para dejar unificado que <strong>Control Financiero</strong> aprueba de <code>PENDIENTE</code> a <code>APROBADO</code> (y Contabilidad recibe el Excel).</td>
+                <td>Tutorial 7 previo vs. regla segregación</td>
+                <td>Control Financiero / Marlon</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td><strong>Recortes de perfil Eliezer y Reportes</strong></td>
+                <td>Validar formalmente los 4 recortes sugeridos (<em>Anular factura</em>, <em>Vendedores</em>, <em>Venta por sucursal</em>, <em>Correcciones de inventario</em>) y definir con qué frecuencia la Supervisora consulta/exporta cada uno de los 9 reportes.</td>
+                <td>Videos <code>11.52.52 AM</code> y <code>12.06.57 PM</code></td>
+                <td>Gerencia / TI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="v2-modal-ft">
+      <span style="font-size:12px;color:#737373">Fuente: videos POS-ML v1.9.48+20261228.0730 (29–30 dic 2026)</span>
+      <button class="btn btn-primary" onclick="document.getElementById('v2InfoModal').classList.remove('open')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script id="v2Script">
+(function() {
+  const BANCO_CUENTAS = {
+    BAC: ["Córdobas - 365127422", "Dólares - 365127448"],
+    BANPRO: ["Córdobas - 100101234", "Dólares - 100105678"],
+    LAFISE: ["Córdobas - 000146514", "Dólares - 000192092"],
+    FICOHSA: ["Córdobas - 200304050", "Dólares - 200304051"],
+    ATLANTIDA: ["Córdobas - 400506070", "Dólares - 400506071"]
+  };
+
+  const BATCH_DATA = {
+    pend: [
+      { id: "4029101", ing: "IN17", ori: "CELOXSA BODEGA", dst: "CO UNIPLAZA MASAYA", mat: "TGT-AP-M", desc: "ROPA TG MUJER", env: 90, peso: "90.00", asig: "22/12/2026, 9:57:28 a.m." },
+      { id: "4028955", ing: "IN17", ori: "CELOXSA BODEGA", dst: "CO UNIPLAZA MASAYA", mat: "TGT-AP-M", desc: "ROPA TG MUJER", env: 90, peso: "90.00", asig: "22/12/2026, 9:57:28 a.m." },
+      { id: "4028646", ing: "IN17", ori: "CELOXSA BODEGA", dst: "CO UNIPLAZA MASAYA", mat: "TGT-MUEBLES", desc: "MUEBLES TG", env: 1, peso: "1.00", asig: "22/12/2026, 9:57:28 a.m." }
+    ],
+    rec: [
+      { id: "4027891", ing: "IN12", ori: "CELOXSA BODEGA", dst: "CO UNIPLAZA MASAYA", mat: "TGT-MUEBLES", desc: "MUEBLES TG", env: 1, rec: 1, fech: "24/12/2026, 4:07:01 p.m.", por: "Eliezer Antonio Martínez" },
+      { id: "4027797", ing: "IN17", ori: "CELOXSA BODEGA", dst: "CO UNIPLAZA MASAYA", mat: "TGT-MSC", desc: "MISCELANEO RTG", env: 60, rec: 60, fech: "19/12/2026, 3:40:47 p.m.", por: "Eliezer Antonio Martínez" }
+    ],
+    rech: []
+  };
+
+  const BATCH_LINES = [
+    { cod: "T0045-00014-00", desc: "CALZONES", dept: "INTIMA-RTG", env: 1 },
+    { cod: "T0045-00106-50", desc: "VB ADULTO ENTERO FASHION", dept: "VERANO-RTG", env: 1 },
+    { cod: "T0056-00333-00", desc: "SHORT", dept: "MUJER-RTG", env: 2 },
+    { cod: "T0058-00441-00", desc: "PIJAMA CAMISON", dept: "INTIMA-RTG", env: 4 },
+    { cod: "T0061-00500-00", desc: "VB ADULTO CAL", dept: "VERANO-RTG", env: 10 },
+    { cod: "T0072-00210-00", desc: "CAMISETA", dept: "MUJER-RTG", env: 10 },
+    { cod: "T0080-00319-00", desc: "VESTIDO", dept: "MUJER-RTG", env: 11 },
+    { cod: "T0095-00550-00", desc: "ROPA SURTIDA MUJER", dept: "MUJER-RTG", env: 51 }
+  ];
+
+  const REPORT_META = {
+    "rep-factura-dia": ["Reporte de Factura por día", "Total facturado por día agrupado por sucursal, en moneda nacional y en dólares", ["País","Razón social","Sucursal","Tasa de cambio","Fecha","Subtotal","Descuento","Impuesto","Total"]],
+    "rep-facturas-det": ["Facturas detallado", "Facturas individuales por fecha y sucursal", ["Número","País","Razón social","Sucursal","Fecha","Estado","Tipo","Cliente","Total"]],
+    "rep-venta-suc": ["Venta por sucursal", "Venta por sucursal en el rango seleccionado, en moneda nacional y dólares", ["Razón social","Sucursal","Inicio","Fin","T/C","Subtotal MN","Desc MN","IVA MN","Total MN"]],
+    "rep-productos": ["Reporte de Productos", "Cantidad total de cada producto vendido en el rango seleccionado", ["Razón social","Sucursal","Departamento","Código","Producto","Stock","Vendido","Subtotal"]],
+    "rep-vendedores": ["Reportes por vendedor", "Total vendido por vendedor en el rango de fechas; devoluciones registradas en el mismo rango", ["País","Razón social","Sucursal","Vendedor","Rango de fechas","Subtotal","Descuento","Impuestos","Total"]],
+    "rep-bonificacion": ["Reporte de Bonificaciones", "Total de bonificaciones completadas en el rango de fechas", ["Número","Fecha","Observaciones","Razón social","Sucursal","Cantidad Total","Total"]],
+    "rep-traslados": ["Reporte de Traslados", "Total de traslados recibidos en el rango de fechas de traslado", ["Número","Fecha","Observaciones","Razón social","Sucursal Origen","Bodega Origen","Sucursal Destino"]],
+    "rep-correcciones": ["Reporte de Correcciones de Inventario", "Total de correcciones completadas en el rango de fechas", ["Número","Fecha","Observaciones","Razón social","Sucursal","Bodega","Cantidad Total","Total"]],
+    "rep-batch": ["Reporte de Batch", "Batches asignados a tu sucursal en el rango de fechas, con el ingreso que los recibió", ["ID","Sucursal","Fecha asignado","Descripción","Código","Producto","Cantidad","Costo U$"]]
+  };
+
+  let curBatchTab = "pend";
+
+  function renderBatch(tab) {
+    curBatchTab = tab || curBatchTab;
+    const thead = document.getElementById("v2BatchThead");
+    const tbody = document.getElementById("v2BatchTbody");
+    if (!thead || !tbody) return;
+    document.querySelectorAll("#v2BatchTabs .v2-tab").forEach(b => b.classList.toggle("active", b.dataset.btab === curBatchTab));
+    document.getElementById("v2BatchPendCount").textContent = BATCH_DATA.pend.length;
+    document.getElementById("v2BatchRecCount").textContent = BATCH_DATA.rec.length;
+
+    if (curBatchTab === "pend") {
+      thead.innerHTML = "<tr><th>Batch</th><th>Ingreso</th><th>Sucursal origen</th><th>Sucursal destino</th><th>Código material</th><th>Descripción</th><th class='num'>Piezas enviadas</th><th class='num'>Peso</th><th>Asignado en</th></tr>";
+      tbody.innerHTML = BATCH_DATA.pend.map((b, i) => `<tr class="v2-batch-row" data-bidx="${i}"><td>${b.id}</td><td>${b.ing}</td><td>${b.ori}</td><td>${b.dst}</td><td>${b.mat}</td><td>${b.desc}</td><td class="num">${b.env}</td><td class="num">${b.peso}</td><td>${b.asig}</td></tr>`).join("") || "<tr><td colspan='9' style='text-align:center;color:#737373;padding:24px'>No hay registros</td></tr>";
+      tbody.querySelectorAll(".v2-batch-row").forEach(tr => tr.addEventListener("click", () => window.openV2BatchModal(Number(tr.dataset.bidx))));
+    } else if (curBatchTab === "rec") {
+      thead.innerHTML = "<tr><th>Batch</th><th>Ingreso</th><th>Código material</th><th>Descripción</th><th class='num'>Enviadas</th><th class='num'>Recibidas</th><th>Recibido en</th><th>Recibido por</th></tr>";
+      tbody.innerHTML = BATCH_DATA.rec.map(b => `<tr><td>${b.id}</td><td>${b.ing}</td><td>${b.mat}</td><td>${b.desc}</td><td class="num">${b.env}</td><td class="num">${b.rec}</td><td>${b.fech}</td><td>${b.por}</td></tr>`).join("");
+    } else {
+      thead.innerHTML = "<tr><th>Batch</th><th>Ingreso</th><th>Sucursal origen</th><th>Sucursal destino</th><th>Rechazado en</th><th>Rechazado por</th><th>Motivo</th></tr>";
+      tbody.innerHTML = "<tr><td colspan='7' style='text-align:center;color:#737373;padding:24px'>No hay registros</td></tr>";
+    }
+  }
+
+  let activeBatchIdx = 0;
+  function calcBatchTotal() {
+    let total = 0;
+    document.querySelectorAll("#v2BmTbody .v2-qty-in").forEach(inp => { total += Number(inp.value) || 0; });
+    const el = document.getElementById("v2BmTotal");
+    if (el) el.textContent = total;
+  }
+
+  window.openV2BatchModal = function(idx) {
+    activeBatchIdx = idx || 0;
+    const b = BATCH_DATA.pend[activeBatchIdx] || BATCH_DATA.pend[0];
+    if (!b) { showToast("Batches", "No hay batches pendientes por recibir."); return; }
+    document.getElementById("v2BmTitle").textContent = `${b.id} · ${b.mat} — ${b.desc}`;
+    const tbody = document.getElementById("v2BmTbody");
+    tbody.innerHTML = BATCH_LINES.map((ln, i) => `<tr><td>${ln.cod}</td><td>${ln.desc}</td><td>${ln.dept}</td><td class="num">${ln.env}</td><td class="num"><input class="v2-qty-in" data-ln="${i}" type="number" min="0" value="${ln.env}" /></td></tr>`).join("");
+    tbody.querySelectorAll(".v2-qty-in").forEach(inp => inp.addEventListener("input", calcBatchTotal));
+    calcBatchTotal();
+    document.getElementById("v2BatchModal").classList.add("open");
+  };
+
+  document.getElementById("v2BmConfirm").addEventListener("click", () => {
+    const b = BATCH_DATA.pend[activeBatchIdx];
+    const total = Number(document.getElementById("v2BmTotal").textContent) || 0;
+    if (b) {
+      BATCH_DATA.pend.splice(activeBatchIdx, 1);
+      BATCH_DATA.rec.unshift({ id: b.id, ing: b.ing, mat: b.mat, desc: b.desc, env: b.env, rec: total, fech: "30/12/2026, 10:35 a.m.", por: "KEVIN EDUARDO PADILLA TRAÑA" });
+      renderBatch(curBatchTab);
+    }
+    document.getElementById("v2BatchModal").classList.remove("open");
+    showToast("Recepción confirmada", `Batch recibido (${total} piezas).`);
+  });
+
+  document.querySelectorAll("#v2BatchTabs .v2-tab").forEach(btn => btn.addEventListener("click", () => renderBatch(btn.dataset.btab)));
+
+  // Banco -> Cuenta en view-dep-new
+  const v2Banco = document.getElementById("v2DepBanco");
+  const v2Cuenta = document.getElementById("v2DepCuenta");
+  if (v2Banco && v2Cuenta) {
+    v2Banco.addEventListener("change", () => {
+      const list = BANCO_CUENTAS[v2Banco.value] || [];
+      v2Cuenta.innerHTML = list.length
+        ? '<option value="">Seleccionar Cuenta</option>' + list.map(c => `<option value="${c}">${c}</option>`).join("")
+        : '<option value="">Selecciona un banco primero</option>';
+    });
+  }
+  const saveDep = () => {
+    const b = document.getElementById("v2DepBanco").value;
+    const c = document.getElementById("v2DepCuenta").value;
+    const m = document.getElementById("v2DepMonto").value;
+    const p = document.getElementById("v2DepPor").value;
+    if (!b || !c || !m || !p) { showToast("Campos requeridos", "Completa Banco, Cuenta, Monto y Depositado por.", "warn"); return; }
+    showToast("Depósito guardado", `${b} · C$ ${m} · Depositado por: ${p}`, "ok");
+    goView("depositos");
+  };
+  document.getElementById("v2DepSave").addEventListener("click", saveDep);
+  document.getElementById("v2DepSaveCont").addEventListener("click", saveDep);
+
+  // Abrir vista de reportes
+  function openReport(navKey) {
+    const meta = REPORT_META[navKey];
+    if (!meta) return;
+    document.getElementById("v2RepTitle").textContent = meta[0];
+    document.getElementById("v2RepSub").textContent = meta[1];
+    document.getElementById("v2RepThead").innerHTML = "<tr>" + meta[2].map(h => `<th>${h}<div style="margin-top:4px"><input class="input" placeholder="Buscar..." style="height:24px;font-size:11px;width:100%;min-width:85px"/></div></th>`).join("") + "</tr>";
+    document.getElementById("v2RepTbody").innerHTML = `<tr><td colspan="${meta[2].length}" style="text-align:center;color:#737373;padding:28px">No hay datos para mostrar. Realiza una consulta.</td></tr>`;
+    document.getElementById("v2RepCount").textContent = "0 registros encontrados";
+    goView("reporte");
+  }
+  document.getElementById("v2RepConsultar").addEventListener("click", () => {
+    const title = document.getElementById("v2RepTitle").textContent;
+    document.getElementById("v2RepCount").textContent = "Consulta ejecutada (vista de referencia)";
+    showToast(title, "Filtros aplicados correctamente.");
+  });
+
+  // Interceptar clics del sidebar para los módulos nuevos
+  document.querySelectorAll('.nav-item[data-nav="traslados"],.nav-item[data-nav="correcciones"],.nav-item[data-nav="bonificaciones"],.nav-item[data-nav="batch"],.nav-item[data-nav^="rep-"]').forEach(el => {
+    el.addEventListener("click", () => {
+      const k = el.dataset.nav;
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      el.classList.add("active");
+      if (k.startsWith("rep-")) openReport(k);
+      else {
+        if (k === "batch") renderBatch(curBatchTab);
+        goView(k);
+      }
+    });
+  });
+
+  // Modal Información / Datos de Referencia
+  const infoModal = document.getElementById("v2InfoModal");
+  document.getElementById("v2BtnInfo").addEventListener("click", () => infoModal.classList.add("open"));
+  document.querySelectorAll("#v2InfoTabs .v2-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#v2InfoTabs .v2-tab").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".v2-info-sec").forEach(s => s.classList.toggle("active", s.id === "v2Info-" + btn.dataset.itab));
+    });
+  });
+
+  // Enlace rápido desde botón + Nueva de view-depositos hacia view-dep-new (solo si existe)
+  renderBatch("pend");
+
+  // ===== TUTORIAL 11: DEPÓSITOS (SUCURSAL VS CIERRE DE CAJA) =====
+  async function runTutorial11() {
+    if (typeof stopActiveSpeech === "function") stopActiveSpeech();
+    if (typeof clearHl === "function") clearHl();
+    demoAbort = false;
+    currentDemoId = "11";
+    currentStepIdx = 0;
+    demoStartedAt = performance.now();
+    demoTimeline = [];
+    window.__POSML_TIMELINE__ = demoTimeline;
+    window.__POSML_DONE__ = false;
+    if (typeof setDemoUI === "function") setDemoUI(true);
+    try {
+      await focusEl(
+        '.nav-item[data-nav="depositos"]',
+        "Paso 1/6 · Ingresar a Depósitos",
+        "En este tutorial aprenderás a registrar un nuevo depósito y elegir correctamente quién realizó el depósito. Primero abre el módulo Depósitos en el menú lateral.",
+        5200
+      );
+      await clickEl('.nav-item[data-nav="depositos"]'); goView("depositos"); await wait(900);
+
+      await focusEl(
+        "#view-depositos .page-head",
+        "Paso 2/6 · Abrir Crear nuevo depósito",
+        "En el listado verás los depósitos en estado registrado o pendiente. Pulsa el botón Nueva arriba a la derecha para abrir el formulario de creación.",
+        4800
+      );
+      goView("dep-new"); await wait(800);
+
+      await focusEl(
+        "#v2DepBanco",
+        "Paso 3/6 · Seleccionar Banco y Cuenta",
+        "En Banco selecciona la entidad bancaria, por ejemplo BAC. Después, en Cuenta elige la cuenta correcta según la moneda del depósito, ya sea en córdobas o en dólares.",
+        5400
+      );
+      document.getElementById("v2DepBanco").value = "BAC";
+      document.getElementById("v2DepBanco").dispatchEvent(new Event("change"));
+      await wait(600);
+      document.getElementById("v2DepCuenta").value = "Córdobas - 365127422";
+      await wait(700);
+
+      await focusEl(
+        "#v2DepMonto",
+        "Paso 4/6 · Ingresar Monto y Referencia",
+        "Escribe el monto exacto del depósito, por ejemplo dieciocho mil córdobas, y completa la referencia, descripción y fecha del comprobante.",
+        5000
+      );
+      document.getElementById("v2DepMonto").value = "18000";
+      await wait(700);
+
+      await focusEl(
+        "#v2DepPor",
+        "Paso 5/6 · Elegir Sucursal o Cierre de Caja",
+        "Este paso es clave: si el depósito se hace directamente en el banco, elige Sucursal. Si se fracciona en AMPM o Súper Express porque no permiten depositar todo de una sola vez, elige Cierre de Caja para amarrar todos los comprobantes al mismo cierre del día.",
+        7200
+      );
+      document.getElementById("v2DepPor").value = "Cierre de Caja";
+      await wait(800);
+
+      await focusEl(
+        "#v2DepSave",
+        "Paso 6/6 · Guardar el depósito",
+        "Verifica que todos los campos obligatorios estén completos y pulsa Guardar o Guardar y Continuar para registrar el depósito en el sistema.",
+        4800
+      );
+      await wait(900);
+    } catch (e) {
+    } finally {
+      window.__POSML_TOTAL_MS__ = Math.round(performance.now() - demoStartedAt);
+      window.__POSML_DONE__ = true;
+      if (typeof stopActiveSpeech === "function") stopActiveSpeech();
+      if (typeof clearHl === "function") clearHl();
+      const cur = document.getElementById("cursor"); if (cur) cur.style.display = "none";
+      if (typeof setSub === "function") setSub(0, "");
+      if (typeof setDemoUI === "function") setDemoUI(false);
+    }
+  }
+
+  // ===== TUTORIAL 12: INGRESOS DE BATCH (RECEPCIÓN) =====
+  async function runTutorial12() {
+    if (typeof stopActiveSpeech === "function") stopActiveSpeech();
+    if (typeof clearHl === "function") clearHl();
+    demoAbort = false;
+    currentDemoId = "12";
+    currentStepIdx = 0;
+    demoStartedAt = performance.now();
+    demoTimeline = [];
+    window.__POSML_TIMELINE__ = demoTimeline;
+    window.__POSML_DONE__ = false;
+    if (typeof setDemoUI === "function") setDemoUI(true);
+    try {
+      await focusEl(
+        '.nav-item[data-nav="batch"]',
+        "Paso 1/6 · Ingresar a Ingresos de Batch",
+        "Para recibir mercadería enviada desde bodega, entra a la sección Inventario y selecciona Ingresos de Batch.",
+        4600
+      );
+      await clickEl('.nav-item[data-nav="batch"]'); renderBatch("pend"); goView("batch"); await wait(900);
+
+      await focusEl(
+        "#v2BatchTabs",
+        "Paso 2/6 · Revisar pestañas de estado",
+        "Arriba a la derecha encontrarás tres pestañas: Pendientes, Recibidos y Rechazados, cada una con su contador actualizado.",
+        4600
+      );
+      await wait(700);
+
+      await focusEl(
+        "#v2BatchRecibirBtn",
+        "Paso 3/6 · Abrir un batch pendiente",
+        "En la pestaña Pendientes, haz clic en el batch que vas a recibir o pulsa el botón Recibir para abrir el detalle de piezas.",
+        4800
+      );
+      window.openV2BatchModal(0); await wait(900);
+
+      await focusEl(
+        "#v2BmTbody",
+        "Paso 4/6 · Comparar piezas enviadas y recibidas",
+        "Verifica cada artículo comparando la columna Enviadas contra Recibidas y confirma la bodega de destino.",
+        4800
+      );
+      await wait(700);
+
+      await focusEl(
+        "#v2BmObs",
+        "Paso 5/6 · Ajustar faltantes si aplica",
+        "Si la carga no viene completa, escanea el saco para identificar la pieza de menos, modifica la cantidad en la columna Recibidas y deja constancia en Observaciones.",
+        5600
+      );
+      await wait(700);
+
+      await focusEl(
+        "#v2BmConfirm",
+        "Paso 6/6 · Confirmar recepción",
+        "Una vez cuadrada la mercadería y el total de piezas, pulsa Confirmar recepción para que el batch pase a la pestaña Recibidos.",
+        5000
+      );
+      await wait(900);
+      document.getElementById("v2BatchModal").classList.remove("open");
+    } catch (e) {
+      document.getElementById("v2BatchModal").classList.remove("open");
+    } finally {
+      window.__POSML_TOTAL_MS__ = Math.round(performance.now() - demoStartedAt);
+      window.__POSML_DONE__ = true;
+      if (typeof stopActiveSpeech === "function") stopActiveSpeech();
+      if (typeof clearHl === "function") clearHl();
+      const cur = document.getElementById("cursor"); if (cur) cur.style.display = "none";
+      if (typeof setSub === "function") setSub(0, "");
+      if (typeof setDemoUI === "function") setDemoUI(false);
+    }
+  }
+
+  // Interceptar únicamente #demoSelect 11, 12 y 13 (sin tocar 0–10)
+  const playBtn = document.getElementById("btnPlayDemo");
+  if (playBtn) {
+    playBtn.addEventListener("click", function(e) {
+      const sel = document.getElementById("demoSelect");
+      if (!sel) return;
+      if (sel.value === "11") {
+        e.stopImmediatePropagation(); e.preventDefault(); runTutorial11();
+      } else if (sel.value === "12") {
+        e.stopImmediatePropagation(); e.preventDefault(); runTutorial12();
+      } else if (sel.value === "13") {
+        e.stopImmediatePropagation(); e.preventDefault(); infoModal.classList.add("open");
+      }
+    }, true);
+  }
+
+  window.runTutorial11 = runTutorial11;
+  window.runTutorial12 = runTutorial12;
+})();
+</script>
+<!-- ==================== FIN ACTUALIZACIÓN V2 ==================== -->
+<!--
+HISTORIAL DE CAMBIOS:
+- 2026-12-30 (V3): Selector interactivo de 3 perfiles (Supervisor(a), Responsable, Caja) que adapta menú lateral, tutoriales asignados y botón Anular en Facturas; pestaña 'Información faltante / inconclusa (7)' añadida en el modal de Información.
+- 2026-12-30: Actualización V2 basada en videos del 29–30 dic 2026 (POS-ML v1.9.48+20261228.0730).
+  * Se añadieron módulos laterales faltantes: Inventario (Traslados, Correcciones, Bonificaciones, Ingresos de Batch) y grupo Reportes (9 reportes con barra de filtros común).
+  * Se agregó vista Crear nuevo depósito (view-dep-new) y Tutorial 11 (SUCURSAL vs Cierre de Caja para AMPM/Súper Express).
+  * Se agregó vista Ingresos de Batch + modal Recibir batches y Tutorial 12 (recepción con ajuste de faltantes).
+  * Se agregó panel "Información / Datos de referencia" (Método de información) accesible desde el botón "ℹ Info" y la opción 13 del selector.
+  * Los Tutoriales 0 al 10 se mantuvieron intactos sin modificaciones funcionales.
+-->
+
+
+<!-- ==================== INICIO V3: 3 PERFILES (SUPERVISOR / RESPONSABLE / CAJA) ==================== -->
+<style id="v3Styles">
+  .v3-prof-bar { display:inline-flex; align-items:center; gap:4px; background:#f4f4f5; border:1px solid #e5e5e5; border-radius:9px; padding:3px 4px; margin-left:4px; flex-wrap:wrap; }
+  .v3-prof-lbl { font-size:11px; color:#737373; font-weight:600; padding:0 5px; }
+  .v3-prof-btn { border:0; background:transparent; color:#525252; font-size:11.5px; font-weight:500; padding:4px 9px; border-radius:6px; cursor:pointer; transition:all .15s ease; }
+  .v3-prof-btn:hover { color:#171717; background:#eaeaea; }
+  .v3-prof-btn.active { background:#171717; color:#ffffff; }
+  .v3-prof-badge { font-size:10.5px; color:#525252; background:#ffffff; border:1px solid #e5e5e5; border-radius:999px; padding:2px 8px; margin-left:2px; font-weight:600; white-space:nowrap; }
+  .v3-hidden { display:none !important; }
+  .v3-locked-btn { opacity:.38; pointer-events:none; filter:grayscale(1); }
+  #v3ProfBanner { margin:0 0 12px; font-size:12px; padding:8px 12px; border-radius:8px; background:#f4f4f5; border:1px solid #e5e5e5; color:#404040; display:none; align-items:center; justify-content:space-between; gap:10px; }
+  #v3ProfBanner.show { display:flex; }
+  #v3ProfBanner strong { color:#171717; }
+  @media (max-width: 980px) {
+    .v3-prof-badge { display:none; }
+  }
+</style>
+
+<script id="v3Script">
+(function() {
+  const PROFILES = {
+    supervisor: {
+      label: "Supervisor(a)",
+      desc: "Acceso completo: Facturación, Inventario (incluye Traslados, Correcciones, Bonificaciones e Ingresos de Batch), 9 Reportes y botón Anular en Facturas.",
+      allowAnular: true,
+      nav: [
+        "dashboard","arqueos","cierres-caja","caja","facturas","depositos","clientes","cajachica","cierres-cc",
+        "productos","traslados","correcciones","bonificaciones","batch",
+        "rep-factura-dia","rep-facturas-det","rep-venta-suc","rep-productos","rep-vendedores","rep-bonificacion","rep-traslados","rep-correcciones","rep-batch"
+      ],
+      demos: ["all","0","1","2","3","4","5","6","7","8","9","10","11","12","13"],
+      defaultView: "dashboard"
+    },
+    responsable: {
+      label: "Responsable",
+      desc: "Acceso intermedio recomendado: Facturación completa (sin Anular facturas), Productos, Ingresos de Batch y solo 2 Reportes (Factura por día y Facturas detallado).",
+      allowAnular: false,
+      nav: [
+        "dashboard","arqueos","cierres-caja","caja","facturas","depositos","clientes","cajachica","cierres-cc",
+        "productos","batch",
+        "rep-factura-dia","rep-facturas-det"
+      ],
+      demos: ["all","0","1","2","3","4","5","6","7","8","9","10","11","12","13"],
+      defaultView: "dashboard"
+    },
+    caja: {
+      label: "Caja",
+      desc: "Acceso limitado (según video 12.11.07 PM): Dashboard, Depósitos, Clientes, Caja Chica y Productos. Sin Reportes ni módulos de administración de inventario.",
+      allowAnular: false,
+      nav: [
+        "dashboard","depositos","clientes","cajachica",
+        "productos"
+      ],
+      demos: ["0","7","8","9","10","11","13"],
+      defaultView: "dashboard"
+    }
+  };
+
+  let currentProfile = "supervisor";
+
+  // Crear banner informativo discreto al inicio de .main-inner (o .content)
+  function ensureBanner() {
+    let b = document.getElementById("v3ProfBanner");
+    if (b) return b;
+    const host = document.querySelector(".main-inner") || document.querySelector(".content") || document.querySelector("main .views") || document.querySelector("main");
+    if (!host) return null;
+    b = document.createElement("div");
+    b.id = "v3ProfBanner";
+    b.innerHTML = `<span id="v3ProfBannerTxt"></span><button type="button" class="btn" style="padding:3px 9px;font-size:11px" id="v3ProfOpenInfo">Ver matriz / faltantes</button>`;
+    host.insertBefore(b, host.firstChild);
+    b.querySelector("#v3ProfOpenInfo").addEventListener("click", () => {
+      const m = document.getElementById("v2InfoModal");
+      if (m) m.classList.add("open");
+    });
+    return b;
+  }
+
+  function applyProfile(profKey, notify) {
+    const cfg = PROFILES[profKey];
+    if (!cfg) return;
+    currentProfile = profKey;
+
+    // 1) Botones activos
+    document.querySelectorAll("#v3ProfileBar .v3-prof-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.prof === profKey);
+    });
+
+    // 2) Filtrar ítems del menú lateral
+    let visibleNavCount = 0;
+    document.querySelectorAll(".nav-item[data-nav]").forEach(el => {
+      const ok = cfg.nav.includes(el.dataset.nav);
+      el.classList.toggle("v3-hidden", !ok);
+      if (ok) visibleNavCount++;
+    });
+
+    // 3) Ocultar grupos vacíos (ej. Reportes en Caja)
+    document.querySelectorAll(".nav-group").forEach(grp => {
+      const anyVisible = grp.querySelectorAll(".nav-item[data-nav]:not(.v3-hidden)").length > 0;
+      grp.classList.toggle("v3-hidden", !anyVisible);
+    });
+
+    // 4) Filtrar tutoriales disponibles en #demoSelect
+    const sel = document.getElementById("demoSelect");
+    let visibleDemoCount = 0;
+    if (sel) {
+      Array.from(sel.options).forEach(opt => {
+        const ok = cfg.demos.includes(opt.value);
+        opt.hidden = !ok;
+        opt.disabled = !ok;
+        if (ok && opt.value !== "all" && opt.value !== "13") visibleDemoCount++;
+      });
+      if (!cfg.demos.includes(sel.value)) {
+        sel.value = cfg.demos.includes("0") ? "0" : cfg.demos[0];
+      }
+    }
+
+    // 5) Restringir botón rojo Anular en Facturas (solo Supervisor(a))
+    const anularBtn = document.getElementById("btnFacAnular");
+    if (anularBtn) {
+      anularBtn.classList.toggle("v3-locked-btn", !cfg.allowAnular);
+      anularBtn.title = cfg.allowAnular
+        ? "Anular factura (permitido para Supervisor(a))"
+        : "Restringido para el perfil " + cfg.label;
+    }
+
+    // 6) Actualizar badge y banner
+    const badge = document.getElementById("v3ProfileBadge");
+    if (badge) badge.textContent = `${visibleNavCount} módulos · ${visibleDemoCount} tutoriales`;
+
+    const banner = ensureBanner();
+    if (banner) {
+      const txt = document.getElementById("v3ProfBannerTxt");
+      txt.innerHTML = `<strong>Perfil activo: ${cfg.label}</strong> — ${cfg.desc}`;
+      banner.classList.toggle("show", profKey !== "supervisor");
+    }
+
+    // 7) Si la vista actual no está permitida en este perfil, volver al Dashboard
+    const activeView = document.querySelector(".view.active");
+    if (activeView) {
+      const vkey = activeView.id.replace(/^view-/, "");
+      const mapSpecial = { "dep-new": "depositos", "dep-edit": "depositos", "cli-new": "clientes", "cc-detail": "cajachica", "cc-arqueos": "cajachica", "fac-edit": "facturas", "apertura": "arqueos", "cierre": "arqueos" };
+      const navCheck = mapSpecial[vkey] || vkey;
+      if (vkey !== "reporte" && !cfg.nav.includes(navCheck) && typeof goView === "function") {
+        goView(cfg.defaultView);
+      }
+      if (vkey === "reporte" && !cfg.nav.some(k => k.startsWith("rep-")) && typeof goView === "function") {
+        goView(cfg.defaultView);
+      }
+    }
+
+    if (notify && typeof showToast === "function") {
+      showToast(`Perfil: ${cfg.label}`, `${visibleNavCount} módulos visibles · ${visibleDemoCount} tutoriales asignados.`);
+    }
+  }
+
+  // Click handlers para botones de perfil
+  document.querySelectorAll("#v3ProfileBar .v3-prof-btn").forEach(btn => {
+    btn.addEventListener("click", () => applyProfile(btn.dataset.prof, true));
+  });
+
+  // Inicializar en Supervisor(a)
+  applyProfile("supervisor", false);
+
+  window.POSML_PROFILES = PROFILES;
+  window.applyPosmlProfile = applyProfile;
+  window.getPosmlProfile = () => currentProfile;
+})();
+</script>
+<!-- ==================== FIN V3: 3 PERFILES ==================== -->
 
 </body>
 </html>
